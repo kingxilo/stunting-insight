@@ -258,10 +258,10 @@ export default function ModelPage() {
 
           <div className="h-[290px]">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={groupedComp} margin={{ top: 10, right: 12, left: -12, bottom: 4 }}>
+              <BarChart data={groupedComp} margin={{ top: 10, right: 12, left: -12, bottom: 16 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" vertical={false} />
-                <XAxis dataKey="metrik" tick={{ fill: "#4B5563", fontSize: 12, fontWeight: 600 }} axisLine={false} tickLine={false} />
-                <YAxis domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="metrik" interval={0} angle={-16} textAnchor="end" height={44} tick={{ fill: "#4B5563", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                <YAxis width={42} domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={{ backgroundColor: "#111827", border: "none", borderRadius: 10, color: "#fff", fontSize: 12 }} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Bar dataKey="nb" name="Naive Bayes" fill="#6FCF97" radius={[8, 8, 0, 0]} maxBarSize={42} />
@@ -272,7 +272,7 @@ export default function ModelPage() {
         </div>
 
         {/* Confusion Matrix + Per-Class Report */}
-        <div className="bg-white border border-[#D5DDD8] rounded-2xl p-5 space-y-5">
+        <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-base font-bold text-[#111827]">
               Di kelas mana kesalahan prediksi paling sering terjadi?
@@ -286,7 +286,7 @@ export default function ModelPage() {
                   key={opt.label}
                   type="button"
                   onClick={() => setCmPercent(opt.val)}
-                  className={`relative px-3.5 py-1.5 text-xs font-bold rounded-[8px] ${
+                  className={`relative min-h-[40px] sm:min-h-[34px] px-3.5 py-1.5 text-xs font-bold rounded-[8px] ${
                     cmPercent === opt.val ? "text-[#0F3D22]" : "text-[#4B5563]"
                   }`}
                 >
@@ -327,7 +327,7 @@ export default function ModelPage() {
                     key={mk}
                     type="button"
                     onClick={() => setReportModel(mk)}
-                    className={`min-h-[38px] px-3 rounded-lg text-xs font-bold border ${
+                    className={`min-h-[44px] sm:min-h-[38px] px-3 rounded-lg text-xs font-bold border ${
                       reportModel === mk
                         ? "bg-[#E6F5EC] text-[#0F3D22] border-[#1F6B3B]"
                         : "bg-white text-[#4B5563] border-[#D5DDD8]"
@@ -339,7 +339,7 @@ export default function ModelPage() {
               </div>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-xs sm:text-sm border-collapse">
+              <table className="w-full text-xs sm:text-sm border-collapse min-w-[460px]">
                 <thead>
                   <tr className="border-b border-[#D5DDD8] text-[#4B5563] text-left">
                     <th className="py-2 px-3">Kelas</th>
@@ -383,12 +383,12 @@ export default function ModelPage() {
         </div>
 
         {/* Spring Tabs: CV | Split Scenarios | Group Split */}
-        <div className="bg-white border border-[#D5DDD8] rounded-2xl p-5 space-y-4">
+        <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-base font-bold text-[#111827]">
               Validasi Stabilitas &amp; Uji Anti-Kebocoran Artikel
             </h2>
-            <div className="inline-flex flex-wrap p-1 rounded-[10px] bg-[#F4F6F5] border border-[#D5DDD8]" role="tablist">
+            <div className="inline-flex flex-wrap p-1 rounded-[10px] bg-[#F4F6F5] border border-[#D5DDD8] gap-1" role="tablist">
               {[
                 { key: "cv", label: "5-Fold CV" },
                 { key: "split", label: "Split 80 / 70 / 60" },
@@ -400,7 +400,7 @@ export default function ModelPage() {
                   role="tab"
                   aria-selected={valTab === t.key}
                   onClick={() => setValTab(t.key as "cv" | "split" | "group")}
-                  className={`relative min-h-[38px] px-3.5 text-xs font-bold rounded-[8px] ${
+                  className={`relative min-h-[44px] sm:min-h-[38px] px-3.5 text-xs font-bold rounded-[8px] ${
                     valTab === t.key ? "text-[#0F3D22]" : "text-[#4B5563]"
                   }`}
                 >
@@ -465,12 +465,12 @@ export default function ModelPage() {
                 <strong>{gs.train_articles} artikel ({gs.train_rows.toLocaleString("id-ID")} baris)</strong> dipisahkan ketat dari{" "}
                 <strong>{gs.test_articles} artikel baru ({gs.test_rows.toLocaleString("id-ID")} baris)</strong>.
               </div>
-              <div className="h-[270px]">
+              <div className="h-[290px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={groupComp} margin={{ top: 10, right: 16, left: -12, bottom: 4 }}>
+                  <BarChart data={groupComp} margin={{ top: 10, right: 16, left: -12, bottom: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" vertical={false} />
-                    <XAxis dataKey="skenario" tick={{ fill: "#4B5563", fontSize: 12, fontWeight: 600 }} />
-                    <YAxis domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} />
+                    <XAxis dataKey="skenario" interval={0} angle={-14} textAnchor="end" height={48} tick={{ fill: "#4B5563", fontSize: 11, fontWeight: 600 }} />
+                    <YAxis width={42} domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} />
                     <Tooltip contentStyle={{ backgroundColor: "#111827", border: "none", borderRadius: 10, color: "#fff", fontSize: 12 }} />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
                     <Bar dataKey="nb" name="Naive Bayes F1-Macro" fill="#6FCF97" radius={[8, 8, 0, 0]} maxBarSize={44} />
@@ -530,7 +530,7 @@ export default function ModelPage() {
             <div className="text-xs text-[#525E57]">Menampilkan {Math.min(35, filteredErrors.length)} dari {filteredErrors.length} kasus.</div>
 
             <div className="overflow-x-auto max-h-[340px] overflow-y-auto border border-[#EEF2F0] rounded-xl">
-              <table className="w-full text-xs border-collapse">
+              <table className="w-full text-xs border-collapse min-w-[500px]">
                 <thead className="sticky top-0 bg-[#F8FAF9] border-b border-[#D5DDD8] text-[#4B5563]">
                   <tr>
                     <th className="text-left p-2.5">Artikel &amp; Cuplikan</th>
@@ -541,7 +541,7 @@ export default function ModelPage() {
                 <tbody className="divide-y divide-[#EEF2F0]">
                   {filteredErrors.slice(0, 35).map((r) => (
                     <tr key={`${r.row_id}-${errModel}`} className="hover:bg-[#F8FAF9]">
-                      <td className="p-2.5 max-w-[340px]">
+                      <td className="p-2.5 min-w-[200px] max-w-[340px]">
                         <div className="font-bold text-[#111827] truncate">{r.judul}</div>
                         <div className="text-[#4B5563] line-clamp-2 mt-0.5">{r.teks}</div>
                       </td>
@@ -563,7 +563,7 @@ export default function ModelPage() {
             </div>
           </div>
 
-          <div className="xl:col-span-5 bg-white border border-[#D5DDD8] rounded-2xl p-5 space-y-3">
+          <div className="xl:col-span-5 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 space-y-3">
             <div>
               <h2 className="text-base font-bold text-[#111827]">15 Fitur N-Gram Terpenting</h2>
               <p className="text-xs text-[#4B5563]">Bobot koefisien SVM Linear atau log-odds Naive Bayes per kelas.</p>
@@ -573,7 +573,7 @@ export default function ModelPage() {
                 aria-label="Pilih model fitur penting"
                 value={featModel}
                 onChange={(e) => setFeatModel(e.target.value as "svm_linear" | "naive_bayes")}
-                className="min-h-[40px] rounded-lg border border-[#85948B] px-3 text-xs font-bold bg-white"
+                className="min-h-[44px] sm:min-h-[40px] rounded-lg border border-[#85948B] px-3 text-xs font-bold bg-white"
               >
                 <option value="svm_linear">SVM Linear</option>
                 <option value="naive_bayes">Naive Bayes</option>
@@ -582,7 +582,7 @@ export default function ModelPage() {
                 aria-label="Pilih kelas target fitur penting"
                 value={featClass}
                 onChange={(e) => setFeatClass(e.target.value)}
-                className="min-h-[40px] rounded-lg border border-[#85948B] px-3 text-xs font-bold bg-white"
+                className="min-h-[44px] sm:min-h-[40px] rounded-lg border border-[#85948B] px-3 text-xs font-bold bg-white"
               >
                 {LABEL_ORDER.map((c) => (
                   <option key={c} value={c}>{LABEL_META[c].display}</option>
@@ -591,10 +591,18 @@ export default function ModelPage() {
             </div>
             <div className="h-[360px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={topFeatData} layout="vertical" margin={{ top: 4, right: 18, left: 6, bottom: 4 }}>
+                <BarChart data={topFeatData} layout="vertical" margin={{ top: 4, right: 16, left: 4, bottom: 4 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" horizontal={false} />
                   <XAxis type="number" tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis dataKey="fitur" type="category" width={115} tick={{ fill: "#111827", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                  <YAxis
+                    dataKey="fitur"
+                    type="category"
+                    width={96}
+                    tick={{ fill: "#111827", fontSize: 11, fontWeight: 600 }}
+                    tickFormatter={(v: string) => (v.length > 14 ? `${v.slice(0, 13)}...` : v)}
+                    axisLine={false}
+                    tickLine={false}
+                  />
                   <Tooltip contentStyle={{ backgroundColor: "#111827", border: "none", borderRadius: 10, color: "#fff", fontSize: 12 }} />
                   <Bar dataKey="skor" fill={LABEL_META[featClass]?.bar || "#1F6B3B"} radius={[0, 6, 6, 0]} maxBarSize={18} />
                 </BarChart>

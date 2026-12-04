@@ -557,7 +557,7 @@ export default function LandingPage() {
                             size="sm"
                             onClick={() => void runDemoPredict(demoText)}
                             disabled={predicting || !demoText.trim()}
-                            className="min-h-[40px] px-5 text-xs"
+                            className="min-h-[44px] sm:min-h-[40px] px-5 text-xs"
                           >
                             {predicting && <SpinnerGap size={14} className="animate-spin" aria-hidden="true" />}
                             <span>Klasifikasikan</span>

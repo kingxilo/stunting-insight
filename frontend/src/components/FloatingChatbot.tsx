@@ -354,7 +354,10 @@ export function FloatingChatbot() {
                 )}
               </div>
 
-              <form onSubmit={handleSubmit} className="p-3 bg-white border-t border-[#D5DDD8] flex items-center gap-2">
+              <form
+                onSubmit={handleSubmit}
+                className="px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#D5DDD8] flex items-center gap-2"
+              >
                 <label htmlFor="quick-chat-input" className="sr-only">
                   Ketik pertanyaan untuk Asisten AI
                 </label>

@@ -146,7 +146,11 @@ export default function DashboardPage() {
       return Object.entries(ds.source_counts)
         .sort((a, b) => b[1] - a[1])
         .map(([src, count], idx) => ({
-          name: src.replace(".go.id", "").replace(".org", "").replace(".int", ""),
+          name: src
+            .replace(".kemkes.go.id", "")
+            .replace(".go.id", "")
+            .replace(".org", "")
+            .replace(".int", ""),
           fullName: src,
           count,
           solid: idx < 2,
@@ -318,7 +322,7 @@ export default function DashboardPage() {
                     role="tab"
                     aria-selected={chartMode === m}
                     onClick={() => setChartMode(m)}
-                    className={`relative px-3 py-1.5 text-xs font-bold rounded-[8px] transition-colors ${
+                    className={`relative min-h-[40px] sm:min-h-[34px] px-3.5 sm:px-3 py-1.5 text-xs font-bold rounded-[8px] transition-colors ${
                       chartMode === m ? "text-[#0F3D22]" : "text-[#4B5563] hover:text-[#111827]"
                     }`}
                   >
@@ -344,8 +348,8 @@ export default function DashboardPage() {
                       <line x1="0" y1="0" x2="0" y2="9" stroke="#85948B" strokeWidth="3" />
                     </pattern>
                   </defs>
-                  <XAxis dataKey="name" tick={{ fill: "#4B5563", fontSize: 12, fontWeight: 600 }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <XAxis dataKey="name" interval={0} tick={{ fill: "#4B5563", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                  <YAxis width={44} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
                   <Tooltip
                     cursor={{ fill: "#F1F7F3" }}
                     contentStyle={{
@@ -355,6 +359,7 @@ export default function DashboardPage() {
                       color: "#FFFFFF",
                       fontSize: "12px",
                     }}
+                    labelFormatter={(_lbl, payload) => payload?.[0]?.payload?.fullName || _lbl}
                     formatter={(val: number) => [`${val.toLocaleString("id-ID")} potongan`, "Jumlah"]}
                   />
                   <Bar dataKey="count" radius={[12, 12, 4, 4]} maxBarSize={58}>

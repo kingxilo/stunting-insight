@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, DownloadSimple, Funnel, MagnifyingGlass, SpinnerGap } from "@phosphor-icons/react";
@@ -47,6 +47,7 @@ export default function ExplorationPage() {
   const [err, setErr] = useState("");
   const [retryTick, setRetryTick] = useState(0);
   const [wcLoading, setWcLoading] = useState(false);
+  const wcImgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     void api
@@ -219,7 +220,17 @@ export default function ExplorationPage() {
   }, [activeTab, queryStr, debouncedRange, selLabels.length, selSources.length, activeClassCount]);
 
   useEffect(() => {
-    if (wcUrl) setWcLoading(true);
+    if (!wcUrl) {
+      setWcLoading(false);
+      return;
+    }
+    setWcLoading(true);
+    const raf = requestAnimationFrame(() => {
+      if (wcImgRef.current?.complete && wcImgRef.current.naturalWidth > 0) {
+        setWcLoading(false);
+      }
+    });
+    return () => cancelAnimationFrame(raf);
   }, [wcUrl]);
 
   const maxHeatVal = useMemo(() => {
@@ -497,16 +508,16 @@ export default function ExplorationPage() {
           <>
             {/* Charts 2x2 */}
             <div className="grid lg:grid-cols-2 gap-4">
-              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-5">
+              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5">
                 <h2 className="text-sm font-bold text-[#111827] mb-3">
                   Berapa jumlah potongan teks per kelas pada filter aktif?
                 </h2>
-                <div className="h-[270px]">
+                <div className="h-[260px] sm:h-[270px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={visibleLabelDist} margin={{ top: 12, right: 12, left: -12, bottom: 4 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" vertical={false} />
-                      <XAxis dataKey="display" tick={{ fill: "#4B5563", fontSize: 12, fontWeight: 600 }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <XAxis dataKey="display" interval={0} tick={{ fill: "#4B5563", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                      <YAxis width={44} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
                       <Tooltip contentStyle={{ backgroundColor: "#111827", border: "none", borderRadius: 10, color: "#fff", fontSize: 12 }} />
                       <Bar dataKey="count" name="Jumlah Potongan" radius={[10, 10, 4, 4]} maxBarSize={64}>
                         {visibleLabelDist.map((d) => (
@@ -518,18 +529,18 @@ export default function ExplorationPage() {
                 </div>
               </div>
 
-              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-5">
+              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5">
                 <h2 className="text-sm font-bold text-[#111827] mb-3">
                   Bagaimana sebaran panjang teks (Median, Rata-rata, Q3) per kelas?
                 </h2>
-                <div className="h-[270px]">
+                <div className="h-[260px] sm:h-[270px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={explore.length_stats} margin={{ top: 12, right: 12, left: -12, bottom: 4 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" vertical={false} />
-                      <XAxis dataKey="display" tick={{ fill: "#4B5563", fontSize: 12, fontWeight: 600 }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <XAxis dataKey="display" interval={0} tick={{ fill: "#4B5563", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                      <YAxis width={44} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
                       <Tooltip contentStyle={{ backgroundColor: "#111827", border: "none", borderRadius: 10, color: "#fff", fontSize: 12 }} />
-                      <Legend wrapperStyle={{ fontSize: 12 }} />
+                      <Legend wrapperStyle={{ fontSize: 11 }} />
                       <Bar dataKey="median" name="Median" fill="#6FCF97" radius={[6, 6, 0, 0]} />
                       <Bar dataKey="mean" name="Rata-rata" fill="#1F6B3B" radius={[6, 6, 0, 0]} />
                       <Bar dataKey="q3" name="Kuartil 3 (Q3)" fill="#0F3D22" radius={[6, 6, 0, 0]} />
@@ -539,7 +550,7 @@ export default function ExplorationPage() {
               </div>
 
               {/* Source x Label Heatmap */}
-              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-5 overflow-x-auto">
+              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 overflow-x-auto">
                 <h2 className="text-sm font-bold text-[#111827] mb-3">
                   Bagaimana proporsi label di setiap domain sumber?
                 </h2>
@@ -581,7 +592,7 @@ export default function ExplorationPage() {
               </div>
 
               {/* Top 15 Articles */}
-              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-5">
+              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5">
                 <h2 className="text-sm font-bold text-[#111827] mb-3">
                   Artikel mana yang menyumbang potongan teks terbanyak?
                 </h2>
@@ -615,7 +626,7 @@ export default function ExplorationPage() {
             </div>
 
             {/* Word Cloud & Top N-Grams per Class */}
-            <div className="bg-white border border-[#D5DDD8] rounded-2xl p-5 space-y-4">
+            <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold text-[#111827]">Word Cloud dan Top N-Gram per Kelas</h2>
@@ -628,7 +639,7 @@ export default function ExplorationPage() {
                       id="topn-select"
                       value={topN}
                       onChange={(e) => setTopN(Number(e.target.value))}
-                      className="min-h-[38px] rounded-lg border border-[#85948B] px-2.5 text-xs font-bold bg-white"
+                      className="min-h-[44px] sm:min-h-[38px] rounded-lg border border-[#85948B] px-2.5 text-xs font-bold bg-white"
                     >
                       {[10, 15, 20, 25, 30].map((n) => (
                         <option key={n} value={n}>{n}</option>
@@ -641,7 +652,7 @@ export default function ExplorationPage() {
                       id="ngram-select"
                       value={ngramMode}
                       onChange={(e) => setNgramMode(e.target.value as "both" | "unigram" | "bigram")}
-                      className="min-h-[38px] rounded-lg border border-[#85948B] px-2.5 text-xs font-bold bg-white"
+                      className="min-h-[44px] sm:min-h-[38px] rounded-lg border border-[#85948B] px-2.5 text-xs font-bold bg-white"
                     >
                       <option value="both">Unigram + Bigram</option>
                       <option value="unigram">Hanya Unigram</option>
@@ -651,7 +662,7 @@ export default function ExplorationPage() {
                 </div>
               </div>
 
-              <div className="inline-flex flex-wrap p-1 rounded-[10px] bg-[#F4F6F5] border border-[#D5DDD8]" role="tablist">
+              <div className="inline-flex flex-wrap p-1 rounded-[10px] bg-[#F4F6F5] border border-[#D5DDD8] gap-1" role="tablist">
                 {LABEL_ORDER.filter((cls) => selLabels.includes(cls)).map((cls) => {
                   const cnt = explore.label_distribution.find((d) => d.label === cls)?.count ?? 0;
                   return (
@@ -661,7 +672,7 @@ export default function ExplorationPage() {
                       role="tab"
                       aria-selected={activeTab === cls}
                       onClick={() => setActiveTab(cls)}
-                      className={`relative min-h-[40px] px-4 text-xs font-bold rounded-[8px] transition-colors inline-flex items-center gap-1.5 ${
+                      className={`relative min-h-[44px] sm:min-h-[40px] px-3.5 sm:px-4 text-xs font-bold rounded-[8px] transition-colors inline-flex items-center gap-1.5 ${
                         activeTab === cls ? "text-[#0F3D22]" : "text-[#4B5563] hover:text-[#111827]"
                       }`}
                     >
@@ -693,15 +704,15 @@ export default function ExplorationPage() {
                       {wcUrl && (
                         <a
                           href={wcUrl}
-                          download={`wordcloud_${activeTab.replace(" ", "_")}.png`}
-                          className="text-xs font-bold text-[#0F3D22] hover:underline inline-flex items-center gap-1"
+                          download={`wordcloud_${activeTab.replace(/\s+/g, "_")}.svg`}
+                          className="min-h-[40px] sm:min-h-0 px-2 sm:px-0 text-xs font-bold text-[#0F3D22] hover:underline inline-flex items-center gap-1"
                         >
                           <DownloadSimple size={14} aria-hidden="true" />
-                          Unduh PNG
+                          Unduh Word Cloud
                         </a>
                       )}
                     </div>
-                    <div className="relative rounded-xl border border-[#E5ECE8] bg-white p-2 overflow-hidden min-h-[220px] flex items-center justify-center">
+                    <div className="relative rounded-xl border border-[#E5ECE8] bg-white p-2 overflow-hidden min-h-[200px] sm:min-h-[220px] flex items-center justify-center">
                       {wcLoading && (
                         <div className="absolute inset-0 bg-white/80 flex items-center justify-center gap-2 text-xs font-semibold text-[#4B5563]">
                           <SpinnerGap size={16} className="animate-spin text-[#1F6B3B]" aria-hidden="true" />
@@ -710,6 +721,7 @@ export default function ExplorationPage() {
                       )}
                       {wcUrl && (
                         <img
+                          ref={wcImgRef}
                           key={wcUrl}
                           src={wcUrl}
                           onLoad={() => setWcLoading(false)}
@@ -737,11 +749,19 @@ export default function ExplorationPage() {
                           <BarChart
                             data={activeNgrams}
                             layout="vertical"
-                            margin={{ top: 4, right: 20, left: 10, bottom: 4 }}
+                            margin={{ top: 4, right: 16, left: 4, bottom: 4 }}
                           >
                             <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" horizontal={false} />
                             <XAxis type="number" tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
-                            <YAxis dataKey="term" type="category" width={115} tick={{ fill: "#111827", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                            <YAxis
+                              dataKey="term"
+                              type="category"
+                              width={96}
+                              tick={{ fill: "#111827", fontSize: 11, fontWeight: 600 }}
+                              tickFormatter={(v: string) => (v.length > 14 ? `${v.slice(0, 13)}...` : v)}
+                              axisLine={false}
+                              tickLine={false}
+                            />
                             <Tooltip contentStyle={{ backgroundColor: "#111827", border: "none", borderRadius: 10, color: "#fff", fontSize: 12 }} />
                             <Bar dataKey="count" name="Frekuensi" fill={LABEL_META[activeTab]?.bar || "#1F6B3B"} radius={[0, 6, 6, 0]} maxBarSize={18} />
                           </BarChart>

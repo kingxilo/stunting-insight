@@ -301,6 +301,7 @@ export default function AssistantPage() {
               type="button"
               onClick={handleDownloadTranscript}
               disabled={turns.length === 0}
+              aria-label="Unduh transkrip Markdown"
               className="min-h-[44px] sm:min-h-[38px] px-3 rounded-[10px] bg-white border border-[#D5DDD8] hover:border-[#0F3D22] hover:bg-[#F1F7F3] text-[#111827] font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
             >
               <DownloadSimple size={15} weight="bold" aria-hidden="true" />
@@ -384,11 +385,15 @@ export default function AssistantPage() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className={`flex gap-3 ${isUser ? "justify-end" : "justify-start items-start"}`}
+                    className={`flex gap-2 sm:gap-3 ${isUser ? "justify-end" : "justify-start items-start"}`}
                   >
-                    {!isUser && <AssistantMark size={30} />}
+                    {!isUser && (
+                      <span className="hidden sm:inline-flex shrink-0">
+                        <AssistantMark size={30} />
+                      </span>
+                    )}
 
-                    <div className={`min-w-0 ${isUser ? "max-w-[90%] sm:max-w-[78%]" : "flex-1 max-w-[94%] sm:max-w-[90%]"}`}>
+                    <div className={`min-w-0 ${isUser ? "max-w-[90%] sm:max-w-[78%]" : "flex-1 max-w-full sm:max-w-[90%]"}`}>
                       {isUser ? (
                         <div className="rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#1F6B3B] to-[#0F3D22] text-white px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap shadow-sm">
                           {turn.content}
@@ -413,7 +418,7 @@ export default function AssistantPage() {
                                     onClick={() =>
                                       setOpenSources((prev) => ({ ...prev, [idx]: !prev[idx] }))
                                     }
-                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F1F7F3] hover:bg-[#E6F5EC] border border-[#C6E6D2] text-xs font-bold text-[#0F3D22] transition-colors"
+                                    className="min-h-[38px] sm:min-h-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#F1F7F3] hover:bg-[#E6F5EC] border border-[#C6E6D2] text-xs font-bold text-[#0F3D22] transition-colors"
                                   >
                                     <BookOpen size={14} weight="bold" aria-hidden="true" />
                                     <span>
@@ -427,7 +432,7 @@ export default function AssistantPage() {
                               <button
                                 type="button"
                                 onClick={() => void handleCopy(turn.content, idx)}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold text-[#525E57] hover:text-[#0F3D22] hover:bg-[#F4F6F5] transition-colors"
+                                className="min-h-[38px] sm:min-h-0 inline-flex items-center gap-1 px-2.5 sm:px-2 py-1.5 sm:py-1 rounded-md text-xs font-semibold text-[#525E57] hover:text-[#0F3D22] hover:bg-[#F4F6F5] transition-colors"
                               >
                                 {copiedIdx === idx ? (
                                   <>
@@ -499,7 +504,7 @@ export default function AssistantPage() {
         </div>
 
         {/* Modern Integrated Composer */}
-        <div className="px-4 sm:px-6 py-4 bg-white border-t border-[#E5ECE8] shrink-0">
+        <div className="px-3 sm:px-6 pt-3 sm:pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#E5ECE8] shrink-0">
           <div className="w-full max-w-[740px] mx-auto space-y-2">
             {rateError && (
               <div
@@ -513,7 +518,7 @@ export default function AssistantPage() {
 
             <form
               onSubmit={handleSubmit}
-              className="flex items-end gap-2 rounded-2xl bg-[#F8FAF9] border border-[#85948B] focus-within:border-[#0F3D22] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#0F3D22]/15 p-2 transition-all"
+              className="flex items-end gap-2 rounded-2xl bg-[#F8FAF9] border border-[#85948B] focus-within:border-[#0F3D22] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#0F3D22]/15 p-1.5 sm:p-2 transition-all"
             >
               <label htmlFor="assistant-chat-input" className="sr-only">
                 Tulis pertanyaan untuk Asisten AI
@@ -531,14 +536,14 @@ export default function AssistantPage() {
                   }
                 }}
                 maxLength={MAX_CHARS}
-                placeholder="Tanyakan tentang performa model, analisis stunting, atau uji teks..."
-                className="flex-1 min-h-[42px] max-h-32 bg-transparent px-2.5 py-2 text-sm text-[#111827] placeholder:text-[#525E57] resize-none focus:outline-none"
+                placeholder="Tanyakan performa model, stunting, atau uji teks..."
+                className="flex-1 min-h-[44px] max-h-32 bg-transparent px-2.5 py-2.5 text-sm text-[#111827] placeholder:text-[#525E57] resize-none focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={streaming || !input.trim()}
                 aria-label="Kirim pesan"
-                className="min-h-[42px] px-4 rounded-xl bg-[#1F6B3B] hover:bg-[#0F3D22] text-white font-bold text-sm inline-flex items-center gap-1.5 disabled:opacity-45 transition-colors shrink-0"
+                className="min-h-[44px] min-w-[44px] px-3.5 sm:px-4 rounded-xl bg-[#1F6B3B] hover:bg-[#0F3D22] text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-45 transition-colors shrink-0"
               >
                 {streaming ? (
                   <SpinnerGap size={17} className="animate-spin" aria-hidden="true" />
