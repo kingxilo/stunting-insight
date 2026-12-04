@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  /* Semantic Color Tokens (Emerald Healthcare Analytics) */
+  --color-primary: #1F6B3B;
+  --color-primary-dark: #0F3D22;
+  --color-accent: #2E9E5B;
+  --color-accent-soft: #E6F5EC;
+  --color-background: #F4F6F5;
+  --color-card: #FFFFFF;
+  --color-border: #D5DDD8;
+  --color-border-strong: #85948B;
+  --color-text: #111827;
+  --color-text-secondary: #4B5563;
+  --color-text-muted: #525E57;
+
+  /* Backward-compatible aliases */
+  --bg-content: var(--color-background);
+  --card-bg: var(--color-card);
+  --border: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --green-primary: var(--color-primary);
+  --green-dark: var(--color-primary-dark);
+  --green-accent: var(--color-accent);
+  --green-light: var(--color-accent-soft);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+
+  /* 4/8px Spacing & Radius Tokens */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-badge: 6px;
+  --header-height: 76px;
+
+  /* Motion Timing Tokens */
+  --duration-fast: 150ms;
+  --duration-normal: 240ms;
+  --duration-slow: 420ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+.font-editorial {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-editorial-grid {
+  background-color: #F8FAF9;
+  background-image:
+    radial-gradient(ellipse 72% 48% at 75% 4%, rgba(46, 158, 91, 0.1), transparent 64%),
+    radial-gradient(ellipse 52% 42% at 14% 12%, rgba(15, 61, 34, 0.05), transparent 60%),
+    radial-gradient(rgba(15, 61, 34, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Base-layer typography & interaction affordances (ui-ux-pro-max + WCAG 2.2 AA). */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"] {
+    cursor: pointer;
+    scroll-margin-bottom: 84px;
+  }
+
+  input,
+  textarea,
+  select {
+    scroll-margin-bottom: 84px;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2.5px solid var(--color-primary-dark);
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background: var(--color-primary-dark);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(15, 61, 34, 0.28);
+  transition: top var(--duration-fast) var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  top: 14px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.dark-wave-panel {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(46, 158, 91, 0.34) 0%, transparent 48%),
+    radial-gradient(circle at 15% 85%, rgba(31, 107, 59, 0.42) 0%, transparent 55%),
+    repeating-radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 14px),
+    linear-gradient(150deg, #0F3D22 0%, #071E11 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
