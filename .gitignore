@@ -1,13 +1,15 @@
 .venv/
+.agents/
+.vercel/
+/node_modules/
 __pycache__/
 *.pyc
 .pytest_cache/
 .env
-*.zip
+/*.zip
 hasil_jurnal/
 frontend/node_modules/
 frontend/dist/
 frontend/tsconfig.tsbuildinfo
 .DS_Store
 Thumbs.db
-.agents

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --no-audit --no-fund && cd frontend && npm ci --no-audit --no-fund",
+  "buildCommand": "cd frontend && npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/**/*.ts": {
+      "includeFiles": "api/_data/**",
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/downloads/hasil_nb_svm_stunting.zip",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"hasil_nb_svm_stunting.zip\""
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/zip"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/model/export-zip",
+      "destination": "/downloads/hasil_nb_svm_stunting.zip"
+    },
+    {
+      "source": "/((?!api/|assets/|spa-assets/|downloads/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
