@@ -318,7 +318,7 @@ export default function ExplorationPage() {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-4">
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 min-w-0">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold text-[#4B5563]">Label Kelas</span>
                 {!allLabelsSelected && (
@@ -353,7 +353,7 @@ export default function ExplorationPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold text-[#4B5563]">Sumber Domain</span>
                 {overview && !allSourcesSelected && (
@@ -388,7 +388,7 @@ export default function ExplorationPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-3 space-y-2">
+            <div className="lg:col-span-3 min-w-0 space-y-2">
               <label htmlFor="explore-keyword" className="block text-xs font-bold text-[#4B5563]">
                 Kata Kunci (judul / teks)
               </label>
@@ -508,13 +508,13 @@ export default function ExplorationPage() {
           <>
             {/* Charts 2x2 */}
             <div className="grid lg:grid-cols-2 gap-4">
-              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5">
+              <div className="min-w-0 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5">
                 <h2 className="text-sm font-bold text-[#111827] mb-3">
                   Berapa jumlah potongan teks per kelas pada filter aktif?
                 </h2>
-                <div className="h-[260px] sm:h-[270px]">
+                <div className="h-[260px] sm:h-[270px] w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={visibleLabelDist} margin={{ top: 12, right: 12, left: -12, bottom: 4 }}>
+                    <BarChart data={visibleLabelDist} margin={{ top: 12, right: 8, left: 0, bottom: 4 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" vertical={false} />
                       <XAxis dataKey="display" interval={0} tick={{ fill: "#4B5563", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
                       <YAxis width={44} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
@@ -529,13 +529,13 @@ export default function ExplorationPage() {
                 </div>
               </div>
 
-              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5">
+              <div className="min-w-0 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5">
                 <h2 className="text-sm font-bold text-[#111827] mb-3">
                   Bagaimana sebaran panjang teks (Median, Rata-rata, Q3) per kelas?
                 </h2>
-                <div className="h-[260px] sm:h-[270px]">
+                <div className="h-[260px] sm:h-[270px] w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={explore.length_stats} margin={{ top: 12, right: 12, left: -12, bottom: 4 }}>
+                    <BarChart data={explore.length_stats} margin={{ top: 12, right: 8, left: 0, bottom: 4 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" vertical={false} />
                       <XAxis dataKey="display" interval={0} tick={{ fill: "#4B5563", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
                       <YAxis width={44} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
@@ -550,7 +550,7 @@ export default function ExplorationPage() {
               </div>
 
               {/* Source x Label Heatmap */}
-              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 overflow-x-auto">
+              <div className="min-w-0 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 overflow-x-auto">
                 <h2 className="text-sm font-bold text-[#111827] mb-3">
                   Bagaimana proporsi label di setiap domain sumber?
                 </h2>
@@ -592,7 +592,7 @@ export default function ExplorationPage() {
               </div>
 
               {/* Top 15 Articles */}
-              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5">
+              <div className="min-w-0 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5">
                 <h2 className="text-sm font-bold text-[#111827] mb-3">
                   Artikel mana yang menyumbang potongan teks terbanyak?
                 </h2>
@@ -698,7 +698,7 @@ export default function ExplorationPage() {
                 </div>
               ) : (
                 <div className="grid lg:grid-cols-12 gap-5 items-start">
-                  <div className="lg:col-span-6 space-y-3">
+                  <div className="lg:col-span-6 min-w-0 space-y-3">
                     <div className="flex items-center justify-between">
                       <LabelBadge label={activeTab} />
                       {wcUrl && (
@@ -735,7 +735,7 @@ export default function ExplorationPage() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-6">
+                  <div className="lg:col-span-6 min-w-0">
                     <div className="text-xs font-bold text-[#4B5563] mb-2">
                       Top {topN} N-Gram ({LABEL_META[activeTab]?.display})
                     </div>

@@ -212,7 +212,7 @@ export function AppShell({ children, disclaimer }: Props) {
       </AnimatePresence>
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 w-full flex flex-col overflow-x-clip">
         {/* Sticky Topbar (64px di mobile agar hemat ruang, 72px di desktop sejajar sidebar) */}
         <header
           className={`sticky top-0 z-40 h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 flex items-center transition-all duration-200 border-b ${
@@ -247,8 +247,8 @@ export function AppShell({ children, disclaimer }: Props) {
 
         <main
           id="main-content"
-          className={`flex-1 px-4 sm:px-6 lg:px-8 max-w-[1380px] w-full mx-auto ${
-            location.pathname === "/asisten" ? "pt-3 pb-3 sm:pt-4 sm:pb-4" : "pt-5 sm:pt-6 pb-24 lg:pb-12"
+          className={`flex-1 min-w-0 px-3.5 sm:px-6 lg:px-8 max-w-[1380px] w-full mx-auto ${
+            location.pathname === "/asisten" ? "pt-3 pb-3 sm:pt-4 sm:pb-4" : "pt-4 sm:pt-6 pb-24 lg:pb-12"
           }`}
         >
           {children}

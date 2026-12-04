@@ -256,9 +256,9 @@ export default function ModelPage() {
             </table>
           </div>
 
-          <div className="h-[290px]">
+          <div className="h-[290px] w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={groupedComp} margin={{ top: 10, right: 12, left: -12, bottom: 16 }}>
+              <BarChart data={groupedComp} margin={{ top: 10, right: 8, left: 0, bottom: 16 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" vertical={false} />
                 <XAxis dataKey="metrik" interval={0} angle={-16} textAnchor="end" height={44} tick={{ fill: "#4B5563", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
                 <YAxis width={42} domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
@@ -419,12 +419,12 @@ export default function ModelPage() {
 
           {valTab === "cv" && (
             <div className="space-y-4">
-              <div className="h-[270px]">
+              <div className="h-[270px] w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={cvFoldData} margin={{ top: 12, right: 16, left: -12, bottom: 4 }}>
+                  <LineChart data={cvFoldData} margin={{ top: 12, right: 10, left: 0, bottom: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" />
                     <XAxis dataKey="fold" tick={{ fill: "#4B5563", fontSize: 12, fontWeight: 600 }} />
-                    <YAxis domain={[0.65, 0.95]} tick={{ fill: "#525E57", fontSize: 11 }} />
+                    <YAxis width={42} domain={[0.65, 0.95]} tick={{ fill: "#525E57", fontSize: 11 }} />
                     <Tooltip contentStyle={{ backgroundColor: "#111827", border: "none", borderRadius: 10, color: "#fff", fontSize: 12 }} />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
                     <Line type="monotone" dataKey="nb_f1" name="Naive Bayes F1-Macro" stroke="#2E9E5B" strokeWidth={3} dot={{ r: 5 }} />
@@ -440,12 +440,12 @@ export default function ModelPage() {
               <p className="text-xs text-[#4B5563]">
                 Memperbaiki duplikasi skenario split 80:20 di notebook menjadi perbandingan lengkap 80:20, 70:30, dan 60:40 (seed 42).
               </p>
-              <div className="h-[260px]">
+              <div className="h-[260px] w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={splitGrouped} margin={{ top: 10, right: 16, left: -12, bottom: 4 }}>
+                  <BarChart data={splitGrouped} margin={{ top: 10, right: 10, left: 0, bottom: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" vertical={false} />
                     <XAxis dataKey="split" tick={{ fill: "#4B5563", fontSize: 12, fontWeight: 600 }} />
-                    <YAxis domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} />
+                    <YAxis width={42} domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} />
                     <Tooltip contentStyle={{ backgroundColor: "#111827", border: "none", borderRadius: 10, color: "#fff", fontSize: 12 }} />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
                     <Bar dataKey="nb" name="Naive Bayes F1-Macro" fill="#6FCF97" radius={[8, 8, 0, 0]} maxBarSize={48} />
@@ -465,9 +465,9 @@ export default function ModelPage() {
                 <strong>{gs.train_articles} artikel ({gs.train_rows.toLocaleString("id-ID")} baris)</strong> dipisahkan ketat dari{" "}
                 <strong>{gs.test_articles} artikel baru ({gs.test_rows.toLocaleString("id-ID")} baris)</strong>.
               </div>
-              <div className="h-[290px]">
+              <div className="h-[290px] w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={groupComp} margin={{ top: 10, right: 16, left: -12, bottom: 20 }}>
+                  <BarChart data={groupComp} margin={{ top: 10, right: 10, left: 0, bottom: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F0" vertical={false} />
                     <XAxis dataKey="skenario" interval={0} angle={-14} textAnchor="end" height={48} tick={{ fill: "#4B5563", fontSize: 11, fontWeight: 600 }} />
                     <YAxis width={42} domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} />
@@ -484,7 +484,7 @@ export default function ModelPage() {
 
         {/* Error Analysis & Top Important Features */}
         <div className="grid xl:grid-cols-12 gap-4">
-          <div className="xl:col-span-7 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div className="min-w-0 xl:col-span-7 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 space-y-3">
             <div>
               <h2 className="text-base font-bold text-[#111827]">Analisis Kesalahan Prediksi (Uji 80:20)</h2>
               <p className="text-xs text-[#4B5563]">
@@ -563,7 +563,7 @@ export default function ModelPage() {
             </div>
           </div>
 
-          <div className="xl:col-span-5 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div className="min-w-0 xl:col-span-5 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 space-y-3">
             <div>
               <h2 className="text-base font-bold text-[#111827]">15 Fitur N-Gram Terpenting</h2>
               <p className="text-xs text-[#4B5563]">Bobot koefisien SVM Linear atau log-odds Naive Bayes per kelas.</p>

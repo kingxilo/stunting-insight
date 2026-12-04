@@ -260,7 +260,7 @@ export default function DashboardPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.36, delay: idx * 0.055, ease: [0.16, 1, 0.3, 1] }}
-              className={`rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 ${
+              className={`min-w-0 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 ${
                 kpi.featured
                   ? "bg-gradient-to-br from-[#1F6B3B] to-[#0F3D22] text-white shadow-[0_8px_22px_rgba(15,61,34,0.22)]"
                   : "bg-white border border-[#D5DDD8] hover:border-[#B4C7BC] hover:shadow-sm"
@@ -304,7 +304,7 @@ export default function DashboardPage() {
 
         {/* Row 2: Hatched Analytics | Best Model | Top Articles (1-col phone -> 2-col tablet -> 12-col desktop) */}
         <div className="grid md:grid-cols-2 xl:grid-cols-12 gap-4">
-          <div className="md:col-span-2 xl:col-span-6 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col">
+          <div className="min-w-0 md:col-span-2 xl:col-span-6 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h2 className="text-base font-bold text-[#111827]">
@@ -339,9 +339,9 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="h-[250px] w-full">
+            <div className="h-[250px] w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={barData} margin={{ top: 14, right: 12, left: -12, bottom: 4 }}>
+                <BarChart data={barData} margin={{ top: 14, right: 8, left: 0, bottom: 4 }}>
                   <defs>
                     <pattern id="hatchedBar" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
                       <rect width="9" height="9" fill="#F1F5F3" />
@@ -377,7 +377,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="md:col-span-1 xl:col-span-3 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div className="min-w-0 md:col-span-1 xl:col-span-3 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
             <div>
               <h2 className="text-base font-bold text-[#111827] mb-2">Model Terbaik (5-Fold CV)</h2>
               <div className="text-2xl font-extrabold text-[#0F3D22] mb-1">{summ.best_model_name}</div>
@@ -410,7 +410,7 @@ export default function DashboardPage() {
             </button>
           </div>
 
-          <div className="md:col-span-1 xl:col-span-3 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col">
+          <div className="min-w-0 md:col-span-1 xl:col-span-3 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col">
             <div className="flex items-center justify-between gap-2 mb-3">
               <h2 className="text-base font-bold text-[#111827]">Artikel Terbanyak</h2>
               <button
@@ -431,7 +431,7 @@ export default function DashboardPage() {
                     <div className="text-xs font-bold text-[#111827] truncate" title={art.judul}>
                       {art.judul}
                     </div>
-                    <div className="text-[0.72rem] text-[#4B5563]">
+                    <div className="text-[0.72rem] text-[#4B5563] truncate">
                       {art.sumber} · <strong className="text-[#111827]">{art.jumlah_potongan} potongan</strong>
                     </div>
                   </div>
@@ -443,7 +443,7 @@ export default function DashboardPage() {
 
         {/* Row 3: Model Performance | Semi-Circle Gauge | Dark Training Time Card */}
         <div className="grid md:grid-cols-2 xl:grid-cols-12 gap-4">
-          <div className="md:col-span-2 xl:col-span-5 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div className="min-w-0 md:col-span-2 xl:col-span-5 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <h2 className="text-base font-bold text-[#111827]">Performa Model (Split 80:20)</h2>
@@ -507,7 +507,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="md:col-span-1 xl:col-span-4 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div className="min-w-0 md:col-span-1 xl:col-span-4 bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
             <h2 className="text-base font-bold text-[#111827] mb-2">Proporsi Kelas Stunting</h2>
             <HalfDonutGauge
               sehat={ds.label_counts.sehat ?? 0}
@@ -516,7 +516,7 @@ export default function DashboardPage() {
             />
           </div>
 
-          <div className="md:col-span-1 xl:col-span-3 dark-wave-panel rounded-2xl p-4 sm:p-5 text-white flex flex-col justify-between min-h-[250px]">
+          <div className="min-w-0 md:col-span-1 xl:col-span-3 dark-wave-panel rounded-2xl p-4 sm:p-5 text-white flex flex-col justify-between min-h-[250px]">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <h2 className="text-base font-bold">Waktu Latih</h2>

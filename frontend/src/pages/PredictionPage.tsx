@@ -139,7 +139,7 @@ export default function PredictionPage() {
             )}
 
             <div className="grid md:grid-cols-12 gap-4 items-end">
-              <div className="md:col-span-7">
+              <div className="md:col-span-7 min-w-0">
                 <label htmlFor="pred-judul" className="block text-xs font-bold text-[#111827] mb-1.5">
                   Judul Artikel (opsional)
                 </label>
@@ -156,7 +156,7 @@ export default function PredictionPage() {
                   className="w-full min-h-[44px] rounded-[10px] border border-[#85948B] px-3.5 text-sm bg-white"
                 />
               </div>
-              <div className="md:col-span-5">
+              <div className="md:col-span-5 min-w-0">
                 <div className="text-xs font-bold text-[#111827] mb-1.5">Mode Tampilan</div>
                 <div className="grid grid-cols-3 gap-1 p-1 rounded-[10px] bg-[#F4F6F5] border border-[#D5DDD8]" role="tablist">
                   {(["Bandingkan", "SVM Linear", "Naive Bayes"] as const).map((m) => (

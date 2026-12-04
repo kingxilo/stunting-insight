@@ -216,23 +216,25 @@ export default function LandingPage() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 justify-self-end">
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => navigate("/dashboard")}
-              className="hidden sm:inline-flex min-h-[40px] px-5 text-[0.83rem]"
-            >
-              <span>Buka Dashboard</span>
-              <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
-            </Button>
+          <div className="flex items-center gap-2 justify-self-end shrink-0">
+            <div className="hidden lg:block">
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => navigate("/dashboard")}
+                className="min-h-[40px] px-5 text-[0.83rem]"
+              >
+                <span>Buka Dashboard</span>
+                <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+              </Button>
+            </div>
 
             <button
               type="button"
               onClick={() => setMobileMenu((v) => !v)}
               aria-expanded={mobileMenu}
               aria-label="Buka menu navigasi"
-              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full bg-white border border-zinc-300 text-zinc-900 text-sm font-semibold"
+              className="lg:hidden inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-full bg-white border border-zinc-300 text-zinc-900 text-sm font-semibold shrink-0"
             >
               {mobileMenu ? <X size={18} aria-hidden="true" /> : <List size={18} aria-hidden="true" />}
               <span>Menu</span>
@@ -298,7 +300,7 @@ export default function LandingPage() {
           <section className="py-6 sm:py-8 lg:min-h-[calc(100dvh-68px)] lg:py-10 lg:flex lg:items-center">
             <div className="w-full grid lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 items-center">
               {/* Left Editorial Column */}
-              <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+              <div className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-6">
                 <div className="space-y-3.5 sm:space-y-4">
                   <motion.h1
                     initial={{ opacity: 0, y: 16 }}
@@ -379,7 +381,7 @@ export default function LandingPage() {
               </div>
 
               {/* Right Gallery Hero Frame: Stacked Cleanly on Phones, Floating Frosted Dock on Tablet/Desktop */}
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-6 min-w-0">
                 {!data ? (
                   <SkeletonCard className="w-full h-[360px] sm:h-[460px]" />
                 ) : (
@@ -516,7 +518,7 @@ export default function LandingPage() {
 
                   <CardContent className="grid lg:grid-cols-12 gap-6 items-stretch">
                     {/* Modern Prompt-Box Input Studio */}
-                    <div className="lg:col-span-6 flex flex-col">
+                    <div className="lg:col-span-6 min-w-0 flex flex-col">
                       <label htmlFor="landing-demo-textarea" className="text-xs font-bold text-zinc-800 mb-2">
                         Teks artikel atau catatan pertumbuhan
                       </label>
@@ -567,7 +569,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* Right Output Comparison */}
-                    <div className="lg:col-span-6 flex flex-col">
+                    <div className="lg:col-span-6 min-w-0 flex flex-col">
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span className="text-xs font-bold text-zinc-800">Hasil Prediksi Kedua Model</span>
                         {pred && (
@@ -651,7 +653,7 @@ export default function LandingPage() {
 
           {/* SECTION 4: Asymmetric Bento Pair (Sources + Non-Medical Scope) */}
           <section id="sumber-data" className="scroll-mt-[84px] mt-10 sm:mt-12 grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-            <Card className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between">
+            <Card className="lg:col-span-7 min-w-0 p-5 sm:p-7 flex flex-col justify-between">
               <div>
                 <CardHeader className="mb-5">
                   <CardTitle>Atribusi Sumber Artikel</CardTitle>
@@ -706,7 +708,7 @@ export default function LandingPage() {
               </div>
             </Card>
 
-            <div className="lg:col-span-5 dark-wave-panel rounded-[22px] p-6 sm:p-7 text-white flex flex-col justify-between shadow-[0_18px_40px_-18px_rgba(7,30,17,0.45)]">
+            <div className="lg:col-span-5 min-w-0 dark-wave-panel rounded-[22px] p-5 sm:p-7 text-white flex flex-col justify-between shadow-[0_18px_40px_-18px_rgba(7,30,17,0.45)]">
               <div>
                 <Badge variant="dark" className="mb-3 uppercase tracking-wider text-[0.68rem]">
                   Batasan Penggunaan

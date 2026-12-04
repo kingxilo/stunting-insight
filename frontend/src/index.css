@@ -77,6 +77,10 @@ body {
 
 /* Base-layer typography & interaction affordances (ui-ux-pro-max + WCAG 2.2 AA). */
 @layer base {
+  .grid > * {
+    min-width: 0;
+  }
+
   h1,
   h2,
   h3 {
