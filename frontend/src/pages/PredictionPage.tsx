@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   ChatsCircle,
   CheckCircle,
@@ -15,6 +16,7 @@ import {
   ScoreBarList,
   SkeletonCard,
 } from "../components/MotionPrimitives";
+import { Badge, Button, FeaturePageHeader, GlassCard } from "../components/ui/primitives";
 
 export default function PredictionPage() {
   const navigate = useNavigate();
@@ -86,7 +88,6 @@ export default function PredictionPage() {
     textareaRef.current?.focus();
   };
 
-  // Deteksi jika pengguna mengubah teks/judul setelah prediksi terakhir (mencegah hasil basi dianggap terbaru)
   const isDirty = Boolean(
     res && (teks.trim() !== res.teks_asli.trim() || judul.trim() !== res.judul.trim()),
   );
@@ -96,51 +97,51 @@ export default function PredictionPage() {
   return (
     <PageTransition>
       <div className="space-y-5">
-        <div>
-          <h1 className="text-2xl sm:text-[1.95rem] font-extrabold tracking-tight text-[#111827]">
-            Prediksi Teks
-          </h1>
-          <p className="text-sm text-[#4B5563] mt-0.5">
-            Uji klasifikasi teks artikel atau informasi kesehatan anak untuk membandingkan skor relatif SVM Linear dan probabilitas Naive Bayes.
-          </p>
-        </div>
+        <FeaturePageHeader
+          title="Prediksi Teks"
+          badge={
+            typeof res?.matched_tokens === "number" ? (
+              <Badge variant={hasZeroMatch ? "rose" : "emerald"} className="font-mono-num">
+                {res.matched_tokens} fitur TF-IDF cocok
+              </Badge>
+            ) : undefined
+          }
+        />
 
         <div className="space-y-4">
-          <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 sm:p-5 space-y-4">
+          <GlassCard className="p-4 sm:p-5 space-y-4">
             {samples.length > 0 && (
-              <div>
-                <div className="text-xs font-bold text-[#4B5563] mb-2">Contoh Uji dari Notebook</div>
-                <div className="grid sm:grid-cols-3 gap-2.5">
-                  {samples.map((s, i) => {
-                    const isSelected = activeSampleIdx === i && !isDirty;
-                    return (
-                      <button
-                        key={i}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() => {
-                          setActiveSampleIdx(i);
-                          setJudul(s.judul);
-                          setTeks(s.teks);
-                          void runPredict(s.teks, s.judul);
-                        }}
-                        className={`min-h-[44px] px-3.5 py-2 rounded-[10px] border text-left text-xs font-bold transition-colors ${
-                          isSelected
-                            ? "bg-[#E6F5EC] border-[#1F6B3B] text-[#0F3D22]"
-                            : "bg-[#F8FAF9] hover:bg-[#E6F5EC] border-[#D5DDD8] hover:border-[#1F6B3B] text-[#111827]"
-                        }`}
-                      >
-                        {s.nama}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-zinc-500 mr-1">Contoh cepat:</span>
+                {samples.map((s, i) => {
+                  const isSelected = activeSampleIdx === i && !isDirty;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        setActiveSampleIdx(i);
+                        setJudul(s.judul);
+                        setTeks(s.teks);
+                        void runPredict(s.teks, s.judul);
+                      }}
+                      className={`min-h-[42px] sm:min-h-[36px] px-3.5 py-1.5 rounded-full border text-xs font-bold transition-all ${
+                        isSelected
+                          ? "emerald-btn-glow border-transparent text-white"
+                          : "bg-white/75 hover:bg-brand-50/90 border-emerald-950/10 hover:border-brand-500/45 text-zinc-800 hover:text-brand-900"
+                      }`}
+                    >
+                      {s.nama}
+                    </button>
+                  );
+                })}
               </div>
             )}
 
             <div className="grid md:grid-cols-12 gap-4 items-end">
               <div className="md:col-span-7 min-w-0">
-                <label htmlFor="pred-judul" className="block text-xs font-bold text-[#111827] mb-1.5">
+                <label htmlFor="pred-judul" className="block text-xs font-bold text-zinc-700 mb-1.5">
                   Judul Artikel (opsional)
                 </label>
                 <input
@@ -152,13 +153,16 @@ export default function PredictionPage() {
                     setJudul(e.target.value);
                     setActiveSampleIdx(null);
                   }}
-                  placeholder="Opsional, digabungkan dengan teks seperti pipeline pelatihan"
-                  className="w-full min-h-[44px] rounded-[10px] border border-[#85948B] px-3.5 text-sm bg-white"
+                  placeholder="Judul artikel kesehatan anak..."
+                  className="w-full min-h-[44px] rounded-xl border border-emerald-950/15 px-3.5 text-sm bg-white/85 focus:bg-white focus:border-brand-700 focus:ring-2 focus:ring-brand-500/20 transition-all"
                 />
               </div>
               <div className="md:col-span-5 min-w-0">
-                <div className="text-xs font-bold text-[#111827] mb-1.5">Mode Tampilan</div>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-[10px] bg-[#F4F6F5] border border-[#D5DDD8]" role="tablist">
+                <div className="text-xs font-bold text-zinc-700 mb-1.5">Mode Tampilan</div>
+                <div
+                  className="grid grid-cols-3 gap-1 p-1 rounded-full bg-white/75 border border-emerald-950/10"
+                  role="tablist"
+                >
                   {(["Bandingkan", "SVM Linear", "Naive Bayes"] as const).map((m) => (
                     <button
                       key={m}
@@ -166,11 +170,18 @@ export default function PredictionPage() {
                       role="tab"
                       aria-selected={mode === m}
                       onClick={() => setMode(m)}
-                      className={`min-h-[44px] sm:min-h-[36px] rounded-[8px] text-xs font-bold transition-colors ${
-                        mode === m ? "bg-white text-[#0F3D22] border border-[#D5DDD8]" : "text-[#4B5563] hover:text-[#111827]"
+                      className={`relative min-h-[42px] sm:min-h-[36px] rounded-full text-xs font-bold transition-colors ${
+                        mode === m ? "text-brand-900" : "text-zinc-600 hover:text-zinc-950"
                       }`}
                     >
-                      {m}
+                      {mode === m && (
+                        <motion.span
+                          layoutId="pred-mode-pill"
+                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 bg-brand-100/90 rounded-full border border-brand-500/35"
+                        />
+                      )}
+                      <span className="relative z-10">{m}</span>
                     </button>
                   ))}
                 </div>
@@ -179,62 +190,70 @@ export default function PredictionPage() {
 
             <div>
               <div className="flex justify-between items-baseline mb-1.5">
-                <label htmlFor="pred-teks" className="text-xs font-bold text-[#111827]">
-                  Teks Artikel atau Paragraf (maksimal 3.000 karakter)
+                <label htmlFor="pred-teks" className="text-xs font-bold text-zinc-700">
+                  Teks Artikel
                 </label>
-                <span className="text-xs text-[#525E57] tabular-nums">{teks.length.toLocaleString("id-ID")} / 3.000</span>
+                <span className="text-xs font-mono-num text-zinc-500">
+                  {teks.length.toLocaleString("id-ID")} / 3.000
+                </span>
               </div>
-              <textarea
-                ref={textareaRef}
-                id="pred-teks"
-                rows={4}
-                maxLength={3000}
-                value={teks}
-                onChange={(e) => {
-                  setTeks(e.target.value);
-                  setActiveSampleIdx(null);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-                    e.preventDefault();
-                    void runPredict();
-                  }
-                }}
-                placeholder="Tempelkan paragraf artikel kesehatan anak... (Ctrl + Enter untuk langsung klasifikasi)"
-                className="w-full rounded-[10px] border border-[#85948B] p-3.5 text-sm bg-white leading-relaxed"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => void runPredict()}
-                  disabled={loading || !teks.trim()}
-                  className="w-full sm:w-auto min-h-[44px] px-5 rounded-[10px] bg-[#1F6B3B] hover:bg-[#0F3D22] text-white font-bold text-sm inline-flex items-center justify-center gap-2 disabled:opacity-55 transition-colors"
-                >
-                  {loading && <SpinnerGap size={16} className="animate-spin" aria-hidden="true" />}
-                  <span>{isDirty ? "Perbarui Klasifikasi" : "Klasifikasikan Teks"}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleClear}
-                  disabled={loading || (!teks && !judul && !res)}
-                  className="w-full sm:w-auto min-h-[44px] px-4 rounded-[10px] bg-white border border-[#85948B] hover:border-[#0F3D22] hover:bg-[#F1F7F3] text-[#111827] font-semibold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-45 transition-colors"
-                >
-                  <Eraser size={16} aria-hidden="true" />
-                  <span>Bersihkan</span>
-                </button>
+              <div className="rounded-2xl bg-white/80 border border-emerald-950/15 focus-within:bg-white focus-within:border-brand-700 focus-within:ring-4 focus-within:ring-brand-500/15 transition-all overflow-hidden">
+                <textarea
+                  ref={textareaRef}
+                  id="pred-teks"
+                  rows={4}
+                  maxLength={3000}
+                  value={teks}
+                  onChange={(e) => {
+                    setTeks(e.target.value);
+                    setActiveSampleIdx(null);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                      e.preventDefault();
+                      void runPredict();
+                    }
+                  }}
+                  placeholder="Tempelkan paragraf artikel kesehatan anak... (Ctrl + Enter)"
+                  className="w-full bg-transparent p-3.5 text-sm text-zinc-950 placeholder:text-zinc-400 leading-relaxed resize-y focus:outline-none"
+                />
+                <div className="px-3.5 py-2.5 bg-white/75 border-t border-emerald-950/[0.08] flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <Button
+                      variant="primary"
+                      size="md"
+                      onClick={() => void runPredict()}
+                      disabled={loading || !teks.trim()}
+                      className="w-full sm:w-auto"
+                    >
+                      {loading && <SpinnerGap size={16} className="animate-spin" aria-hidden="true" />}
+                      <span>{isDirty ? "Perbarui Klasifikasi" : "Klasifikasikan Teks"}</span>
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      onClick={handleClear}
+                      disabled={loading || (!teks && !judul && !res)}
+                      className="w-full sm:w-auto"
+                    >
+                      <Eraser size={16} aria-hidden="true" />
+                      <span>Bersihkan</span>
+                    </Button>
+                  </div>
+                  <span className="text-xs font-mono-num text-zinc-500 hidden sm:inline">Ctrl + Enter</span>
+                </div>
               </div>
-              <span className="text-xs text-[#525E57] hidden sm:inline">Pintasan: Ctrl + Enter</span>
             </div>
 
             {err && (
-              <div role="alert" className="rounded-xl bg-[#FEE2E2] border border-[#DC2626]/30 px-4 py-2.5 text-xs font-bold text-[#991B1B]">
+              <div
+                role="alert"
+                className="rounded-xl bg-rose-50/95 border border-rose-200 px-4 py-2.5 text-xs font-bold text-rose-900"
+              >
                 {err}
               </div>
             )}
-          </div>
+          </GlassCard>
 
           {loading && !res ? (
             <div className="grid md:grid-cols-2 gap-4">
@@ -244,12 +263,12 @@ export default function PredictionPage() {
           ) : res ? (
             <div className={`space-y-4 transition-opacity duration-200 ${isDirty ? "opacity-65" : "opacity-100"}`}>
               {isDirty && (
-                <div className="rounded-xl bg-[#F1F7F3] border border-[#2E9E5B]/40 px-4 py-2.5 text-xs font-semibold text-[#14532D] flex flex-wrap items-center justify-between gap-2">
-                  <span>Teks atau judul telah diubah. Hasil di bawah masih berasal dari input sebelumnya.</span>
+                <div className="rounded-2xl bg-brand-50/90 backdrop-blur-md border border-brand-500/35 px-4 py-2.5 text-xs font-semibold text-brand-900 flex flex-wrap items-center justify-between gap-2">
+                  <span>Input berubah sejak prediksi terakhir.</span>
                   <button
                     type="button"
                     onClick={() => void runPredict()}
-                    className="font-bold text-[#0F3D22] underline"
+                    className="font-bold text-brand-900 underline"
                   >
                     Perbarui sekarang
                   </button>
@@ -259,42 +278,33 @@ export default function PredictionPage() {
               {hasZeroMatch ? (
                 <div
                   role="alert"
-                  className="rounded-xl bg-[#FEE2E2] border border-[#DC2626]/35 px-4 py-3 text-xs sm:text-sm text-[#991B1B] flex items-start gap-2"
+                  className="rounded-2xl bg-rose-50/95 border border-rose-200 px-4 py-3 text-xs font-semibold text-rose-900 flex items-center gap-2"
                 >
-                  <WarningCircle size={18} weight="bold" className="shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>
-                    <strong>Tidak ada kata yang dikenali kamus TF-IDF model (0 kata cocok).</strong> Skor di bawah hanya mencerminkan bias bawaan kelas. Masukkan kalimat informasi kesehatan atau pertumbuhan anak yang relevan.
-                  </span>
+                  <WarningCircle size={17} weight="bold" className="shrink-0" aria-hidden="true" />
+                  <span>0 kata cocok dengan kamus TF-IDF. Masukkan kalimat kesehatan atau gizi anak.</span>
                 </div>
               ) : (
-                <>
-                  {res.char_len < 20 && (
-                    <div className="rounded-xl bg-[#FEF3C7] border border-[#D97706]/35 px-4 py-3 text-xs font-semibold text-[#92400E]">
-                      Teks kurang dari 20 karakter. Tambahkan konteks kalimat agar hasil klasifikasi lebih stabil.
-                    </div>
-                  )}
-
+                <div className="flex flex-wrap items-center gap-2">
                   {mode === "Bandingkan" && (
-                    res.agree ? (
-                      <div className="rounded-xl bg-[#E6F5EC] border border-[#2E9E5B]/35 px-4 py-3 text-xs sm:text-sm text-[#14532D] flex items-start gap-2">
-                        <CheckCircle size={18} weight="bold" className="shrink-0 mt-0.5 text-[#1F6B3B]" aria-hidden="true" />
-                        <span>
-                          <strong>Kedua model sepakat:</strong> SVM Linear dan Naive Bayes sama-sama memprediksi{" "}
-                          <strong>{LABEL_META[res.svm.label]?.display || res.svm.label}</strong>.
-                        </span>
-                      </div>
-                    ) : (
-                      <div className="rounded-xl bg-[#FEF3C7] border border-[#D97706]/35 px-4 py-3 text-xs sm:text-sm text-[#92400E] flex items-start gap-2">
-                        <WarningCircle size={18} weight="bold" className="shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>
-                          <strong>Kedua model berbeda pendapat:</strong> SVM Linear memprediksi{" "}
-                          <strong>{LABEL_META[res.svm.label]?.display || res.svm.label}</strong>, sedangkan Naive Bayes memprediksi{" "}
-                          <strong>{LABEL_META[res.nb.label]?.display || res.nb.label}</strong>. Periksa sebaran skor masing-masing kelas di bawah.
-                        </span>
-                      </div>
-                    )
+                    <Badge variant={res.agree ? "emerald" : "amber"} className="px-3 py-1 text-xs">
+                      {res.agree ? (
+                        <CheckCircle size={14} weight="fill" aria-hidden="true" />
+                      ) : (
+                        <WarningCircle size={14} weight="fill" aria-hidden="true" />
+                      )}
+                      <span>
+                        {res.agree
+                          ? `Model Sepakat: ${LABEL_META[res.svm.label]?.display || res.svm.label}`
+                          : `Berbeda: SVM ${LABEL_META[res.svm.label]?.display || res.svm.label} · NB ${LABEL_META[res.nb.label]?.display || res.nb.label}`}
+                      </span>
+                    </Badge>
                   )}
-                </>
+                  {res.char_len < 20 && (
+                    <Badge variant="amber" className="px-3 py-1 text-xs">
+                      Teks &lt; 20 karakter
+                    </Badge>
+                  )}
+                </div>
               )}
 
               <div className={`grid gap-4 ${mode === "Bandingkan" ? "md:grid-cols-2" : "grid-cols-1"}`}>
@@ -306,24 +316,18 @@ export default function PredictionPage() {
                 )}
               </div>
 
-              <div className="bg-white border border-[#D5DDD8] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setShowClean((v) => !v)}
-                    className="text-xs font-bold text-[#0F3D22] hover:underline py-2"
-                  >
-                    {showClean ? "Sembunyikan hasil pembersihan teks" : "Lihat hasil pembersihan teks (preprocessing)"}
-                  </button>
-                  {typeof res.matched_tokens === "number" && (
-                    <span className="text-xs font-semibold text-[#525E57] bg-[#F4F6F5] border border-[#E5ECE8] rounded-md px-2.5 py-1 tabular-nums">
-                      {res.matched_tokens} fitur TF-IDF cocok
-                    </span>
-                  )}
-                </div>
-
+              <GlassCard className="p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
+                  onClick={() => setShowClean((v) => !v)}
+                  className="min-h-[40px] px-3 rounded-full text-xs font-bold text-brand-900 hover:bg-brand-100/70 transition-colors"
+                >
+                  {showClean ? "Sembunyikan hasil preprocessing" : "Hasil preprocessing"}
+                </button>
+
+                <Button
+                  variant="secondary"
+                  size="sm"
                   onClick={() =>
                     navigate("/asisten", {
                       state: {
@@ -331,18 +335,18 @@ export default function PredictionPage() {
                       },
                     })
                   }
-                  className="min-h-[42px] px-4 rounded-[10px] bg-white border border-[#85948B] hover:border-[#0F3D22] hover:bg-[#F1F7F3] text-[#111827] font-semibold text-xs inline-flex items-center gap-2 transition-colors"
+                  className="w-full sm:w-auto"
                 >
                   <ChatsCircle size={16} weight="bold" aria-hidden="true" />
-                  <span>Tanya Asisten AI tentang hasil ini</span>
-                </button>
+                  <span>Tanya Asisten AI</span>
+                </Button>
 
                 {showClean && (
-                  <pre className="w-full rounded-xl bg-[#F4F6F5] border border-[#E5ECE8] p-3 text-xs text-[#111827] whitespace-pre-wrap font-mono">
+                  <pre className="w-full rounded-xl bg-white/80 border border-emerald-950/[0.08] p-3 text-xs text-zinc-900 whitespace-pre-wrap font-mono">
                     {res.teks_bersih || "(kosong setelah pembersihan)"}
                   </pre>
                 )}
-              </div>
+              </GlassCard>
             </div>
           ) : null}
         </div>

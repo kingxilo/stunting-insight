@@ -20,30 +20,31 @@ import {
 import { api } from "../lib/api";
 import type { ChatTurn } from "../lib/types";
 import { LabelBadge, PageTransition } from "../components/MotionPrimitives";
+import { Badge, GlassCard } from "../components/ui/primitives";
 
 const PROMPT_CARDS = [
   {
     icon: Scales,
-    title: "Bandingkan Naive Bayes vs SVM",
-    subtitle: "Ringkasan akurasi, F1-Macro, 5-Fold CV, dan Group Split",
+    title: "Naive Bayes vs SVM",
+    subtitle: "Metrik 80:20, 5-Fold CV, dan Group Split",
     prompt: "Model mana yang lebih baik dan apa buktinya dari 80:20, 5-Fold CV, dan Group Split?",
   },
   {
     icon: Sparkle,
-    title: "Kenapa kelas stunting sulit?",
-    subtitle: "Analisis recall rendah dan kesalahan prediksi model",
+    title: "Kelas stunting tersulit",
+    subtitle: "Analisis recall dan kesalahan prediksi",
     prompt: "Kenapa kelas stunting paling sulit diprediksi oleh Naive Bayes?",
   },
   {
     icon: MagnifyingGlass,
-    title: "Cari artikel referensi WHO",
-    subtitle: "Telusuri korpus resmi seputar pencegahan & ASI eksklusif",
+    title: "Referensi artikel WHO",
+    subtitle: "Telusuri korpus ASI eksklusif & pencegahan",
     prompt: "/cari pencegahan stunting asi eksklusif who",
   },
   {
     icon: Brain,
-    title: "Uji klasifikasi kalimat cepat",
-    subtitle: "Jalankan prediksi NB dan SVM langsung di ruang chat",
+    title: "Uji kalimat cepat",
+    subtitle: "Klasifikasi langsung NB & SVM di chat",
     prompt:
       "/klasifikasi Anak balita menunjukkan pertumbuhan tinggi badan normal sesuai kurva WHO dan rutin posyandu.",
   },
@@ -58,7 +59,7 @@ function renderInlineMarkdown(text: string): ReactNode[] {
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={i} className="font-bold text-[#111827]">
+        <strong key={i} className="font-bold text-zinc-950">
           {part.slice(2, -2)}
         </strong>
       );
@@ -67,7 +68,7 @@ function renderInlineMarkdown(text: string): ReactNode[] {
       return (
         <code
           key={i}
-          className="px-1.5 py-0.5 rounded bg-[#F1F7F3] border border-[#D5DDD8] text-[#0F3D22] font-mono text-[0.82em]"
+          className="px-1.5 py-0.5 rounded bg-brand-100/80 border border-brand-500/25 text-brand-900 font-mono text-[0.82em]"
         >
           {part.slice(1, -1)}
         </code>
@@ -80,7 +81,7 @@ function renderInlineMarkdown(text: string): ReactNode[] {
 function FormattedMessage({ content }: { content: string }) {
   const lines = content.split("\n");
   return (
-    <div className="space-y-1.5 text-sm leading-relaxed text-[#111827]">
+    <div className="space-y-1.5 text-sm leading-relaxed text-zinc-900">
       {lines.map((raw, idx) => {
         const line = raw.trimEnd();
         if (!line.trim()) {
@@ -88,14 +89,14 @@ function FormattedMessage({ content }: { content: string }) {
         }
         if (line.startsWith("### ")) {
           return (
-            <h3 key={idx} className="text-[0.95rem] font-extrabold text-[#0F3D22] pt-1">
+            <h3 key={idx} className="text-[0.95rem] font-extrabold text-brand-900 pt-1">
               {renderInlineMarkdown(line.slice(4))}
             </h3>
           );
         }
         if (line.startsWith("## ")) {
           return (
-            <h2 key={idx} className="text-base font-extrabold text-[#0F3D22] pt-1">
+            <h2 key={idx} className="text-base font-extrabold text-brand-900 pt-1">
               {renderInlineMarkdown(line.slice(3))}
             </h2>
           );
@@ -104,7 +105,7 @@ function FormattedMessage({ content }: { content: string }) {
           return (
             <blockquote
               key={idx}
-              className="border-l-[3px] border-[#2E9E5B] pl-3 py-0.5 text-xs text-[#4B5563] italic"
+              className="border-l-[3px] border-brand-500 pl-3 py-0.5 text-xs text-zinc-600 italic"
             >
               {renderInlineMarkdown(line.slice(2))}
             </blockquote>
@@ -113,7 +114,7 @@ function FormattedMessage({ content }: { content: string }) {
         if (line.startsWith("- ") || line.startsWith("* ")) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2E9E5B] mt-2 shrink-0" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 shrink-0" aria-hidden="true" />
               <div className="flex-1">{renderInlineMarkdown(line.slice(2))}</div>
             </div>
           );
@@ -135,7 +136,7 @@ function AssistantMark({ size = 32 }: { size?: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="40" height="40" rx="10" fill="#0F3D22" />
+      <rect width="40" height="40" rx="11" fill="#0F3D22" />
       <path
         d="M10.5 14.5C10.5 12.6 12.1 11.5 14.4 11.5H18.8V14.2H14.6C13.7 14.2 13.3 14.6 13.3 15.2C13.3 15.8 13.8 16.1 14.9 16.4L16.5 16.8C18.7 17.4 19.7 18.6 19.7 20.5C19.7 22.8 18 24.3 15.2 24.3H10.5V21.5H15.1C16.2 21.5 16.8 21.1 16.8 20.4C16.8 19.8 16.3 19.4 15.1 19.1L13.6 18.7C11.5 18.1 10.5 16.8 10.5 14.5Z"
         fill="#FFFFFF"
@@ -178,14 +179,14 @@ export default function AssistantPage() {
     const text = rawText.trim();
     if (!text || streaming) return;
     if (text.length > MAX_CHARS) {
-      setRateError(`Panjang pesan dibatasi maksimal ${MAX_CHARS.toLocaleString("id-ID")} karakter.`);
+      setRateError(`Panjang pesan maksimal ${MAX_CHARS.toLocaleString("id-ID")} karakter.`);
       return;
     }
 
     const now = Date.now();
     timestampsRef.current = timestampsRef.current.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
     if (timestampsRef.current.length >= RATE_LIMIT_COUNT) {
-      setRateError("Batas 20 pesan per 10 menit tercapai. Tunggu sebentar sebelum mengirim pertanyaan baru.");
+      setRateError("Batas 20 pesan per 10 menit tercapai. Tunggu sebentar.");
       return;
     }
     timestampsRef.current.push(now);
@@ -281,18 +282,16 @@ export default function AssistantPage() {
 
   return (
     <PageTransition>
-      <div className="bg-white border border-[#D5DDD8] rounded-2xl shadow-[0_12px_34px_rgba(15,61,34,0.06)] flex flex-col h-[calc(100dvh-92px)] lg:h-[calc(100dvh-104px)] min-h-[420px] max-h-[840px] overflow-hidden">
-        {/* Compact Workspace Header */}
-        <header className="px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-[#E5ECE8] bg-white flex items-center justify-between gap-2.5 sm:gap-3 shrink-0">
+      <GlassCard className="flex flex-col h-[calc(100dvh-92px)] lg:h-[calc(100dvh-104px)] min-h-[420px] max-h-[840px] overflow-hidden">
+        {/* Compact Frosted Header */}
+        <header className="px-4 sm:px-5 py-3 border-b border-emerald-950/[0.08] bg-white/75 backdrop-blur-xl flex items-center justify-between gap-2.5 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <AssistantMark size={38} />
-            <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-extrabold text-[#111827] tracking-tight leading-tight truncate">
-                Asisten AI Stunting Insight
+            <AssistantMark size={36} />
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <h1 className="text-base sm:text-lg font-extrabold text-zinc-950 tracking-tight truncate">
+                Asisten AI
               </h1>
-              <p className="text-xs text-[#4B5563] truncate">
-                Analisis performa Naive Bayes vs SVM &amp; referensi artikel UNICEF, WHO, Kemenkes RI
-              </p>
+              <Badge variant="emerald">RAG · Gemini</Badge>
             </div>
           </div>
 
@@ -302,7 +301,7 @@ export default function AssistantPage() {
               onClick={handleDownloadTranscript}
               disabled={turns.length === 0}
               aria-label="Unduh transkrip Markdown"
-              className="min-h-[44px] sm:min-h-[38px] px-3 rounded-[10px] bg-white border border-[#D5DDD8] hover:border-[#0F3D22] hover:bg-[#F1F7F3] text-[#111827] font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
+              className="min-h-[42px] sm:min-h-[36px] px-3.5 rounded-full bg-white/80 border border-emerald-950/10 hover:border-brand-500/45 hover:bg-brand-50 text-zinc-800 hover:text-brand-900 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-all"
             >
               <DownloadSimple size={15} weight="bold" aria-hidden="true" />
               <span className="hidden sm:inline">Unduh (.md)</span>
@@ -317,10 +316,10 @@ export default function AssistantPage() {
               }}
               disabled={turns.length === 0 || streaming}
               aria-label="Reset percakapan"
-              className="min-h-[44px] sm:min-h-[38px] px-3 rounded-[10px] bg-white border border-[#D5DDD8] hover:border-[#DC2626] hover:bg-[#FEF2F2] hover:text-[#991B1B] text-[#111827] font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
+              className="min-h-[42px] sm:min-h-[36px] px-3.5 rounded-full bg-white/80 border border-emerald-950/10 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 text-zinc-800 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-all"
             >
               <Trash size={15} weight="bold" aria-hidden="true" />
-              <span className="hidden sm:inline">Reset Chat</span>
+              <span className="hidden sm:inline">Reset</span>
             </button>
           </div>
         </header>
@@ -328,17 +327,14 @@ export default function AssistantPage() {
         {/* Main Chat Canvas */}
         <div
           aria-live="polite"
-          className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6 bg-gradient-to-b from-[#F8FAF9] to-[#F4F6F5] flex flex-col"
+          className="flex-1 overflow-y-auto px-3 sm:px-6 py-5 sm:py-6 bg-gradient-to-b from-white/30 to-brand-50/45 flex flex-col"
         >
           {turns.length === 0 ? (
-            <div className="my-auto w-full max-w-[740px] mx-auto py-2 space-y-6">
-              <div className="text-center space-y-2">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight">
-                  Apa yang ingin Anda analisis hari ini?
+            <div className="my-auto w-full max-w-[720px] mx-auto py-2 space-y-5">
+              <div className="text-center">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-950 tracking-tight">
+                  Mulai Analisis
                 </h2>
-                <p className="text-sm text-[#4B5563] max-w-lg mx-auto leading-relaxed">
-                  Tanyakan perbandingan model, analisis kesalahan klasifikasi, atau uji langsung kalimat kesehatan anak.
-                </p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3.5">
@@ -350,24 +346,22 @@ export default function AssistantPage() {
                       type="button"
                       disabled={streaming}
                       onClick={() => void sendMessage(card.prompt)}
-                      className="group text-left rounded-2xl bg-white border border-[#D5DDD8] hover:border-[#1F6B3B] hover:shadow-md p-4 transition-all duration-200 hover:-translate-y-0.5 flex items-start gap-3.5 disabled:opacity-50"
+                      className="group text-left rounded-2xl glass-card glass-card-hover p-4 flex items-start gap-3.5 disabled:opacity-50"
                     >
-                      <span className="w-9 h-9 rounded-xl bg-[#E6F5EC] group-hover:bg-[#1F6B3B] text-[#0F3D22] group-hover:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                      <span className="w-9 h-9 rounded-xl bg-brand-100/90 group-hover:bg-brand-800 text-brand-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
                         <Icon size={18} weight="bold" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm font-bold text-[#111827] group-hover:text-[#0F3D22] flex items-center justify-between gap-2">
+                        <div className="text-sm font-bold text-zinc-950 group-hover:text-brand-900 flex items-center justify-between gap-2">
                           <span className="truncate">{card.title}</span>
                           <ArrowRight
                             size={14}
                             weight="bold"
-                            className="text-[#525E57] group-hover:text-[#0F3D22] group-hover:translate-x-0.5 transition-transform shrink-0"
+                            className="text-zinc-400 group-hover:text-brand-800 group-hover:translate-x-0.5 transition-transform shrink-0"
                             aria-hidden="true"
                           />
                         </div>
-                        <p className="text-xs text-[#4B5563] mt-0.5 leading-relaxed line-clamp-2">
-                          {card.subtitle}
-                        </p>
+                        <p className="text-xs text-zinc-500 mt-0.5 truncate">{card.subtitle}</p>
                       </div>
                     </button>
                   );
@@ -395,22 +389,22 @@ export default function AssistantPage() {
 
                     <div className={`min-w-0 ${isUser ? "max-w-[90%] sm:max-w-[78%]" : "flex-1 max-w-full sm:max-w-[90%]"}`}>
                       {isUser ? (
-                        <div className="rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#1F6B3B] to-[#0F3D22] text-white px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap shadow-sm">
+                        <div className="rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#1F6B3B] to-[#0F3D22] text-white px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap shadow-[0_8px_22px_-8px_rgba(15,61,34,0.45)]">
                           {turn.content}
                         </div>
                       ) : (
-                        <div className="rounded-2xl rounded-tl-sm bg-white border border-[#D5DDD8] px-4 py-3.5 shadow-[0_2px_10px_rgba(15,61,34,0.03)]">
+                        <div className="rounded-2xl rounded-tl-sm bg-white/88 backdrop-blur-md border border-emerald-950/[0.09] px-4 py-3.5 shadow-[0_4px_18px_-6px_rgba(15,61,34,0.08)]">
                           {turn.content ? (
                             <FormattedMessage content={turn.content} />
                           ) : isLastStreaming ? (
-                            <div className="flex items-center gap-2 text-xs font-semibold text-[#4B5563] py-1">
-                              <SpinnerGap size={15} className="animate-spin text-[#1F6B3B]" aria-hidden="true" />
-                              <span>Menyusun jawaban berbasis data...</span>
+                            <div className="flex items-center gap-2 text-xs font-semibold text-zinc-500 py-1">
+                              <SpinnerGap size={15} className="animate-spin text-brand-700" aria-hidden="true" />
+                              <span>Menyusun jawaban...</span>
                             </div>
                           ) : null}
 
                           {turn.content && !isLastStreaming && (
-                            <div className="mt-3 pt-2.5 border-t border-[#EEF2F0] flex flex-wrap items-center justify-between gap-2">
+                            <div className="mt-3 pt-2.5 border-t border-emerald-950/[0.07] flex flex-wrap items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 {turn.sources && turn.sources.length > 0 && (
                                   <button
@@ -418,13 +412,13 @@ export default function AssistantPage() {
                                     onClick={() =>
                                       setOpenSources((prev) => ({ ...prev, [idx]: !prev[idx] }))
                                     }
-                                    className="min-h-[38px] sm:min-h-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#F1F7F3] hover:bg-[#E6F5EC] border border-[#C6E6D2] text-xs font-bold text-[#0F3D22] transition-colors"
+                                    className="min-h-[36px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-100/80 hover:bg-brand-100 border border-brand-500/30 text-xs font-bold text-brand-900 transition-colors"
                                   >
                                     <BookOpen size={14} weight="bold" aria-hidden="true" />
                                     <span>
                                       {openSources[idx]
                                         ? "Tutup sumber"
-                                        : `${turn.sources.length} Sumber Artikel`}
+                                        : `${turn.sources.length} Sumber`}
                                     </span>
                                   </button>
                                 )}
@@ -432,11 +426,11 @@ export default function AssistantPage() {
                               <button
                                 type="button"
                                 onClick={() => void handleCopy(turn.content, idx)}
-                                className="min-h-[38px] sm:min-h-0 inline-flex items-center gap-1 px-2.5 sm:px-2 py-1.5 sm:py-1 rounded-md text-xs font-semibold text-[#525E57] hover:text-[#0F3D22] hover:bg-[#F4F6F5] transition-colors"
+                                className="min-h-[36px] sm:min-h-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold text-zinc-500 hover:text-brand-900 hover:bg-brand-50 transition-colors"
                               >
                                 {copiedIdx === idx ? (
                                   <>
-                                    <Check size={14} weight="bold" className="text-[#1F6B3B]" aria-hidden="true" />
+                                    <Check size={14} weight="bold" className="text-brand-700" aria-hidden="true" />
                                     <span>Tersalin</span>
                                   </>
                                 ) : (
@@ -461,18 +455,18 @@ export default function AssistantPage() {
                                   {turn.sources.map((src, sIdx) => (
                                     <div
                                       key={sIdx}
-                                      className="rounded-xl bg-[#F8FAF9] border border-[#E5ECE8] p-3 text-xs space-y-1.5"
+                                      className="rounded-xl bg-white/80 border border-emerald-950/[0.08] p-3 text-xs space-y-1.5"
                                     >
                                       <div className="flex flex-wrap items-center justify-between gap-2">
-                                        <strong className="text-[#111827] leading-snug">{src.judul}</strong>
+                                        <strong className="text-zinc-950 leading-snug">{src.judul}</strong>
                                         <LabelBadge label={src.label} />
                                       </div>
-                                      <p className="text-[#4B5563] line-clamp-2 leading-relaxed">{src.teks}</p>
-                                      <div className="flex items-center justify-between gap-2 text-[0.72rem] text-[#525E57]">
+                                      <p className="text-zinc-600 line-clamp-2 leading-relaxed">{src.teks}</p>
+                                      <div className="flex items-center justify-between gap-2 text-[0.72rem] text-zinc-500">
                                         <span>
                                           {src.sumber}
                                           {typeof src.skor_kemiripan === "number"
-                                            ? ` (kemiripan ${(src.skor_kemiripan * 100).toFixed(1)}%)`
+                                            ? ` (${(src.skor_kemiripan * 100).toFixed(1)}%)`
                                             : ""}
                                         </span>
                                         {src.link && (
@@ -480,9 +474,9 @@ export default function AssistantPage() {
                                             href={src.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-0.5 font-bold text-[#0F3D22] hover:underline"
+                                            className="inline-flex items-center gap-0.5 font-bold text-brand-900 hover:underline"
                                           >
-                                            Buka sumber <ArrowUpRight size={12} aria-hidden="true" />
+                                            Buka <ArrowUpRight size={12} aria-hidden="true" />
                                           </a>
                                         )}
                                       </div>
@@ -503,13 +497,13 @@ export default function AssistantPage() {
           )}
         </div>
 
-        {/* Modern Integrated Composer */}
-        <div className="px-3 sm:px-6 pt-3 sm:pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#E5ECE8] shrink-0">
+        {/* Integrated Frosted Composer */}
+        <div className="px-3 sm:px-6 pt-3 sm:pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/80 backdrop-blur-xl border-t border-emerald-950/[0.08] shrink-0">
           <div className="w-full max-w-[740px] mx-auto space-y-2">
             {rateError && (
               <div
                 role="alert"
-                className="rounded-xl bg-[#FEE2E2] border border-[#DC2626]/30 px-3.5 py-2 text-xs font-semibold text-[#991B1B] flex items-center gap-2"
+                className="rounded-xl bg-rose-50/95 border border-rose-200 px-3.5 py-2 text-xs font-semibold text-rose-900 flex items-center gap-2"
               >
                 <WarningCircle size={16} weight="bold" aria-hidden="true" />
                 <span>{rateError}</span>
@@ -518,7 +512,7 @@ export default function AssistantPage() {
 
             <form
               onSubmit={handleSubmit}
-              className="flex items-end gap-2 rounded-2xl bg-[#F8FAF9] border border-[#85948B] focus-within:border-[#0F3D22] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#0F3D22]/15 p-1.5 sm:p-2 transition-all"
+              className="flex items-end gap-2 rounded-2xl bg-white/85 border border-emerald-950/15 focus-within:border-brand-700 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-500/15 p-1.5 sm:p-2 transition-all"
             >
               <label htmlFor="assistant-chat-input" className="sr-only">
                 Tulis pertanyaan untuk Asisten AI
@@ -536,14 +530,14 @@ export default function AssistantPage() {
                   }
                 }}
                 maxLength={MAX_CHARS}
-                placeholder="Tanyakan performa model, stunting, atau uji teks..."
-                className="flex-1 min-h-[44px] max-h-32 bg-transparent px-2.5 py-2.5 text-sm text-[#111827] placeholder:text-[#525E57] resize-none focus:outline-none"
+                placeholder="Tanyakan performa model, stunting, atau /klasifikasi..."
+                className="flex-1 min-h-[44px] max-h-32 bg-transparent px-2.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 resize-none focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={streaming || !input.trim()}
                 aria-label="Kirim pesan"
-                className="min-h-[44px] min-w-[44px] px-3.5 sm:px-4 rounded-xl bg-[#1F6B3B] hover:bg-[#0F3D22] text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-45 transition-colors shrink-0"
+                className="min-h-[44px] min-w-[44px] px-4 rounded-xl emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-45 transition-all active:scale-[0.98] shrink-0"
               >
                 {streaming ? (
                   <SpinnerGap size={17} className="animate-spin" aria-hidden="true" />
@@ -555,7 +549,7 @@ export default function AssistantPage() {
             </form>
           </div>
         </div>
-      </div>
+      </GlassCard>
     </PageTransition>
   );
 }

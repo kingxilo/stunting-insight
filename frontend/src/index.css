@@ -1,46 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  /* Emerald Healthcare Analytics Brand Scale (Tailwind v4 @theme) */
-  --color-brand-50: #F1F8F4;
-  --color-brand-100: #E6F5EC;
-  --color-brand-200: #C7EAD4;
+  /* Emerald Luminescent Healthcare Brand Scale */
+  --color-brand-50: #F1FBF5;
+  --color-brand-100: #E3F7EB;
+  --color-brand-200: #C0ECD2;
+  --color-brand-400: #4CC37D;
   --color-brand-500: #2E9E5B;
   --color-brand-700: #1F6B3B;
-  --color-brand-800: #17552E;
+  --color-brand-800: #15512B;
   --color-brand-900: #0F3D22;
-  --color-brand-950: #092414;
+  --color-brand-950: #082213;
 
   /* Surface & Ink Tokens */
   --color-surface: #FFFFFF;
-  --color-surface-canvas: #FAFBF9;
-  --color-surface-subtle: #F4F6F5;
-  --color-hairline: #E4E9E6;
+  --color-surface-canvas: #F5FAF7;
+  --color-surface-subtle: #EEF5F0;
+  --color-hairline: #DCE7E0;
 
   /* Typography */
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-editorial: "Newsreader", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Layered Elevation Shadows */
-  --shadow-card: 0 1px 2px rgba(15, 61, 34, 0.04), 0 10px 28px -16px rgba(15, 61, 34, 0.12);
-  --shadow-elevated: 0 2px 6px rgba(15, 61, 34, 0.05), 0 24px 56px -24px rgba(15, 61, 34, 0.24);
-  --shadow-float: 0 12px 32px -10px rgba(9, 36, 20, 0.28);
+  /* Layered Glass & Emerald Glow Shadows */
+  --shadow-card: 0 1px 2px rgba(15, 61, 34, 0.04), 0 14px 34px -18px rgba(15, 61, 34, 0.14);
+  --shadow-elevated: 0 2px 6px rgba(15, 61, 34, 0.05), 0 24px 56px -22px rgba(15, 61, 34, 0.24);
+  --shadow-float: 0 14px 36px -10px rgba(8, 34, 19, 0.28);
+  --shadow-glow: 0 16px 40px -14px rgba(31, 107, 59, 0.28), 0 0 26px -6px rgba(46, 158, 91, 0.26);
 }
 
 :root {
-  /* Semantic Color Tokens (Backward-Compatible Across All Pages) */
   --color-primary: #1F6B3B;
   --color-primary-dark: #0F3D22;
   --color-accent: #2E9E5B;
-  --color-accent-soft: #E6F5EC;
-  --color-background: #F4F6F5;
+  --color-accent-soft: #E3F7EB;
+  --color-background: #F5FAF7;
   --color-card: #FFFFFF;
-  --color-border: #D5DDD8;
-  --color-border-strong: #85948B;
-  --color-text: #111827;
-  --color-text-secondary: #4B5563;
-  --color-text-muted: #525E57;
+  --color-border: #D5E2DA;
+  --color-border-strong: #85998D;
+  --color-text: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #52635A;
 
   --bg-content: var(--color-background);
   --card-bg: var(--color-card);
@@ -54,17 +55,10 @@
   --text-secondary: var(--color-text-secondary);
   --text-muted: var(--color-text-muted);
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --radius-card: 16px;
-  --radius-control: 10px;
-  --radius-badge: 6px;
-  --header-height: 76px;
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-badge: 9999px;
+  --header-height: 72px;
 
   --duration-fast: 150ms;
   --duration-normal: 240ms;
@@ -80,6 +74,7 @@ html {
 
 body {
   overflow-x: clip;
+  background-color: #F5FAF7;
 }
 
 .font-editorial {
@@ -92,22 +87,89 @@ body {
 }
 
 @utility glass-surface {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 1px 2px rgba(15, 61, 34, 0.04),
+    0 14px 34px -18px rgba(15, 61, 34, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+@utility glass-card-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(46, 158, 91, 0.38);
+    box-shadow:
+      0 20px 42px -18px rgba(15, 61, 34, 0.2),
+      0 0 26px -6px rgba(46, 158, 91, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+}
+
+@utility glass-emerald-card {
+  background:
+    radial-gradient(circle at 86% 14%, rgba(111, 207, 151, 0.38) 0%, transparent 48%),
+    radial-gradient(circle at 12% 88%, rgba(46, 158, 91, 0.34) 0%, transparent 54%),
+    linear-gradient(145deg, #1B6438 0%, #114727 56%, #092615 100%);
+  border: 1px solid rgba(111, 207, 151, 0.28);
+  box-shadow:
+    0 18px 40px -14px rgba(15, 61, 34, 0.44),
+    0 0 28px -6px rgba(46, 158, 91, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+@utility emerald-btn-glow {
+  background: linear-gradient(180deg, #1F6B3B 0%, #0F3D22 100%);
+  box-shadow:
+    0 8px 22px -6px rgba(15, 61, 34, 0.45),
+    0 0 18px -4px rgba(46, 158, 91, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  &:hover {
+    background: linear-gradient(180deg, #257D46 0%, #134A29 100%);
+    box-shadow:
+      0 12px 28px -6px rgba(15, 61, 34, 0.52),
+      0 0 24px -2px rgba(46, 158, 91, 0.44),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* Luminous Emerald & White Ambient Canvas for All Feature Pages */
+.bg-glassy-dashboard {
+  background-color: #F4F9F6;
+  background-image:
+    radial-gradient(ellipse 56% 42% at 88% 4%, rgba(46, 158, 91, 0.18), transparent 64%),
+    radial-gradient(ellipse 46% 38% at 14% 18%, rgba(111, 207, 151, 0.16), transparent 62%),
+    radial-gradient(ellipse 52% 40% at 54% 92%, rgba(46, 158, 91, 0.11), transparent 68%),
+    linear-gradient(to right, rgba(15, 61, 34, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 61, 34, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
 }
 
 .bg-editorial-grid {
-  background-color: #FAFBF9;
+  background-color: #F5FAF7;
   background-image:
-    radial-gradient(ellipse 68% 44% at 76% 4%, rgba(46, 158, 91, 0.11), transparent 64%),
-    radial-gradient(ellipse 50% 38% at 12% 10%, rgba(15, 61, 34, 0.055), transparent 58%),
-    linear-gradient(to right, rgba(15, 61, 34, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 61, 34, 0.032) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px;
+    radial-gradient(ellipse 68% 46% at 80% 4%, rgba(46, 158, 91, 0.17), transparent 64%),
+    radial-gradient(ellipse 52% 40% at 12% 14%, rgba(111, 207, 151, 0.14), transparent 60%),
+    radial-gradient(ellipse 48% 36% at 50% 88%, rgba(46, 158, 91, 0.09), transparent 65%),
+    linear-gradient(to right, rgba(15, 61, 34, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 61, 34, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
 }
 
-/* Base-layer typography & interaction affordances (ui-styling + WCAG 2.2 AA). */
 @layer base {
   .grid > * {
     min-width: 0;
@@ -185,10 +247,13 @@ body {
 
 .dark-wave-panel {
   background:
-    radial-gradient(circle at 85% 20%, rgba(46, 158, 91, 0.34) 0%, transparent 48%),
-    radial-gradient(circle at 15% 85%, rgba(31, 107, 59, 0.42) 0%, transparent 55%),
+    radial-gradient(circle at 86% 16%, rgba(111, 207, 151, 0.36) 0%, transparent 48%),
+    radial-gradient(circle at 14% 86%, rgba(46, 158, 91, 0.36) 0%, transparent 55%),
     repeating-radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 14px),
-    linear-gradient(150deg, #0F3D22 0%, #071E11 100%);
+    linear-gradient(150deg, #16552F 0%, #082213 100%);
+  box-shadow:
+    0 20px 44px -16px rgba(8, 34, 19, 0.46),
+    0 0 28px -8px rgba(46, 158, 91, 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {

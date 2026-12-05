@@ -4,11 +4,67 @@ function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
+export function GlassCard({
+  interactive = false,
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement> & { interactive?: boolean }) {
+  return (
+    <div
+      className={cx(
+        "min-w-0 rounded-[22px] glass-card ring-1 ring-emerald-950/[0.05]",
+        interactive && "glass-card-hover",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export function GlassEmeraldCard({
+  interactive = false,
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement> & { interactive?: boolean }) {
+  return (
+    <div
+      className={cx(
+        "min-w-0 rounded-[22px] glass-emerald-card text-white transition-all duration-200",
+        interactive && "hover:-translate-y-0.5 hover:shadow-[0_22px_48px_-14px_rgba(15,61,34,0.52),0_0_34px_-4px_rgba(76,195,125,0.42)]",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export function FeaturePageHeader({
+  title,
+  badge,
+  action,
+}: {
+  title: string;
+  badge?: ReactNode;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+        <h1 className="text-[1.45rem] sm:text-[1.75rem] font-extrabold tracking-[-0.025em] text-zinc-950 leading-tight">
+          {title}
+        </h1>
+        {badge}
+      </div>
+      {action && <div className="shrink-0 w-full sm:w-auto">{action}</div>}
+    </div>
+  );
+}
+
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cx(
-        "rounded-[24px] bg-white border border-zinc-200/85 ring-1 ring-inset ring-black/[0.02] shadow-card",
+        "min-w-0 rounded-[24px] glass-card ring-1 ring-emerald-950/[0.05]",
         className
       )}
       {...props}
@@ -24,7 +80,7 @@ export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingEle
   return (
     <h2
       className={cx(
-        "text-xl sm:text-[1.45rem] font-extrabold tracking-[-0.025em] text-zinc-950 leading-snug",
+        "text-xl sm:text-[1.4rem] font-extrabold tracking-[-0.025em] text-zinc-950 leading-snug",
         className
       )}
       {...props}
@@ -55,17 +111,17 @@ export function SectionKicker({ index, label }: { index: string; label: string }
 }
 
 export function Separator({ className }: { className?: string }) {
-  return <div role="separator" className={cx("h-px w-full bg-zinc-200/80", className)} />;
+  return <div role="separator" className={cx("h-px w-full bg-emerald-950/[0.08]", className)} />;
 }
 
 type BadgeVariant = "emerald" | "subtle" | "amber" | "rose" | "dark";
 
 const BADGE_STYLES: Record<BadgeVariant, string> = {
-  emerald: "bg-brand-100 text-brand-900 border-brand-500/30",
-  subtle: "bg-zinc-100 text-zinc-700 border-zinc-200/90",
-  amber: "bg-amber-50 text-amber-900 border-amber-200/90",
-  rose: "bg-rose-50 text-rose-900 border-rose-200/90",
-  dark: "bg-white/12 text-[#C7F0D6] border-white/15",
+  emerald: "bg-brand-100/90 text-brand-900 border-brand-500/35 shadow-[0_0_12px_-4px_rgba(46,158,91,0.3)]",
+  subtle: "bg-white/80 text-zinc-700 border-zinc-200/90",
+  amber: "bg-amber-50/90 text-amber-900 border-amber-200/90",
+  rose: "bg-rose-50/90 text-rose-900 border-rose-200/90",
+  dark: "bg-white/14 text-[#C7F0D6] border-white/20",
 };
 
 export function Badge({
@@ -94,11 +150,10 @@ type ButtonVariant = "primary" | "secondary" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary:
-    "bg-gradient-to-b from-brand-800 to-brand-900 hover:from-brand-700 hover:to-brand-900 text-white ring-1 ring-inset ring-white/15 shadow-[0_8px_20px_-6px_rgba(15,61,34,0.45)] hover:shadow-[0_12px_26px_-6px_rgba(15,61,34,0.55)]",
+  primary: "emerald-btn-glow text-white",
   secondary:
-    "bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200/95 shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:border-zinc-300",
-  ghost: "bg-transparent hover:bg-brand-100/70 text-zinc-700 hover:text-brand-900",
+    "bg-white/85 backdrop-blur-md hover:bg-white text-zinc-900 border border-emerald-950/12 shadow-[0_2px_8px_rgba(15,61,34,0.05)] hover:border-brand-500/45 hover:text-brand-900",
+  ghost: "bg-transparent hover:bg-brand-100/75 text-zinc-700 hover:text-brand-900",
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {

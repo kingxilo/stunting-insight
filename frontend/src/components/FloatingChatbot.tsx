@@ -182,7 +182,7 @@ export function FloatingChatbot() {
         whileTap={{ scale: 0.97 }}
         aria-expanded={open}
         aria-controls="floating-chatbot-dialog"
-        className="fixed right-4 bottom-4 sm:right-5 sm:bottom-5 z-[950] w-[52px] h-[52px] sm:w-auto sm:h-auto sm:min-h-[48px] sm:px-5 rounded-full bg-gradient-to-br from-[#1F6B3B] to-[#0F3D22] text-white font-bold text-sm shadow-lg hover:shadow-xl border border-[#092414] inline-flex items-center justify-center gap-2.5 transition-shadow"
+        className="fixed right-4 bottom-4 sm:right-5 sm:bottom-5 z-[950] w-[52px] h-[52px] sm:w-auto sm:h-auto sm:min-h-[48px] sm:px-5 rounded-full emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-2.5 transition-all"
         aria-label="Buka panel cepat Chatbot AI"
       >
         <ChatsCircle size={22} weight="bold" aria-hidden="true" />
@@ -208,14 +208,11 @@ export function FloatingChatbot() {
               role="dialog"
               aria-modal="true"
               aria-label="Panel cepat Asisten AI Stunting Insight"
-              className="w-full max-w-[420px] h-[100dvh] bg-white border-l border-[#D5DDD8] shadow-2xl flex flex-col"
+              className="w-full max-w-[420px] h-[100dvh] bg-white/92 backdrop-blur-2xl border-l border-white/90 shadow-2xl flex flex-col"
             >
-              <div className="px-4 py-3.5 border-b border-[#D5DDD8] flex items-center justify-between gap-2">
+              <div className="px-4 py-3.5 border-b border-emerald-950/[0.08] flex items-center justify-between gap-2 bg-white/65">
                 <div className="min-w-0">
-                  <div className="font-extrabold text-sm text-[#111827]">Asisten Stunting Insight</div>
-                  <div className="text-xs text-[#4B5563] truncate">
-                    Tanya metrik model &amp; artikel stunting
-                  </div>
+                  <div className="font-extrabold text-sm text-zinc-950">Asisten AI</div>
                 </div>
                 <div className="flex items-center gap-1">
                   {turns.length > 0 && !streaming && (
@@ -255,22 +252,19 @@ export function FloatingChatbot() {
                 </div>
               </div>
 
-              <div ref={scrollRef} aria-live="polite" className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F4F6F5]">
+              <div ref={scrollRef} aria-live="polite" className="flex-1 overflow-y-auto p-4 space-y-3 bg-glassy-dashboard">
                 {turns.length === 0 ? (
-                  <div className="rounded-xl bg-white border border-[#D5DDD8] p-4 space-y-3">
-                    <div className="text-sm font-bold text-[#111827]">
-                      Tanyakan hasil model atau uji teks langsung
+                  <div className="rounded-2xl glass-card p-4 space-y-3">
+                    <div className="text-sm font-bold text-zinc-950">
+                      Mulai percakapan
                     </div>
-                    <p className="text-xs text-[#4B5563] leading-relaxed">
-                      Angka diambil dari <code>metrics.json</code> dan potongan artikel dari dataset UNICEF, WHO, dan Kemenkes RI.
-                    </p>
                     <div className="space-y-1.5">
                       {QUICK_CHIPS.map((chip) => (
                         <button
                           key={chip}
                           type="button"
                           onClick={() => void sendMessage(chip)}
-                          className="w-full text-left text-xs font-semibold text-[#0F3D22] bg-[#F1F7F3] hover:bg-[#E6F5EC] border border-[#C6E6D2] rounded-lg px-3 py-2.5 transition-colors"
+                          className="w-full text-left text-xs font-semibold text-brand-900 bg-white/80 hover:bg-brand-100/80 border border-emerald-950/10 hover:border-brand-500/40 rounded-xl px-3.5 py-2.5 transition-all"
                         >
                           {chip}
                         </button>

@@ -26,7 +26,6 @@ import {
   Button,
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
   SectionKicker,
@@ -343,7 +342,7 @@ export default function LandingPage() {
                     whileHover={{ y: -1.5 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={(e) => scrollToSection(e, "uji-klasifikasi")}
-                    className="min-h-[48px] px-6 rounded-full bg-gradient-to-b from-brand-800 to-brand-900 hover:from-brand-700 hover:to-brand-900 text-white font-bold text-sm inline-flex items-center justify-center gap-2 ring-1 ring-inset ring-white/15 transition-all shadow-[0_10px_24px_-6px_rgba(15,61,34,0.48)]"
+                    className="min-h-[48px] px-6 rounded-full emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all"
                   >
                     <span>Coba Klasifikasi Teks</span>
                     <ArrowRight size={15} weight="bold" aria-hidden="true" />
@@ -395,7 +394,7 @@ export default function LandingPage() {
                     initial={{ opacity: 0, y: 18, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.56, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className="p-2 bg-white/90 rounded-[26px] sm:rounded-[28px] border border-zinc-200/90 ring-1 ring-inset ring-black/[0.02] shadow-elevated"
+                    className="p-2 bg-white/75 backdrop-blur-xl rounded-[26px] sm:rounded-[28px] border border-white/85 ring-1 ring-emerald-950/[0.06] shadow-[0_22px_52px_-20px_rgba(15,61,34,0.22),0_0_28px_-8px_rgba(46,158,91,0.18)]"
                   >
                     <div className="group relative rounded-[20px] overflow-hidden bg-white sm:bg-brand-900">
                       {data.hero_image && (
@@ -484,10 +483,7 @@ export default function LandingPage() {
                   <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-5">
                     <CardHeader>
                       <SectionKicker index="01" label="Uji Klasifikasi" />
-                      <CardTitle>Perbandingan Prediksi Teks Secara Instan</CardTitle>
-                      <CardDescription>
-                        Pilih sampel di bawah atau tempelkan paragraf artikel kesehatan anak untuk membandingkan prediksi kedua model secara langsung.
-                      </CardDescription>
+                      <CardTitle>Prediksi Teks Instan</CardTitle>
                     </CardHeader>
                     <button
                       type="button"
@@ -519,8 +515,8 @@ export default function LandingPage() {
                             }}
                             className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-2 sm:py-1.5 rounded-full border text-xs font-semibold transition-all ${
                               selected
-                                ? "bg-brand-900 border-brand-900 text-white shadow-xs"
-                                : "bg-zinc-50 hover:bg-white border-zinc-200 hover:border-zinc-300 text-zinc-700 hover:text-zinc-950"
+                                ? "emerald-btn-glow border-transparent text-white"
+                                : "bg-white/75 hover:bg-brand-50/90 border-emerald-950/10 hover:border-brand-500/45 text-zinc-700 hover:text-brand-900"
                             }`}
                           >
                             {s.nama}
@@ -536,7 +532,7 @@ export default function LandingPage() {
                       <label htmlFor="landing-demo-textarea" className="text-xs font-bold text-zinc-800 mb-2">
                         Teks artikel atau catatan pertumbuhan
                       </label>
-                      <div className="flex-1 flex flex-col rounded-2xl bg-zinc-50/80 border border-zinc-200/95 focus-within:bg-white focus-within:border-brand-700 focus-within:ring-4 focus-within:ring-brand-700/10 transition-all overflow-hidden">
+                      <div className="flex-1 flex flex-col rounded-2xl bg-white/75 border border-emerald-950/12 focus-within:bg-white focus-within:border-brand-700 focus-within:ring-4 focus-within:ring-brand-500/15 transition-all overflow-hidden">
                         <textarea
                           id="landing-demo-textarea"
                           rows={7}
@@ -625,16 +621,13 @@ export default function LandingPage() {
                   <h2 className="text-xl sm:text-[1.5rem] font-extrabold tracking-[-0.025em] text-zinc-950">
                     Pertumbuhan &amp; Gizi Anak
                   </h2>
-                  <p className="text-sm text-zinc-600 mt-1 max-w-2xl">
-                    Tiga pilar pencegahan stunting yang menjadi inti cakupan data artikel penelitian.
-                  </p>
                 </div>
               </RevealOnScroll>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 {data.images.map((img, i) => (
                   <RevealOnScroll key={img.key} delay={i * 0.06}>
-                    <figure className="group h-full flex flex-col rounded-[24px] bg-white border border-zinc-200/85 ring-1 ring-inset ring-black/[0.02] shadow-card overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated">
+                    <figure className="group h-full flex flex-col rounded-[24px] glass-card glass-card-hover ring-1 ring-emerald-950/[0.05] overflow-hidden">
                       <div className="p-2 pb-0">
                         <div className="relative rounded-[16px] overflow-hidden bg-zinc-100">
                           <img
@@ -673,9 +666,6 @@ export default function LandingPage() {
                 <CardHeader className="mb-5">
                   <SectionKicker index="03" label="Sumber Data" />
                   <CardTitle>Atribusi Sumber Artikel</CardTitle>
-                  <CardDescription>
-                    Distribusi potongan teks berlabel berdasarkan lembaga kesehatan penerbit resmi.
-                  </CardDescription>
                 </CardHeader>
 
                 {ds && (

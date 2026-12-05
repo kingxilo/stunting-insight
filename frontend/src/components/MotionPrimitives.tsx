@@ -191,13 +191,13 @@ export function ScoreBarList({
     <div
       role="region"
       aria-label={`Hasil prediksi ${title}`}
-      className="bg-zinc-50/80 border border-zinc-200/90 rounded-2xl p-4"
+      className="min-w-0 glass-card glass-card-hover rounded-[20px] p-4 sm:p-5 ring-1 ring-emerald-950/[0.05]"
     >
       <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
-        <strong className="text-[0.9rem] font-bold text-zinc-950">{title}</strong>
+        <strong className="text-[0.92rem] font-bold text-zinc-950">{title}</strong>
         <LabelBadge label={block.label} />
       </div>
-      <div className="text-[0.72rem] text-zinc-500 mb-3">{block.score_type}</div>
+      <div className="text-[0.7rem] text-zinc-500 mb-3.5">{block.score_type}</div>
       <div className="space-y-2.5">
         {LABEL_ORDER.map((cls) => {
           const pct = (block.scores[cls] ?? 0) * 100;
@@ -206,9 +206,9 @@ export function ScoreBarList({
             <div key={cls}>
               <div className="flex justify-between text-xs font-semibold text-zinc-800 mb-1">
                 <span>{meta.display}</span>
-                <span className="font-mono-num text-zinc-900">{pct.toFixed(1)}%</span>
+                <span className="font-mono-num text-zinc-950">{pct.toFixed(1)}%</span>
               </div>
-              <div className="h-2 w-full rounded-full bg-zinc-200/80 overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-emerald-950/[0.07] overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
@@ -228,13 +228,13 @@ export function ScoreBarList({
 export function SkeletonCard({ className = "h-36" }: { className?: string }) {
   return (
     <div
-      className={`rounded-2xl bg-white border border-[#D5DDD8] p-5 animate-pulse ${className}`}
+      className={`rounded-[22px] glass-card p-5 animate-pulse ${className}`}
       aria-busy="true"
       aria-label="Memuat data"
     >
-      <div className="h-4 w-32 bg-[#E5ECE8] rounded mb-3" />
-      <div className="h-8 w-24 bg-[#E5ECE8] rounded mb-3" />
-      <div className="h-3 w-44 bg-[#EEF2F0] rounded" />
+      <div className="h-4 w-32 bg-emerald-900/10 rounded-full mb-3" />
+      <div className="h-8 w-24 bg-emerald-900/12 rounded-lg mb-3" />
+      <div className="h-3 w-44 bg-emerald-900/8 rounded-full" />
     </div>
   );
 }
@@ -249,9 +249,9 @@ export function EmptyStateCard({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl bg-white border border-[#D5DDD8] p-8 text-center">
-      <div className="text-base font-bold text-[#111827] mb-1">{title}</div>
-      <p className="text-sm text-[#4B5563] max-w-md mx-auto mb-4">{description}</p>
+    <div className="rounded-[22px] glass-card border-dashed border-emerald-900/20 p-8 text-center">
+      <div className="text-base font-bold text-zinc-950 mb-1">{title}</div>
+      <p className="text-sm text-zinc-600 max-w-md mx-auto mb-4">{description}</p>
       {action}
     </div>
   );
@@ -267,18 +267,18 @@ export function ErrorStateCard({
   return (
     <div
       role="alert"
-      className="rounded-2xl bg-[#FEE2E2] border border-[#DC2626]/30 p-5 flex items-start gap-3 text-[#991B1B]"
+      className="rounded-[20px] bg-rose-50/90 backdrop-blur-md border border-rose-300/60 p-4 flex items-start gap-3 text-rose-900"
     >
-      <WarningCircle size={22} weight="bold" className="shrink-0 mt-0.5" aria-hidden="true" />
+      <WarningCircle size={22} weight="bold" className="shrink-0 mt-0.5 text-rose-600" aria-hidden="true" />
       <div className="flex-1 min-w-0">
         <div className="font-bold text-sm mb-0.5">Gagal memuat data</div>
-        <p className="text-sm">{message}</p>
+        <p className="text-xs text-rose-800">{message}</p>
       </div>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="px-3.5 py-2 min-h-[44px] rounded-[10px] bg-white text-[#991B1B] font-semibold text-xs border border-[#DC2626]/40 hover:bg-[#FEF2F2] transition-colors"
+          className="px-3.5 py-2 min-h-[40px] rounded-full bg-rose-700 text-white font-semibold text-xs hover:bg-rose-800 transition-colors shrink-0"
         >
           Coba Lagi
         </button>
@@ -288,39 +288,36 @@ export function ErrorStateCard({
 }
 
 export function SiteFooter({ disclaimer }: { disclaimer?: string }) {
-  const text =
-    disclaimer ||
-    "Catatan Metodologi & Non-Medis: Model pada aplikasi ini dilatih menggunakan 5.290 potongan teks artikel kesehatan terkait pertumbuhan dan gizi anak (UNICEF, WHO, Kemenkes RI) untuk klasifikasi kategori sehat, beresiko stunting, dan stunting, bukan untuk diagnosis antropometri klinis.";
+  void disclaimer;
   return (
-    <footer className="mt-10 rounded-2xl bg-white border border-[#D5DDD8] px-5 py-4 text-xs text-[#4B5563] flex flex-wrap items-center justify-between gap-3 leading-relaxed">
-      <p className="max-w-4xl">
-        <strong className="text-[#111827] font-semibold">{text}</strong>
-      </p>
+    <footer className="mt-8 rounded-2xl glass-card px-4 py-3 text-[0.74rem] text-zinc-600 flex flex-wrap items-center justify-between gap-2.5">
+      <span className="font-medium text-zinc-700">
+        Klasifikasi teks artikel, bukan diagnosis klinis
+      </span>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold">
-        <span>Sumber:</span>
         <a
           href="https://www.unicef.org"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-[#0F3D22] hover:underline"
+          className="inline-flex items-center gap-0.5 text-brand-900 hover:text-brand-700 hover:underline"
         >
-          UNICEF <ArrowUpRight size={13} aria-hidden="true" />
+          UNICEF <ArrowUpRight size={12} aria-hidden="true" />
         </a>
         <a
           href="https://www.who.int"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-[#0F3D22] hover:underline"
+          className="inline-flex items-center gap-0.5 text-brand-900 hover:text-brand-700 hover:underline"
         >
-          WHO <ArrowUpRight size={13} aria-hidden="true" />
+          WHO <ArrowUpRight size={12} aria-hidden="true" />
         </a>
         <a
           href="https://www.kemkes.go.id"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-[#0F3D22] hover:underline"
+          className="inline-flex items-center gap-0.5 text-brand-900 hover:text-brand-700 hover:underline"
         >
-          Kemenkes RI <ArrowUpRight size={13} aria-hidden="true" />
+          Kemenkes RI <ArrowUpRight size={12} aria-hidden="true" />
         </a>
       </div>
     </footer>
