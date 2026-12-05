@@ -5,6 +5,7 @@ import {
   ChatsCircle,
   CheckCircle,
   Eraser,
+  Scales,
   SpinnerGap,
   WarningCircle,
 } from "@phosphor-icons/react";
@@ -21,13 +22,13 @@ import { Badge, Button, FeaturePageHeader, GlassCard } from "../components/ui/pr
 export default function PredictionPage() {
   const navigate = useNavigate();
   const [samples, setSamples] = useState<SampleText[]>([]);
-  const [activeSampleIdx, setActiveSampleIdx] = useState<number | null>(0);
+  const [activeSampleIdx, setActiveSampleIdx] = useState<number | null>(null);
 
   const [judul, setJudul] = useState("");
   const [teks, setTeks] = useState("");
   const [mode, setMode] = useState<"Bandingkan" | "SVM Linear" | "Naive Bayes">("Bandingkan");
   const [res, setRes] = useState<PredictResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
   const [showClean, setShowClean] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -43,23 +44,11 @@ export default function PredictionPage() {
     let cancelled = false;
     api
       .getOverview()
-      .then(async (ov) => {
-        if (cancelled) return;
-        setSamples(ov.samples);
-        if (ov.samples[0]) {
-          const first = ov.samples[0];
-          setActiveSampleIdx(0);
-          setJudul(first.judul);
-          setTeks(first.teks);
-          const initialPred = await api.predict(first.teks, first.judul);
-          if (!cancelled) setRes(initialPred);
-        }
+      .then((ov) => {
+        if (!cancelled) setSamples(ov.samples);
       })
       .catch((e) => {
         if (!cancelled) setErr(e instanceof Error ? e.message : "Gagal memuat contoh prediksi.");
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
       });
     return () => {
       cancelled = true;
@@ -188,7 +177,7 @@ export default function PredictionPage() {
             <div>
               <div className="flex justify-between items-baseline mb-1.5">
                 <label htmlFor="pred-teks" className="text-xs font-bold text-zinc-800">
-                  Teks Artikel
+                  Masukkan Teks
                 </label>
                 <span className="text-xs font-mono-num text-[#525E57]">
                   {teks.length.toLocaleString("id-ID")} / 3.000
@@ -211,7 +200,7 @@ export default function PredictionPage() {
                       void runPredict();
                     }
                   }}
-                  placeholder="Tempelkan paragraf artikel kesehatan anak..."
+                  placeholder="Tulis atau tempel paragraf terkait pertumbuhan atau gizi anak di sini..."
                   className="w-full min-h-[124px] max-h-[300px] bg-transparent p-3.5 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-none focus:outline-none"
                 />
                 <div className="px-3.5 py-2.5 bg-white/75 border-t border-emerald-950/[0.08] flex flex-wrap items-center gap-2">
@@ -335,7 +324,17 @@ export default function PredictionPage() {
                 )}
               </GlassCard>
             </div>
-          ) : null}
+          ) : (
+            <GlassCard className="p-8 text-center border-dashed border-[#7C8F84]/80 flex flex-col items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-brand-100/90 text-brand-800 flex items-center justify-center mb-3">
+                <Scales size={22} weight="bold" aria-hidden="true" />
+              </div>
+              <div className="text-sm font-bold text-zinc-950">Belum ada hasil klasifikasi</div>
+              <p className="text-xs text-[#525E57] max-w-md mt-1 leading-relaxed">
+                Tulis atau tempel teks di atas, atau pilih salah satu contoh untuk membandingkan hasil SVM Linear dan Naive Bayes.
+              </p>
+            </GlassCard>
+          )}
         </div>
       </div>
     </PageTransition>

@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   CheckCircle,
   List,
+  Scales,
   SpinnerGap,
   WarningCircle,
   X,
@@ -50,7 +51,7 @@ export default function LandingPage() {
   const scrollBarScale = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
 
   const [demoText, setDemoText] = useState("");
-  const [activeSampleIdx, setActiveSampleIdx] = useState<number | null>(0);
+  const [activeSampleIdx, setActiveSampleIdx] = useState<number | null>(null);
   const [pred, setPred] = useState<PredictResponse | null>(null);
   const [predicting, setPredicting] = useState(false);
 
@@ -59,11 +60,6 @@ export default function LandingPage() {
     try {
       const ov = await api.getOverview();
       setData(ov);
-      if (ov.samples.length > 0) {
-        setDemoText(ov.samples[0].teks);
-        const initialPred = await api.predict(ov.samples[0].teks);
-        setPred(initialPred);
-      }
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Gagal memuat ringkasan data.");
     }
@@ -478,10 +474,13 @@ export default function LandingPage() {
             <RevealOnScroll>
               <Card className="rounded-[28px] overflow-hidden ring-1 ring-emerald-950/[0.06]">
                 <div className="h-[3px] w-full bg-gradient-to-r from-brand-900 via-brand-500 to-brand-400/70" aria-hidden="true" />
-                <div className="p-4 sm:p-6 md:p-8">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5">
-                    <CardHeader>
-                      <CardTitle>Prediksi Teks Instan</CardTitle>
+                <div className="p-4 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <CardHeader className="space-y-1">
+                      <CardTitle>Uji Klasifikasi Teks</CardTitle>
+                      <p className="text-xs sm:text-sm text-[#525E57]">
+                        Ketik atau tempel teks untuk melihat hasil klasifikasi SVM Linear dan Naive Bayes.
+                      </p>
                     </CardHeader>
                     <button
                       type="button"
@@ -492,10 +491,10 @@ export default function LandingPage() {
                     </button>
                   </div>
 
-                  <Separator className="mb-5" />
+                  <Separator className="my-4" />
 
                   {data?.samples && (
-                    <div className="flex flex-wrap items-center gap-2 mb-5">
+                    <div className="flex flex-wrap items-center gap-2 mb-4">
                       {data.samples.map((s, idx) => {
                         const selected = activeSampleIdx === idx;
                         return (
@@ -508,7 +507,7 @@ export default function LandingPage() {
                               setDemoText(s.teks);
                               void runDemoPredict(s.teks);
                             }}
-                            className={`min-h-[44px] sm:min-h-[38px] px-4 py-2 sm:py-1.5 rounded-full border text-xs font-semibold transition-all ${
+                            className={`min-h-[44px] sm:min-h-[36px] px-4 py-1.5 rounded-full border text-xs font-semibold transition-all ${
                               selected
                                 ? "emerald-btn-glow border-transparent text-white"
                                 : "bg-white/75 hover:bg-brand-50/95 border-[#7C8F84] hover:border-brand-700 text-zinc-800 hover:text-brand-900"
@@ -521,23 +520,25 @@ export default function LandingPage() {
                     </div>
                   )}
 
-                  <CardContent className="grid lg:grid-cols-12 gap-6 items-stretch">
+                  <CardContent className="grid lg:grid-cols-12 gap-5 items-stretch">
                     <div className="lg:col-span-6 min-w-0 flex flex-col">
-                      <label htmlFor="landing-demo-textarea" className="text-xs font-bold text-zinc-800 mb-2">
-                        Teks artikel atau catatan pertumbuhan
-                      </label>
+                      <div className="min-h-[28px] flex items-center justify-between gap-2 mb-2">
+                        <label htmlFor="landing-demo-textarea" className="text-xs font-bold text-zinc-800">
+                          Masukkan Teks
+                        </label>
+                      </div>
                       <div className="flex-1 flex flex-col rounded-2xl bg-white/75 backdrop-blur-md border border-[#7C8F84] focus-within:bg-white focus-within:border-brand-700 focus-within:ring-4 focus-within:ring-brand-500/15 transition-all overflow-hidden">
                         <textarea
                           id="landing-demo-textarea"
-                          rows={7}
+                          rows={6}
                           maxLength={1500}
                           value={demoText}
                           onChange={(e) => {
                             setDemoText(e.target.value);
                             setActiveSampleIdx(null);
                           }}
-                          placeholder="Tempelkan paragraf artikel kesehatan atau pertumbuhan anak..."
-                          className="w-full flex-1 min-h-[200px] sm:min-h-[210px] bg-transparent p-4 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-none focus:outline-none"
+                          placeholder="Tulis atau tempel paragraf terkait pertumbuhan atau gizi anak di sini..."
+                          className="w-full flex-1 min-h-[180px] sm:min-h-[210px] bg-transparent p-4 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-none focus:outline-none"
                         />
                         <div className="px-3.5 py-2.5 bg-white/75 backdrop-blur-md border-t border-emerald-950/[0.08] flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-3">
@@ -573,8 +574,8 @@ export default function LandingPage() {
                     </div>
 
                     <div className="lg:col-span-6 min-w-0 flex flex-col">
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-xs font-bold text-zinc-800">Hasil Prediksi Kedua Model</span>
+                      <div className="min-h-[28px] flex items-center justify-between gap-2 mb-2">
+                        <span className="text-xs font-bold text-zinc-800">Hasil Klasifikasi</span>
                         {pred && (
                           <Badge variant={pred.svm.label === pred.nb.label ? "emerald" : "amber"}>
                             {pred.svm.label === pred.nb.label ? (
@@ -593,8 +594,14 @@ export default function LandingPage() {
                             <ScoreBarList title="Naive Bayes (MultinomialNB)" block={pred.nb} />
                           </>
                         ) : (
-                          <div className="flex-1 flex items-center justify-center rounded-2xl bg-white/60 border border-dashed border-[#7C8F84] p-8 text-sm text-[#525E57] text-center">
-                            Pilih contoh di atas atau masukkan teks lalu tekan Klasifikasikan.
+                          <div className="flex-1 min-h-[234px] flex flex-col items-center justify-center rounded-2xl bg-white/65 backdrop-blur-md border border-dashed border-[#7C8F84]/80 p-6 text-center">
+                            <div className="w-11 h-11 rounded-2xl bg-brand-100/90 text-brand-800 flex items-center justify-center mb-3">
+                              <Scales size={22} weight="bold" aria-hidden="true" />
+                            </div>
+                            <div className="text-sm font-bold text-zinc-950">Belum ada hasil klasifikasi</div>
+                            <p className="text-xs text-[#525E57] max-w-xs mt-1 leading-relaxed">
+                              Masukkan teks di sebelah kiri atau pilih contoh di atas, lalu klik Klasifikasikan.
+                            </p>
                           </div>
                         )}
                       </div>
