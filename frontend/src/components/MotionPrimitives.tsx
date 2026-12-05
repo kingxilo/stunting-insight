@@ -51,72 +51,47 @@ export const LABEL_META: Record<
 };
 
 export function BrandMark({
-  size = 40,
+  size = 36,
+  tone = "light",
   className = "",
 }: {
   size?: number;
+  tone?: "light" | "dark";
   className?: string;
 }) {
   const uid = useId().replace(/:/g, "");
+  const isDark = tone === "dark";
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 44 44"
+      viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label="Logo Stunting Insight"
       className={`shrink-0 ${className}`}
     >
-      <defs>
-        <linearGradient id={`${uid}-bg`} x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#27874E" />
-          <stop offset="52%" stopColor="#114C29" />
-          <stop offset="100%" stopColor="#072112" />
-        </linearGradient>
-        <radialGradient
-          id={`${uid}-glow`}
-          cx="0"
-          cy="0"
-          r="1"
-          gradientUnits="userSpaceOnUse"
-          gradientTransform="translate(32 12) rotate(135) scale(26)"
-        >
-          <stop offset="0%" stopColor="#7EE8A8" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#2E9E5B" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`${uid}-rim`} x1="6" y1="2" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.48" />
-          <stop offset="45%" stopColor="#6FCF97" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.06" />
-        </linearGradient>
-        <linearGradient id={`${uid}-leaf`} x1="11" y1="31" x2="31" y2="11" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#4CC37D" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#A7F3C5" stopOpacity="0.42" />
-        </linearGradient>
-        <linearGradient id={`${uid}-curve`} x1="11" y1="31" x2="33" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#9DF0BF" />
-          <stop offset="55%" stopColor="#FFFFFF" />
-          <stop offset="100%" stopColor="#FFFFFF" />
-        </linearGradient>
-      </defs>
-      <rect x="1" y="1" width="42" height="42" rx="12" fill={`url(#${uid}-bg)`} />
-      <rect x="1" y="1" width="42" height="42" rx="12" fill={`url(#${uid}-glow)`} />
-      <rect x="1.6" y="1.6" width="40.8" height="40.8" rx="11.4" stroke={`url(#${uid}-rim)`} strokeWidth="1.2" />
+      {!isDark && (
+        <defs>
+          <linearGradient id={`${uid}-upper`} x1="8" y1="24" x2="41" y2="5" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#1E874B" />
+            <stop offset="100%" stopColor="#34D399" />
+          </linearGradient>
+          <linearGradient id={`${uid}-lower`} x1="7" y1="42" x2="39" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#092916" />
+            <stop offset="100%" stopColor="#196639" />
+          </linearGradient>
+        </defs>
+      )}
       <path
-        d="M11.5 30.2C12.2 21.4 18.8 14.3 29.8 11.8C28.2 21.2 22.8 28 14 31.4C12.7 31.9 11.4 31.3 11.5 30.2Z"
-        fill={`url(#${uid}-leaf)`}
+        d="M16 25.2C10.2 24.1 7.5 20.8 7.5 16.1C7.5 10.6 12.1 7.5 19.2 7.5H30.2L33.8 4.4C34.5 3.8 35.4 3.5 36.3 3.5H40.5C41.3 3.5 42 4.2 42 5V14.2C42 15.3 40.7 15.9 39.9 15.1L37.4 12.6L34.7 15.2H19.4C16.6 15.2 15.2 16 15.2 17.3C15.2 18.4 16.3 19.1 18.8 19.6L25.6 21.1L22.5 26.5L16 25.2Z"
+        fill={isDark ? "#4ADE80" : `url(#${uid}-upper)`}
       />
       <path
-        d="M11.8 30.8C16.2 29.1 18.8 24.4 22.2 21.2C25.2 18.4 28.4 16.9 32.2 13.2"
-        stroke={`url(#${uid}-curve)`}
-        strokeWidth="2.8"
-        strokeLinecap="round"
+        d="M32 22.8C37.8 23.9 40.5 27.2 40.5 31.9C40.5 37.4 35.9 40.5 28.8 40.5H10.5C8.6 40.5 7.5 39.2 7.5 37.5V36.4C7.5 34.6 8.9 33.2 10.7 33.2H28.6C31.4 33.2 32.8 32.4 32.8 31.1C32.8 30 31.7 29.3 29.2 28.8L24.8 27.9L27.9 22L32 22.8Z"
+        fill={isDark ? "#FFFFFF" : `url(#${uid}-lower)`}
       />
-      <path d="M13 33.4H29.5" stroke="#6FCF97" strokeOpacity="0.38" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="32.2" cy="13.2" r="4.6" fill="#7EE8A8" fillOpacity="0.28" />
-      <circle cx="32.2" cy="13.2" r="2.3" fill="#FFFFFF" />
     </svg>
   );
 }
@@ -124,8 +99,8 @@ export function BrandMark({
 export function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="group flex items-center gap-2.5 select-none">
-      <div className="rounded-[12px] shadow-[0_6px_16px_-6px_rgba(15,61,34,0.42)] transition-transform duration-200 group-hover:scale-[1.04]">
-        <BrandMark size={compact ? 34 : 38} />
+      <div className="shrink-0 drop-shadow-[0_4px_10px_rgba(15,61,34,0.14)] transition-transform duration-200 group-hover:scale-[1.05]">
+        <BrandMark size={compact ? 32 : 36} />
       </div>
       {!compact && (
         <div className="min-w-0">

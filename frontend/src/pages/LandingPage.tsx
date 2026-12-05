@@ -861,7 +861,7 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-white/12 items-start">
               <div className="md:col-span-5 space-y-3.5">
                 <div className="flex items-center gap-2.5">
-                  <BrandMark size={38} />
+                  <BrandMark size={36} tone="dark" />
                   <div>
                     <div className="text-base font-extrabold tracking-tight text-white leading-tight">
                       Stunting <span className="text-[#7EE8A8]">Insight</span>
