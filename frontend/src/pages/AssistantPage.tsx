@@ -18,7 +18,7 @@ import {
 } from "@phosphor-icons/react";
 import { api } from "../lib/api";
 import type { ChatTurn } from "../lib/types";
-import { LabelBadge, PageTransition } from "../components/MotionPrimitives";
+import { BrandMark, LabelBadge, PageTransition } from "../components/MotionPrimitives";
 import { GlassCard } from "../components/ui/primitives";
 
 const PROMPT_CARDS = [
@@ -121,27 +121,7 @@ function FormattedMessage({ content }: { content: string }) {
 }
 
 function AssistantMark({ size = 32 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect width="40" height="40" rx="10" fill="#0F3D22" />
-      <path
-        d="M10.5 14.5C10.5 12.6 12.1 11.5 14.4 11.5H18.8V14.2H14.6C13.7 14.2 13.3 14.6 13.3 15.2C13.3 15.8 13.8 16.1 14.9 16.4L16.5 16.8C18.7 17.4 19.7 18.6 19.7 20.5C19.7 22.8 18 24.3 15.2 24.3H10.5V21.5H15.1C16.2 21.5 16.8 21.1 16.8 20.4C16.8 19.8 16.3 19.4 15.1 19.1L13.6 18.7C11.5 18.1 10.5 16.8 10.5 14.5Z"
-        fill="#FFFFFF"
-      />
-      <rect x="22.4" y="21.5" width="3.2" height="7" rx="1.2" fill="#2E9E5B" />
-      <rect x="27.2" y="16.5" width="3.2" height="12" rx="1.2" fill="#6FCF97" />
-      <rect x="32.0" y="11.5" width="3.2" height="17" rx="1.2" fill="#C7F0D6" />
-      <rect x="10.5" y="26.5" width="9.2" height="2" rx="1" fill="#2E9E5B" />
-    </svg>
-  );
+  return <BrandMark size={size} />;
 }
 
 export default function AssistantPage() {

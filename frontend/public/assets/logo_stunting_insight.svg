@@ -1,8 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" role="img" aria-label="Logo Stunting Insight">
-  <rect width="40" height="40" rx="10" fill="#0F3D22"/>
-  <path d="M11.5 14.5C11.5 12.6 13.1 11.5 15.4 11.5H19.5V14.3H15.6C14.7 14.3 14.3 14.6 14.3 15.2C14.3 15.8 14.8 16.1 15.9 16.4L17.4 16.8C19.6 17.4 20.6 18.6 20.6 20.5C20.6 22.8 18.9 24.3 16.1 24.3H11.5V21.5H16C17.1 21.5 17.7 21.1 17.7 20.4C17.7 19.8 17.2 19.4 16 19.1L14.5 18.7C12.4 18.1 11.5 16.8 11.5 14.5Z" fill="#FFFFFF"/>
-  <rect x="23" y="21.5" width="3.2" height="7" rx="1.2" fill="#2E9E5B"/>
-  <rect x="27.8" y="16.5" width="3.2" height="12" rx="1.2" fill="#6FCF97"/>
-  <rect x="32.6" y="11.5" width="3.2" height="17" rx="1.2" fill="#C7F0D6"/>
-  <rect x="11.5" y="26.5" width="9.1" height="2" rx="1" fill="#2E9E5B"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" role="img" aria-label="Logo Stunting Insight">
+  <defs>
+    <linearGradient id="si-bg" x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27874E"/>
+      <stop offset="52%" stop-color="#114C29"/>
+      <stop offset="100%" stop-color="#072112"/>
+    </linearGradient>
+    <radialGradient id="si-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 12) rotate(135) scale(26)">
+      <stop offset="0%" stop-color="#7EE8A8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2E9E5B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="si-rim" x1="6" y1="2" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="45%" stop-color="#6FCF97" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="si-leaf" x1="11" y1="31" x2="31" y2="11" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4CC37D" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#A7F3C5" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="si-curve" x1="11" y1="31" x2="33" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9DF0BF"/>
+      <stop offset="55%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="42" height="42" rx="12" fill="url(#si-bg)"/>
+  <rect x="1" y="1" width="42" height="42" rx="12" fill="url(#si-glow)"/>
+  <rect x="1.6" y="1.6" width="40.8" height="40.8" rx="11.4" stroke="url(#si-rim)" stroke-width="1.2"/>
+  <path d="M11.5 30.2C12.2 21.4 18.8 14.3 29.8 11.8C28.2 21.2 22.8 28 14 31.4C12.7 31.9 11.4 31.3 11.5 30.2Z" fill="url(#si-leaf)"/>
+  <path d="M11.8 30.8C16.2 29.1 18.8 24.4 22.2 21.2C25.2 18.4 28.4 16.9 32.2 13.2" stroke="url(#si-curve)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M13 33.4H29.5" stroke="#6FCF97" stroke-opacity="0.38" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="32.2" cy="13.2" r="4.6" fill="#7EE8A8" fill-opacity="0.28"/>
+  <circle cx="32.2" cy="13.2" r="2.3" fill="#FFFFFF"/>
 </svg>

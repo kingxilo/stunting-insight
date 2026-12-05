@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, WarningCircle } from "@phosphor-icons/react";
 import type { PredictBlock } from "../lib/types";
@@ -50,35 +50,89 @@ export const LABEL_META: Record<
   },
 };
 
+export function BrandMark({
+  size = 40,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 44 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Logo Stunting Insight"
+      className={`shrink-0 ${className}`}
+    >
+      <defs>
+        <linearGradient id={`${uid}-bg`} x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#27874E" />
+          <stop offset="52%" stopColor="#114C29" />
+          <stop offset="100%" stopColor="#072112" />
+        </linearGradient>
+        <radialGradient
+          id={`${uid}-glow`}
+          cx="0"
+          cy="0"
+          r="1"
+          gradientUnits="userSpaceOnUse"
+          gradientTransform="translate(32 12) rotate(135) scale(26)"
+        >
+          <stop offset="0%" stopColor="#7EE8A8" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#2E9E5B" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-rim`} x1="6" y1="2" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.48" />
+          <stop offset="45%" stopColor="#6FCF97" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.06" />
+        </linearGradient>
+        <linearGradient id={`${uid}-leaf`} x1="11" y1="31" x2="31" y2="11" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#4CC37D" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#A7F3C5" stopOpacity="0.42" />
+        </linearGradient>
+        <linearGradient id={`${uid}-curve`} x1="11" y1="31" x2="33" y2="12" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#9DF0BF" />
+          <stop offset="55%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#FFFFFF" />
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="42" height="42" rx="12" fill={`url(#${uid}-bg)`} />
+      <rect x="1" y="1" width="42" height="42" rx="12" fill={`url(#${uid}-glow)`} />
+      <rect x="1.6" y="1.6" width="40.8" height="40.8" rx="11.4" stroke={`url(#${uid}-rim)`} strokeWidth="1.2" />
+      <path
+        d="M11.5 30.2C12.2 21.4 18.8 14.3 29.8 11.8C28.2 21.2 22.8 28 14 31.4C12.7 31.9 11.4 31.3 11.5 30.2Z"
+        fill={`url(#${uid}-leaf)`}
+      />
+      <path
+        d="M11.8 30.8C16.2 29.1 18.8 24.4 22.2 21.2C25.2 18.4 28.4 16.9 32.2 13.2"
+        stroke={`url(#${uid}-curve)`}
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <path d="M13 33.4H29.5" stroke="#6FCF97" strokeOpacity="0.38" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="32.2" cy="13.2" r="4.6" fill="#7EE8A8" fillOpacity="0.28" />
+      <circle cx="32.2" cy="13.2" r="2.3" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
 export function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex items-center gap-2.5 select-none">
-      <svg
-        width={compact ? 32 : 38}
-        height={compact ? 32 : 38}
-        viewBox="0 0 40 40"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Logo Stunting Insight"
-        className="shrink-0"
-      >
-        <rect width="40" height="40" rx="10" fill="#0F3D22" />
-        <path
-          d="M10.5 14.5C10.5 12.6 12.1 11.5 14.4 11.5H18.8V14.2H14.6C13.7 14.2 13.3 14.6 13.3 15.2C13.3 15.8 13.8 16.1 14.9 16.4L16.5 16.8C18.7 17.4 19.7 18.6 19.7 20.5C19.7 22.8 18 24.3 15.2 24.3H10.5V21.5H15.1C16.2 21.5 16.8 21.1 16.8 20.4C16.8 19.8 16.3 19.4 15.1 19.1L13.6 18.7C11.5 18.1 10.5 16.8 10.5 14.5Z"
-          fill="#FFFFFF"
-        />
-        <rect x="22.4" y="21.5" width="3.2" height="7" rx="1.2" fill="#2E9E5B" />
-        <rect x="27.2" y="16.5" width="3.2" height="12" rx="1.2" fill="#6FCF97" />
-        <rect x="32.0" y="11.5" width="3.2" height="17" rx="1.2" fill="#C7F0D6" />
-        <rect x="10.5" y="26.5" width="9.2" height="2" rx="1" fill="#2E9E5B" />
-      </svg>
+    <div className="group flex items-center gap-2.5 select-none">
+      <div className="rounded-[12px] shadow-[0_6px_16px_-6px_rgba(15,61,34,0.42)] transition-transform duration-200 group-hover:scale-[1.04]">
+        <BrandMark size={compact ? 34 : 38} />
+      </div>
       {!compact && (
         <div className="min-w-0">
-          <div className="text-[1.06rem] font-extrabold tracking-tight text-zinc-950 leading-tight truncate">
-            Stunting Insight
+          <div className="text-[1.05rem] font-extrabold tracking-[-0.025em] text-zinc-950 leading-tight truncate">
+            Stunting <span className="text-brand-700">Insight</span>
           </div>
-          <div className="text-[0.72rem] font-semibold text-[#525E57] leading-tight">
+          <div className="text-[0.7rem] font-semibold text-[#525E57] leading-tight">
             Analitik Klasifikasi
           </div>
         </div>
@@ -112,10 +166,10 @@ export function RevealOnScroll({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.34, delay, ease: MOTION_EASE }}
+      initial={{ opacity: 0, y: 18, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.52, delay, ease: MOTION_EASE }}
       className={className}
     >
       {children}

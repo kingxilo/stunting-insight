@@ -344,13 +344,29 @@ input[type="search"]::-webkit-search-results-decoration {
   background-color: rgba(31, 107, 59, 0.46);
 }
 
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -12px, 0) scale(1.06);
+  }
+}
+
+.aurora-ambient {
+  animation: aurora-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .animate-pulse,
-  .animate-spin {
+  .animate-spin,
+  .aurora-ambient {
     animation: none;
   }
 }

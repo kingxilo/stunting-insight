@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -15,6 +23,7 @@ import { api } from "../lib/api";
 import type { OverviewResponse, PredictResponse } from "../lib/types";
 import {
   BrandLogo,
+  BrandMark,
   CountUpNumber,
   ErrorStateCard,
   LABEL_META,
@@ -64,8 +73,38 @@ export default function LandingPage() {
   const [activeSection, setActiveSection] = useState<string>("");
   const [mobileMenu, setMobileMenu] = useState(false);
   const scrollLockUntilRef = useRef<number>(0);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scrollBarScale = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
+
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroPhotoY = useTransform(heroScroll, [0, 1], [0, prefersReducedMotion ? 0 : -26]);
+  const heroDockY = useTransform(heroScroll, [0, 1], [0, prefersReducedMotion ? 0 : -46]);
+
+  const rawPtrX = useMotionValue(0);
+  const rawPtrY = useMotionValue(0);
+  const dockPtrX = useSpring(rawPtrX, { stiffness: 150, damping: 22 });
+  const dockPtrY = useSpring(rawPtrY, { stiffness: 150, damping: 22 });
+  const photoPtrX = useTransform(dockPtrX, (v) => v * -0.45);
+  const photoPtrY = useTransform(dockPtrY, (v) => v * -0.45);
+
+  const handleHeroPointerMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    rawPtrX.set(nx * 14);
+    rawPtrY.set(ny * 10);
+  };
+
+  const handleHeroPointerLeave = () => {
+    rawPtrX.set(0);
+    rawPtrY.set(0);
+  };
 
   const [demoText, setDemoText] = useState("");
   const [activeSampleIdx, setActiveSampleIdx] = useState<number | null>(null);
@@ -312,26 +351,43 @@ export default function LandingPage() {
         <main id="top" className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-[82px] sm:pt-[92px] pb-0">
           {err && <ErrorStateCard message={err} onRetry={() => void load()} />}
 
-          <section className="py-6 sm:py-9 lg:min-h-[calc(100dvh-92px)] lg:py-10 lg:flex lg:items-center">
-            <div className="w-full grid lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-11 items-center">
+          <section
+            ref={heroRef}
+            className="py-6 sm:py-10 lg:min-h-[calc(100dvh-92px)] lg:py-10 lg:flex lg:items-center"
+          >
+            <div className="w-full grid lg:grid-cols-12 gap-9 sm:gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6 min-w-0 space-y-6">
                 <div className="space-y-4">
-                  <motion.h1
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.46, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-[clamp(1.95rem,5.1vw,3.3rem)] font-extrabold tracking-[-0.032em] leading-[1.08] text-zinc-950"
-                  >
-                    Perbandingan <span className="whitespace-nowrap">Naive Bayes</span> &amp; SVM untuk{" "}
-                    <span className="font-editorial italic font-semibold text-brand-700 tracking-[-0.015em]">
-                      Klasifikasi Status Stunting
+                  <h1 className="text-[clamp(1.95rem,5.1vw,3.3rem)] font-extrabold tracking-[-0.032em] leading-[1.08] text-zinc-950">
+                    <span className="block overflow-hidden">
+                      <motion.span
+                        initial={{ y: "100%", opacity: 0 }}
+                        animate={{ y: "0%", opacity: 1 }}
+                        transition={{ duration: 0.56, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+                        className="block"
+                      >
+                        Perbandingan <span className="whitespace-nowrap">Naive Bayes</span> &amp; SVM
+                      </motion.span>
                     </span>
-                  </motion.h1>
+                    <span className="block overflow-hidden">
+                      <motion.span
+                        initial={{ y: "100%", opacity: 0 }}
+                        animate={{ y: "0%", opacity: 1 }}
+                        transition={{ duration: 0.58, delay: 0.13, ease: [0.16, 1, 0.3, 1] }}
+                        className="block"
+                      >
+                        untuk{" "}
+                        <span className="font-editorial italic font-semibold text-brand-700 tracking-[-0.015em]">
+                          Klasifikasi Status Stunting
+                        </span>
+                      </motion.span>
+                    </span>
+                  </h1>
 
                   <motion.p
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.46, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.52, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
                     className="text-[0.95rem] sm:text-[1.02rem] leading-[1.68] text-zinc-700 max-w-[48ch]"
                   >
                     Evaluasi kinerja <strong className="font-semibold text-zinc-950">Multinomial Naive Bayes</strong> dan{" "}
@@ -344,15 +400,16 @@ export default function LandingPage() {
                 </div>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.44, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-0.5"
                 >
                   <motion.a
                     href="#uji-klasifikasi"
-                    whileHover={{ y: -1.5 }}
+                    whileHover={{ y: -2, scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 24 }}
                     onClick={(e) => scrollToSection(e, "uji-klasifikasi")}
                     className="min-h-[48px] px-6 rounded-full emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all"
                   >
@@ -371,19 +428,18 @@ export default function LandingPage() {
                 </motion.div>
 
                 {ds && (
-                  <motion.dl
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.46, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                    className="grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-[490px] pt-1"
-                  >
+                  <dl className="grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-[490px] pt-1">
                     {[
                       { val: ds.total_rows, suffix: "", label: "Potongan teks" },
                       { val: ds.unique_articles, suffix: "", label: "Artikel resmi" },
                       { val: ds.num_classes, suffix: " kelas", label: "Target gizi" },
-                    ].map((item) => (
-                      <div
+                    ].map((item, idx) => (
+                      <motion.div
                         key={item.label}
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        whileHover={{ y: -3 }}
+                        transition={{ duration: 0.48, delay: 0.34 + idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
                         className="min-w-0 rounded-2xl glass-card glass-card-hover px-3 sm:px-4 py-3 sm:py-3.5 ring-1 ring-emerald-950/[0.04]"
                       >
                         <dt className="text-[0.7rem] sm:text-xs font-semibold text-[#525E57] truncate">
@@ -392,96 +448,106 @@ export default function LandingPage() {
                         <dd className="font-mono-num text-[1.12rem] sm:text-[1.35rem] font-extrabold text-zinc-950 mt-0.5 leading-tight whitespace-nowrap">
                           <CountUpNumber value={item.val} suffix={item.suffix} />
                         </dd>
-                      </div>
+                      </motion.div>
                     ))}
-                  </motion.dl>
+                  </dl>
                 )}
               </div>
 
-              <div className="lg:col-span-6 min-w-0 relative">
+              <div
+                className="lg:col-span-6 min-w-0 relative sm:pb-7"
+                onMouseMove={handleHeroPointerMove}
+                onMouseLeave={handleHeroPointerLeave}
+              >
                 {!data ? (
                   <SkeletonCard className="w-full h-[360px] sm:h-[460px]" />
                 ) : (
-                  <>
+                  <div className="relative">
                     <div
-                      className="pointer-events-none absolute -inset-3 rounded-[36px] bg-gradient-to-tr from-brand-500/22 via-brand-400/10 to-white/40 blur-2xl"
+                      className="aurora-ambient pointer-events-none absolute -inset-6 rounded-[48px] bg-[radial-gradient(circle_at_70%_30%,rgba(46,158,91,0.32),transparent_58%),radial-gradient(circle_at_20%_80%,rgba(111,207,151,0.28),transparent_58%)] blur-3xl"
                       aria-hidden="true"
                     />
+
                     <motion.div
-                      initial={{ opacity: 0, y: 14, scale: 0.99 }}
+                      initial={{ opacity: 0, y: 20, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                      className="relative p-2.5 bg-white/62 backdrop-blur-2xl rounded-[28px] border border-white/90 ring-1 ring-emerald-950/[0.06] shadow-[0_28px_64px_-22px_rgba(15,61,34,0.28),0_0_40px_-10px_rgba(46,158,91,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]"
+                      transition={{ duration: 0.72, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                      style={{ y: heroPhotoY, x: photoPtrX }}
+                      className="group relative rounded-tl-[56px] rounded-tr-[20px] rounded-bl-[20px] rounded-br-[56px] sm:rounded-tl-[72px] sm:rounded-tr-[24px] sm:rounded-bl-[24px] sm:rounded-br-[72px] overflow-hidden shadow-[0_32px_72px_-26px_rgba(12,52,28,0.34)]"
                     >
-                      <div className="group relative rounded-[20px] overflow-hidden bg-white sm:bg-brand-900">
-                        {data.hero_image && (
-                          <motion.img
-                            initial={{ scale: 1.04 }}
-                            animate={{ scale: 1 }}
-                            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                            src={data.hero_image.url}
-                            alt={data.hero_image.alt}
-                            width={data.hero_image.width}
-                            height={data.hero_image.height}
-                            fetchPriority="high"
-                            className="w-full h-[230px] sm:h-[440px] lg:h-[464px] object-cover object-[center_22%] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                          />
-                        )}
-
-                        <div
-                          className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-brand-950/75 via-brand-950/20 to-transparent"
-                          aria-hidden="true"
+                      {data.hero_image && (
+                        <motion.img
+                          initial={{ scale: 1.08 }}
+                          animate={{ scale: 1 }}
+                          transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+                          style={{ y: photoPtrY }}
+                          src={data.hero_image.url}
+                          alt={data.hero_image.alt}
+                          width={data.hero_image.width}
+                          height={data.hero_image.height}
+                          fetchPriority="high"
+                          className="w-full h-[250px] sm:h-[440px] lg:h-[470px] object-cover object-[center_22%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                         />
+                      )}
+                      <div
+                        className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-brand-950/55 via-brand-950/15 to-transparent"
+                        aria-hidden="true"
+                      />
+                    </motion.div>
 
-                        <div className="relative sm:absolute sm:inset-x-3.5 sm:bottom-3.5 rounded-none sm:rounded-[18px] bg-white sm:bg-white/80 sm:backdrop-blur-2xl border-t sm:border border-emerald-950/10 sm:border-white/90 sm:shadow-[0_14px_36px_-10px_rgba(8,34,19,0.3)] p-3.5 sm:p-4">
-                          <div className="grid grid-cols-2 gap-3 divide-x divide-emerald-950/10">
-                            <div className="pr-1 min-w-0">
-                              <div className="flex items-center justify-between gap-1">
-                                <span className="text-xs font-bold text-brand-900 truncate">SVM Linear</span>
-                                <Badge variant="emerald" className="px-2 py-0 text-[0.68rem]">
-                                  Terbaik
-                                </Badge>
-                              </div>
-                              <div className="font-mono-num text-[1.28rem] sm:text-[1.52rem] font-extrabold text-zinc-950 leading-tight mt-0.5">
-                                <CountUpNumber value={(svmM?.f1_macro ?? 0) * 100} decimals={2} suffix="%" />
-                              </div>
-                              <div className="h-1.5 w-full rounded-full bg-emerald-950/10 overflow-hidden my-1.5">
-                                <motion.div
-                                  initial={{ width: 0 }}
-                                  animate={{ width: `${Math.min(100, (svmM?.f1_macro ?? 0) * 100)}%` }}
-                                  transition={{ duration: 0.8, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                                  className="h-full rounded-full bg-gradient-to-r from-brand-900 via-brand-700 to-brand-400"
-                                />
-                              </div>
-                              <div className="text-[0.7rem] text-[#525E57] font-mono-num truncate">
-                                <span className="hidden sm:inline">F1-Macro · </span>Akurasi {((svmM?.accuracy ?? 0) * 100).toFixed(2)}%
-                              </div>
-                            </div>
-
-                            <div className="pl-3 sm:pl-3.5 min-w-0">
-                              <div className="flex items-center justify-between gap-1">
-                                <span className="text-xs font-bold text-zinc-800 truncate">Naive Bayes</span>
-                              </div>
-                              <div className="font-mono-num text-[1.28rem] sm:text-[1.52rem] font-extrabold text-zinc-900 leading-tight mt-0.5">
-                                <CountUpNumber value={(nbM?.f1_macro ?? 0) * 100} decimals={2} suffix="%" />
-                              </div>
-                              <div className="h-1.5 w-full rounded-full bg-emerald-950/10 overflow-hidden my-1.5">
-                                <motion.div
-                                  initial={{ width: 0 }}
-                                  animate={{ width: `${Math.min(100, (nbM?.f1_macro ?? 0) * 100)}%` }}
-                                  transition={{ duration: 0.8, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-                                  className="h-full rounded-full bg-zinc-500"
-                                />
-                              </div>
-                              <div className="text-[0.7rem] text-[#525E57] font-mono-num truncate">
-                                <span className="hidden sm:inline">F1-Macro · </span>Akurasi {((nbM?.accuracy ?? 0) * 100).toFixed(2)}%
-                              </div>
-                            </div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      style={{ y: heroDockY, x: dockPtrX }}
+                      className="relative mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:inset-x-4 lg:-left-6 lg:right-5 rounded-2xl sm:rounded-[22px] bg-white/86 sm:bg-white/80 backdrop-blur-2xl border border-white/85 ring-1 ring-emerald-950/[0.06] shadow-[0_22px_48px_-14px_rgba(8,34,19,0.28),0_0_28px_-8px_rgba(46,158,91,0.2)] p-4"
+                    >
+                      <motion.div style={{ y: dockPtrY }} className="grid grid-cols-2 gap-3.5 divide-x divide-emerald-950/10">
+                        <div className="pr-1 min-w-0">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-xs font-bold text-brand-900 truncate">SVM Linear</span>
+                            <Badge variant="emerald" className="px-2 py-0.5 text-[0.68rem]">
+                              Terbaik
+                            </Badge>
+                          </div>
+                          <div className="font-mono-num text-[1.3rem] sm:text-[1.55rem] font-extrabold text-zinc-950 leading-tight mt-0.5">
+                            <CountUpNumber value={(svmM?.f1_macro ?? 0) * 100} decimals={2} suffix="%" />
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-emerald-950/10 overflow-hidden my-1.5">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${Math.min(100, (svmM?.f1_macro ?? 0) * 100)}%` }}
+                              transition={{ duration: 0.9, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                              className="h-full rounded-full bg-gradient-to-r from-brand-900 via-brand-700 to-brand-400"
+                            />
+                          </div>
+                          <div className="text-[0.7rem] text-[#525E57] font-mono-num truncate">
+                            <span className="hidden sm:inline">F1-Macro · </span>Akurasi {((svmM?.accuracy ?? 0) * 100).toFixed(2)}%
                           </div>
                         </div>
-                      </div>
+
+                        <div className="pl-3.5 min-w-0">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-xs font-bold text-zinc-800 truncate">Naive Bayes</span>
+                          </div>
+                          <div className="font-mono-num text-[1.3rem] sm:text-[1.55rem] font-extrabold text-zinc-900 leading-tight mt-0.5">
+                            <CountUpNumber value={(nbM?.f1_macro ?? 0) * 100} decimals={2} suffix="%" />
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-emerald-950/10 overflow-hidden my-1.5">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${Math.min(100, (nbM?.f1_macro ?? 0) * 100)}%` }}
+                              transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                              className="h-full rounded-full bg-zinc-500"
+                            />
+                          </div>
+                          <div className="text-[0.7rem] text-[#525E57] font-mono-num truncate">
+                            <span className="hidden sm:inline">F1-Macro · </span>Akurasi {((nbM?.accuracy ?? 0) * 100).toFixed(2)}%
+                          </div>
+                        </div>
+                      </motion.div>
                     </motion.div>
-                  </>
+                  </div>
                 )}
               </div>
             </div>
@@ -636,20 +702,18 @@ export default function LandingPage() {
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 {data.images.map((img, i) => (
-                  <RevealOnScroll key={img.key} delay={i * 0.06}>
-                    <figure className="group h-full flex flex-col rounded-[26px] bg-white/74 backdrop-blur-2xl border border-white/90 glass-card-hover ring-1 ring-emerald-950/[0.05] shadow-[0_14px_34px_-18px_rgba(15,61,34,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
-                      <div className="p-2.5 pb-0">
-                        <div className="relative rounded-[18px] overflow-hidden bg-emerald-50 ring-1 ring-emerald-950/[0.06]">
-                          <img
-                            src={img.url}
-                            alt={img.alt}
-                            width={img.width}
-                            height={img.height}
-                            fetchPriority={i === 0 ? "high" : undefined}
-                            loading={i === 0 ? undefined : "lazy"}
-                            className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                          />
-                        </div>
+                  <RevealOnScroll key={img.key} delay={i * 0.08}>
+                    <figure className="group h-full flex flex-col rounded-[24px] bg-white/76 backdrop-blur-2xl glass-card-hover ring-1 ring-emerald-950/[0.06] shadow-[0_14px_34px_-18px_rgba(15,61,34,0.14)] overflow-hidden">
+                      <div className="relative overflow-hidden bg-emerald-50">
+                        <img
+                          src={img.url}
+                          alt={img.alt}
+                          width={img.width}
+                          height={img.height}
+                          fetchPriority={i === 0 ? "high" : undefined}
+                          loading={i === 0 ? undefined : "lazy"}
+                          className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
                       </div>
                       <figcaption className="p-5 flex-1 flex flex-col">
                         <h3 className="text-[1rem] font-bold text-zinc-950 leading-snug mb-1.5">
@@ -665,9 +729,9 @@ export default function LandingPage() {
               </div>
 
               {ds && (
-                <RevealOnScroll delay={0.1}>
+                <RevealOnScroll delay={0.12}>
                   <div className="grid md:grid-cols-3 gap-4 sm:gap-5">
-                    {CLASS_CONTEXT_ITEMS.map((cls) => {
+                    {CLASS_CONTEXT_ITEMS.map((cls, idx) => {
                       const count = ds.label_counts[cls.key] ?? 0;
                       const pct = ds.label_pct[cls.key] ?? 0;
                       const barColor = LABEL_META[cls.key]?.bar || "#1F6B3B";
@@ -690,9 +754,13 @@ export default function LandingPage() {
 
                           <div className="space-y-3">
                             <div className="h-1.5 w-full rounded-full bg-emerald-950/[0.08] overflow-hidden">
-                              <div
+                              <motion.div
+                                initial={{ width: 0 }}
+                                whileInView={{ width: `${Math.min(100, pct)}%` }}
+                                viewport={{ once: true, amount: 0.4 }}
+                                transition={{ duration: 0.78, delay: 0.1 + idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                                 className="h-full rounded-full"
-                                style={{ width: `${Math.min(100, pct)}%`, backgroundColor: barColor }}
+                                style={{ backgroundColor: barColor }}
                               />
                             </div>
                             <button
@@ -752,9 +820,12 @@ export default function LandingPage() {
                             </span>
                           </div>
                           <div className="h-2 rounded-full bg-emerald-950/[0.07] overflow-hidden">
-                            <div
+                            <motion.div
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${pct}%` }}
+                              viewport={{ once: true, amount: 0.4 }}
+                              transition={{ duration: 0.82, ease: [0.16, 1, 0.3, 1] }}
                               className="h-full rounded-full bg-gradient-to-r from-brand-900 via-brand-700 to-brand-400"
-                              style={{ width: `${pct}%` }}
                             />
                           </div>
                         </div>
@@ -790,29 +861,10 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-white/12 items-start">
               <div className="md:col-span-5 space-y-3.5">
                 <div className="flex items-center gap-2.5">
-                  <svg
-                    width={36}
-                    height={36}
-                    viewBox="0 0 40 40"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    role="img"
-                    aria-label="Logo Stunting Insight"
-                    className="shrink-0"
-                  >
-                    <rect width="40" height="40" rx="10" fill="#1F6B3B" />
-                    <path
-                      d="M10.5 14.5C10.5 12.6 12.1 11.5 14.4 11.5H18.8V14.2H14.6C13.7 14.2 13.3 14.6 13.3 15.2C13.3 15.8 13.8 16.1 14.9 16.4L16.5 16.8C18.7 17.4 19.7 18.6 19.7 20.5C19.7 22.8 18 24.3 15.2 24.3H10.5V21.5H15.1C16.2 21.5 16.8 21.1 16.8 20.4C16.8 19.8 16.3 19.4 15.1 19.1L13.6 18.7C11.5 18.1 10.5 16.8 10.5 14.5Z"
-                      fill="#FFFFFF"
-                    />
-                    <rect x="22.4" y="21.5" width="3.2" height="7" rx="1.2" fill="#2E9E5B" />
-                    <rect x="27.2" y="16.5" width="3.2" height="12" rx="1.2" fill="#6FCF97" />
-                    <rect x="32.0" y="11.5" width="3.2" height="17" rx="1.2" fill="#C7F0D6" />
-                    <rect x="10.5" y="26.5" width="9.2" height="2" rx="1" fill="#6FCF97" />
-                  </svg>
+                  <BrandMark size={38} />
                   <div>
                     <div className="text-base font-extrabold tracking-tight text-white leading-tight">
-                      Stunting Insight
+                      Stunting <span className="text-[#7EE8A8]">Insight</span>
                     </div>
                     <div className="text-xs font-medium text-[#C7F0D6]">
                       Analitik Klasifikasi Naive Bayes &amp; SVM
