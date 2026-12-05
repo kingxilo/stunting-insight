@@ -282,7 +282,7 @@ export default function AssistantPage() {
   return (
     <PageTransition>
       <GlassCard className="flex flex-col h-[calc(100dvh-92px)] lg:h-[calc(100dvh-104px)] min-h-[420px] max-h-[840px] overflow-hidden">
-        <header className="px-4 sm:px-5 py-3 border-b border-[#D5E2DA] bg-white flex items-center justify-between gap-2.5 shrink-0">
+        <header className="px-4 sm:px-5 py-3 border-b border-emerald-950/[0.08] bg-white/75 backdrop-blur-xl flex items-center justify-between gap-2.5 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <AssistantMark size={36} />
             <h1 className="text-base sm:text-lg font-extrabold text-zinc-950 tracking-tight truncate">
@@ -296,7 +296,7 @@ export default function AssistantPage() {
               onClick={handleDownloadTranscript}
               disabled={turns.length === 0}
               aria-label="Unduh transkrip Markdown"
-              className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-[10px] bg-white border border-[#7C8F84] hover:border-brand-700 hover:bg-brand-50 text-zinc-900 hover:text-brand-900 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
+              className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-full bg-white/80 border border-[#7C8F84] hover:border-brand-700 hover:bg-brand-50 text-zinc-900 hover:text-brand-900 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
             >
               <DownloadSimple size={15} weight="bold" aria-hidden="true" />
               <span className="hidden sm:inline">Unduh (.md)</span>
@@ -311,7 +311,7 @@ export default function AssistantPage() {
               }}
               disabled={turns.length === 0 || streaming}
               aria-label="Reset percakapan"
-              className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-[10px] bg-white border border-[#7C8F84] hover:border-rose-700 hover:bg-rose-50 hover:text-rose-800 text-zinc-900 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
+              className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-full bg-white/80 border border-[#7C8F84] hover:border-rose-700 hover:bg-rose-50 hover:text-rose-800 text-zinc-900 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
             >
               <Trash size={15} weight="bold" aria-hidden="true" />
               <span className="hidden sm:inline">Reset</span>
@@ -321,7 +321,7 @@ export default function AssistantPage() {
 
         <div
           aria-live="polite"
-          className="flex-1 overflow-y-auto px-3 sm:px-6 py-5 sm:py-6 bg-[#F5FAF7] flex flex-col"
+          className="flex-1 overflow-y-auto px-3 sm:px-6 py-5 sm:py-6 bg-gradient-to-b from-white/30 to-brand-50/45 flex flex-col"
         >
           {turns.length === 0 ? (
             <div className="my-auto w-full max-w-[720px] mx-auto py-2 space-y-5">
@@ -383,11 +383,11 @@ export default function AssistantPage() {
 
                     <div className={`min-w-0 ${isUser ? "max-w-[90%] sm:max-w-[78%]" : "flex-1 max-w-full sm:max-w-[90%]"}`}>
                       {isUser ? (
-                        <div className="rounded-2xl rounded-tr-sm bg-brand-800 text-white px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap">
+                        <div className="rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#1F6B3B] to-[#0F3D22] text-white px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap shadow-[0_8px_22px_-8px_rgba(15,61,34,0.45)]">
                           {turn.content}
                         </div>
                       ) : (
-                        <div className="rounded-2xl rounded-tl-sm bg-white border border-[#D5E2DA] px-4 py-3.5">
+                        <div className="rounded-2xl rounded-tl-sm bg-white/88 backdrop-blur-md border border-emerald-950/[0.09] px-4 py-3.5 shadow-[0_4px_18px_-6px_rgba(15,61,34,0.08)]">
                           {turn.content ? (
                             <FormattedMessage content={turn.content} />
                           ) : isLastStreaming ? (
@@ -491,7 +491,7 @@ export default function AssistantPage() {
           )}
         </div>
 
-        <div className="px-3 sm:px-6 pt-3 sm:pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#D5E2DA] shrink-0">
+        <div className="px-3 sm:px-6 pt-3 sm:pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/80 backdrop-blur-xl border-t border-emerald-950/[0.08] shrink-0">
           <div className="w-full max-w-[740px] mx-auto space-y-2">
             {rateError && (
               <div

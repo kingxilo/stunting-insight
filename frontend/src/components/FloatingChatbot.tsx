@@ -208,9 +208,9 @@ export function FloatingChatbot() {
               role="dialog"
               aria-modal="true"
               aria-label="Panel cepat Asisten AI Stunting Insight"
-              className="w-full max-w-[420px] h-[100dvh] glass-surface border-l border-[#D5E2DA] shadow-float flex flex-col"
+              className="w-full max-w-[420px] h-[100dvh] bg-white/92 backdrop-blur-2xl border-l border-white/90 shadow-2xl flex flex-col"
             >
-              <div className="px-4 py-3 border-b border-[#D5E2DA] flex items-center justify-between gap-2 bg-white/80">
+              <div className="px-4 py-3 border-b border-emerald-950/[0.08] flex items-center justify-between gap-2 bg-white/70">
                 <div className="min-w-0">
                   <div className="font-extrabold text-sm text-zinc-950">Asisten AI</div>
                 </div>
@@ -252,7 +252,7 @@ export function FloatingChatbot() {
                 </div>
               </div>
 
-              <div ref={scrollRef} aria-live="polite" className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F5FAF7]">
+              <div ref={scrollRef} aria-live="polite" className="flex-1 overflow-y-auto p-4 space-y-3 bg-glassy-dashboard">
                 {turns.length === 0 ? (
                   <div className="rounded-2xl glass-card p-4 space-y-3">
                     <div className="text-sm font-bold text-zinc-950">Mulai percakapan</div>

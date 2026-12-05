@@ -14,7 +14,6 @@ import {
   SkeletonCard,
 } from "../components/MotionPrimitives";
 import {
-  Badge,
   Button,
   FeaturePageHeader,
   GlassCard,
@@ -66,7 +65,7 @@ function HalfDonutGauge({
         <path
           d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
           fill="none"
-          stroke="#E5EFE9"
+          stroke="rgba(15,61,34,0.08)"
           strokeWidth="22"
           strokeLinecap="round"
         />
@@ -183,38 +182,33 @@ export default function DashboardPage() {
   const cvSvm = data.cross_validation.svm_linear;
   const cvNb = data.cross_validation.naive_bayes;
   const summ = data.summary;
-  const speedup = nb.train_time_sec > 0 ? svm.train_time_sec / nb.train_time_sec : 0;
 
   const kpis = [
     {
       title: "Total Data",
       value: ds.total_rows,
-      pill: `${ds.unique_articles} artikel`,
-      sub: `${Math.round(ds.avg_text_len)} kar/teks`,
+      meta: `${ds.unique_articles} artikel`,
       featured: true,
       targetUrl: "/eksplorasi",
     },
     {
       title: "Stunting",
       value: ds.label_counts.stunting ?? 0,
-      pill: `${(ds.label_pct.stunting ?? 0).toFixed(1)}%`,
-      sub: "Minoritas",
+      meta: `${(ds.label_pct.stunting ?? 0).toFixed(1)}%`,
       featured: false,
       targetUrl: "/eksplorasi?label=stunting",
     },
     {
       title: "Beresiko Stunting",
       value: ds.label_counts["beresiko stunting"] ?? 0,
-      pill: `${(ds.label_pct["beresiko stunting"] ?? 0).toFixed(1)}%`,
-      sub: "Dominan",
+      meta: `${(ds.label_pct["beresiko stunting"] ?? 0).toFixed(1)}%`,
       featured: false,
       targetUrl: "/eksplorasi?label=beresiko%20stunting",
     },
     {
       title: "Sehat",
       value: ds.label_counts.sehat ?? 0,
-      pill: `${(ds.label_pct.sehat ?? 0).toFixed(1)}%`,
-      sub: "Penyeimbang",
+      meta: `${(ds.label_pct.sehat ?? 0).toFixed(1)}%`,
       featured: false,
       targetUrl: "/eksplorasi?label=sehat",
     },
@@ -225,7 +219,6 @@ export default function DashboardPage() {
       <div className="space-y-5">
         <FeaturePageHeader
           title="Dashboard"
-          badge={<Badge variant="emerald" className="font-mono-num">5.290 data · 3 kelas</Badge>}
           action={
             <Button variant="primary" size="md" onClick={() => navigate("/prediksi")} className="w-full sm:w-auto">
               <Plus size={16} weight="bold" aria-hidden="true" />
@@ -251,19 +244,16 @@ export default function DashboardPage() {
                       type="button"
                       onClick={() => navigate(kpi.targetUrl)}
                       aria-label={`Buka detail ${kpi.title}`}
-                      className="w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-white/15 hover:bg-white/25 text-white transition-colors"
+                      className="w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-white/15 hover:bg-white/25 text-white transition-all hover:scale-105"
                     >
                       <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
                     </button>
                   </div>
-                  <div className="font-mono-num text-3xl sm:text-[2.1rem] font-extrabold leading-none my-1.5 text-white">
+                  <div className="font-mono-num text-3xl sm:text-[2.15rem] font-extrabold leading-none my-1.5 text-white">
                     <CountUpNumber value={kpi.value} />
                   </div>
-                  <div className="flex items-center gap-2 text-xs mt-2.5 text-[#E3F7EB]">
-                    <span className="px-2 py-0.5 rounded-md font-bold bg-white/15 text-white font-mono-num">
-                      {kpi.pill}
-                    </span>
-                    <span>{kpi.sub}</span>
+                  <div className="text-xs font-semibold text-[#D6F5E3] mt-2 font-mono-num">
+                    {kpi.meta}
                   </div>
                 </GlassEmeraldCard>
               ) : (
@@ -274,19 +264,16 @@ export default function DashboardPage() {
                       type="button"
                       onClick={() => navigate(kpi.targetUrl)}
                       aria-label={`Buka detail ${kpi.title}`}
-                      className="w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-brand-50 hover:bg-brand-100 text-brand-900 border border-[#7C8F84] transition-colors"
+                      className="w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-brand-50/90 hover:bg-brand-100 text-brand-900 border border-[#7C8F84]/60 transition-all hover:scale-105"
                     >
                       <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
                     </button>
                   </div>
-                  <div className="font-mono-num text-3xl sm:text-[2.1rem] font-extrabold leading-none my-1.5 text-zinc-950">
+                  <div className="font-mono-num text-3xl sm:text-[2.15rem] font-extrabold leading-none my-1.5 text-zinc-950">
                     <CountUpNumber value={kpi.value} />
                   </div>
-                  <div className="flex items-center gap-2 text-xs mt-2.5 text-[#525E57]">
-                    <span className="px-2 py-0.5 rounded-md font-bold bg-brand-100 text-brand-900 font-mono-num">
-                      {kpi.pill}
-                    </span>
-                    <span>{kpi.sub}</span>
+                  <div className="text-xs font-semibold text-brand-700 mt-2 font-mono-num">
+                    {kpi.meta}
                   </div>
                 </GlassCard>
               )}
@@ -303,7 +290,7 @@ export default function DashboardPage() {
                   : "Jumlah Potongan Teks per Domain Sumber"}
               </h2>
               <div
-                className="inline-flex p-1 rounded-[10px] bg-[#EEF5F0] border border-[#B8CAC0]"
+                className="inline-flex p-1 rounded-full bg-emerald-950/[0.05] border border-emerald-950/[0.08]"
                 role="tablist"
                 aria-label="Mode distribusi"
               >
@@ -314,7 +301,7 @@ export default function DashboardPage() {
                     role="tab"
                     aria-selected={chartMode === m}
                     onClick={() => setChartMode(m)}
-                    className={`relative min-h-[40px] sm:min-h-[34px] px-3.5 text-xs font-bold rounded-[8px] transition-colors ${
+                    className={`relative min-h-[40px] sm:min-h-[34px] px-3.5 text-xs font-bold rounded-full transition-colors ${
                       chartMode === m ? "text-brand-900" : "text-zinc-700 hover:text-zinc-950"
                     }`}
                   >
@@ -322,7 +309,7 @@ export default function DashboardPage() {
                       <motion.span
                         layoutId="dash-mode-pill"
                         transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 bg-white rounded-[8px] border border-[#7C8F84]"
+                        className="absolute inset-0 bg-white rounded-full shadow-xs border border-brand-500/30"
                       />
                     )}
                     <span className="relative z-10 capitalize">{m}</span>
@@ -340,7 +327,7 @@ export default function DashboardPage() {
                       <stop offset="100%" stopColor="#0F3D22" />
                     </linearGradient>
                     <linearGradient id="dashBarBright" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#2E9E5B" />
+                      <stop offset="0%" stopColor="#4CC37D" />
                       <stop offset="100%" stopColor="#1F6B3B" />
                     </linearGradient>
                     <pattern id="hatchedBar" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
@@ -351,18 +338,19 @@ export default function DashboardPage() {
                   <XAxis dataKey="name" interval={0} tick={{ fill: "#3F4B44", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
                   <YAxis width={44} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
                   <Tooltip
-                    cursor={{ fill: "rgba(31,107,59,0.08)" }}
+                    cursor={{ fill: "rgba(46,158,91,0.08)" }}
                     contentStyle={{
-                      backgroundColor: "#0F3D22",
-                      border: "1px solid #2E9E5B",
-                      borderRadius: "10px",
+                      backgroundColor: "rgba(9, 36, 20, 0.94)",
+                      border: "1px solid rgba(111,207,151,0.28)",
+                      borderRadius: "12px",
                       color: "#FFFFFF",
                       fontSize: "12px",
+                      backdropFilter: "blur(8px)",
                     }}
                     labelFormatter={(_lbl, payload) => payload?.[0]?.payload?.fullName || _lbl}
                     formatter={(val: number) => [`${val.toLocaleString("id-ID")} teks`, "Jumlah"]}
                   />
-                  <Bar dataKey="count" radius={[10, 10, 4, 4]} maxBarSize={56}>
+                  <Bar dataKey="count" radius={[12, 12, 4, 4]} maxBarSize={56}>
                     {barData.map((entry, i) => (
                       <Cell
                         key={i}
@@ -377,19 +365,13 @@ export default function DashboardPage() {
             </div>
           </GlassCard>
 
-          <GlassCard className="md:col-span-1 xl:col-span-3 p-4 sm:p-5 flex flex-col justify-between">
+          <GlassCard interactive className="md:col-span-1 xl:col-span-3 p-4 sm:p-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <h2 className="text-base font-bold text-zinc-950">Model Terbaik</h2>
-                <Badge variant="emerald">5-Fold CV</Badge>
-              </div>
-              <div className="text-2xl font-extrabold text-brand-900 tracking-tight mb-1">
+              <h2 className="text-base font-bold text-zinc-950 mb-3">Model Terbaik</h2>
+              <div className="text-2xl font-extrabold text-brand-900 tracking-tight mb-4">
                 {summ.best_model_name}
               </div>
-              <div className="text-xs font-semibold text-brand-700 font-mono-num mb-4">
-                +{(summ.cv_f1_macro_diff * 100).toFixed(2)} poin F1-Macro
-              </div>
-              <div className="rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-3.5 space-y-2 text-xs">
+              <div className="rounded-2xl bg-brand-50/75 border border-brand-500/15 p-3.5 space-y-2 text-xs">
                 <div className="flex justify-between">
                   <span className="text-zinc-700">CV F1-Macro</span>
                   <strong className="text-zinc-950 font-mono-num">{cvSvm.f1_macro_mean.toFixed(4)}</strong>
@@ -406,7 +388,7 @@ export default function DashboardPage() {
                 </div>
               </div>
             </div>
-            <Button variant="secondary" size="md" onClick={() => navigate("/model")} className="mt-4 w-full">
+            <Button variant="primary" size="md" onClick={() => navigate("/model")} className="mt-4 w-full">
               Bandingkan Model
             </Button>
           </GlassCard>
@@ -422,17 +404,17 @@ export default function DashboardPage() {
                 Semua
               </button>
             </div>
-            <div className="divide-y divide-[#E4EFE8] flex-1">
+            <div className="divide-y divide-emerald-950/[0.06] flex-1">
               {ds.top_articles.slice(0, 5).map((art, i) => (
                 <div key={i} className="py-2.5 flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-brand-100 text-brand-900 font-mono-num font-bold text-xs flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-brand-100/90 text-brand-900 font-mono-num font-bold text-xs flex items-center justify-center shrink-0">
                     {i + 1}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-bold text-zinc-950 truncate" title={art.judul}>
                       {art.judul}
                     </div>
-                    <div className="text-[0.72rem] text-[#525E57] truncate">
+                    <div className="text-xs text-[#525E57] truncate">
                       {art.sumber} · <strong className="text-zinc-900 font-mono-num">{art.jumlah_potongan}</strong>
                     </div>
                   </div>
@@ -456,53 +438,37 @@ export default function DashboardPage() {
                 </button>
               </div>
 
-              <div className="space-y-2.5 mb-3.5">
+              <div className="space-y-3">
                 {[
                   {
                     abbr: "SV",
-                    bg: "bg-brand-900",
+                    bg: "from-brand-800 to-brand-950",
                     name: "SVM Linear",
-                    sub: `Acc ${svm.accuracy.toFixed(4)} · F1 ${svm.f1_macro.toFixed(4)} · CV ${cvSvm.f1_macro_mean.toFixed(4)}`,
-                    badge: "Unggul",
-                    variant: "emerald" as const,
+                    sub: `Accuracy ${svm.accuracy.toFixed(4)} · F1 ${svm.f1_macro.toFixed(4)} · CV ${cvSvm.f1_macro_mean.toFixed(4)}`,
                   },
                   {
                     abbr: "NB",
-                    bg: "bg-brand-700",
+                    bg: "from-brand-500 to-brand-700",
                     name: "Naive Bayes",
-                    sub: `Acc ${nb.accuracy.toFixed(4)} · F1 ${nb.f1_macro.toFixed(4)} · CV ${cvNb.f1_macro_mean.toFixed(4)}`,
-                    badge: "Pembanding",
-                    variant: "amber" as const,
+                    sub: `Accuracy ${nb.accuracy.toFixed(4)} · F1 ${nb.f1_macro.toFixed(4)} · CV ${cvNb.f1_macro_mean.toFixed(4)}`,
                   },
                 ].map((m) => (
                   <div
                     key={m.abbr}
-                    className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#F5FAF7] border border-[#D5E2DA]"
+                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/75 border border-emerald-950/[0.07] hover:border-brand-500/35 transition-colors"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`w-9 h-9 rounded-lg ${m.bg} text-white font-mono-num font-bold text-xs flex items-center justify-center shrink-0`}
-                      >
-                        {m.abbr}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-sm font-bold text-zinc-950 truncate">{m.name}</div>
-                        <div className="text-xs text-[#525E57] font-mono-num truncate">{m.sub}</div>
-                      </div>
+                    <div
+                      className={`w-10 h-10 rounded-xl bg-gradient-to-br ${m.bg} text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs`}
+                    >
+                      {m.abbr}
                     </div>
-                    <Badge variant={m.variant}>{m.badge}</Badge>
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-zinc-950 truncate">{m.name}</div>
+                      <div className="text-xs text-[#525E57] font-mono-num truncate mt-0.5">{m.sub}</div>
+                    </div>
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#E4EFE8] text-xs font-mono-num">
-              <Badge variant="subtle">
-                Group Split: SVM {data.group_split.holdout_svm_f1.toFixed(4)} vs NB {data.group_split.holdout_nb_f1.toFixed(4)}
-              </Badge>
-              <Badge variant="subtle">
-                Error SVM: {summ.total_errors_svm}/{summ.total_test_rows}
-              </Badge>
             </div>
           </GlassCard>
 
@@ -515,35 +481,29 @@ export default function DashboardPage() {
             />
           </GlassCard>
 
-          <GlassCard className="md:col-span-1 xl:col-span-3 p-4 sm:p-5 flex flex-col justify-between min-h-[250px]">
+          <GlassEmeraldCard interactive className="md:col-span-1 xl:col-span-3 p-4 sm:p-5 flex flex-col justify-between min-h-[240px]">
             <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <h2 className="text-base font-bold text-zinc-950">Waktu Latih Model</h2>
-                <Badge variant="subtle">80:20</Badge>
-              </div>
-              <div className="text-xs font-semibold text-[#525E57]">SVM Linear</div>
-              <div className="font-mono-num text-3xl font-extrabold tracking-tight my-1.5 text-brand-900">
+              <h2 className="text-base font-bold text-white mb-3">Waktu Latih Model</h2>
+              <div className="text-xs text-[#E3F7EB]">SVM Linear</div>
+              <div className="font-mono-num text-3xl font-extrabold tracking-tight my-1.5 text-white">
                 {formatTimer(svm.train_time_sec)}
               </div>
-              <div className="grid grid-cols-2 gap-2 mt-4">
-                <div className="rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-2.5">
-                  <div className="text-[0.7rem] font-semibold text-[#525E57]">Naive Bayes</div>
-                  <div className="text-sm font-bold text-zinc-950 font-mono-num mt-0.5">
-                    {formatTimer(nb.train_time_sec)}
-                  </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2 mt-4">
+              <div className="rounded-xl bg-white/12 backdrop-blur-sm border border-white/15 p-2.5">
+                <div className="text-xs text-[#E3F7EB]">Naive Bayes</div>
+                <div className="text-sm font-bold text-white font-mono-num mt-0.5">
+                  {formatTimer(nb.train_time_sec)}
                 </div>
-                <div className="rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-2.5">
-                  <div className="text-[0.7rem] font-semibold text-[#525E57]">Inferensi</div>
-                  <div className="text-xs font-bold text-zinc-950 font-mono-num mt-1">
-                    {svm.pred_time_sec.toFixed(2)}s / {nb.pred_time_sec.toFixed(4)}s
-                  </div>
+              </div>
+              <div className="rounded-xl bg-white/12 backdrop-blur-sm border border-white/15 p-2.5">
+                <div className="text-xs text-[#E3F7EB]">Inferensi</div>
+                <div className="text-xs font-bold text-white font-mono-num mt-1">
+                  {svm.pred_time_sec.toFixed(2)}s / {nb.pred_time_sec.toFixed(4)}s
                 </div>
               </div>
             </div>
-            <div className="text-xs text-[#525E57] border-t border-[#E4EFE8] pt-3 mt-4 font-mono-num">
-              NB ~<strong className="text-brand-900">{Math.round(speedup).toLocaleString("id-ID")}x</strong> lebih cepat
-            </div>
-          </GlassCard>
+          </GlassEmeraldCard>
         </div>
       </div>
     </PageTransition>

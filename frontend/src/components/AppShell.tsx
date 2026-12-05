@@ -77,7 +77,7 @@ export function AppShell({ children, disclaimer }: Props) {
   const renderSidebarLinks = (isCollapsed: boolean) => (
     <div className="flex flex-col h-full">
       <div
-        className={`flex shrink-0 border-b border-[#D5E2DA] ${
+        className={`flex shrink-0 border-b border-emerald-950/[0.07] ${
           isCollapsed
             ? "flex-col items-center justify-center gap-2 py-3 px-2"
             : "h-[72px] flex-row items-center justify-between gap-2 px-4"
@@ -92,19 +92,14 @@ export function AppShell({ children, disclaimer }: Props) {
           aria-expanded={!isCollapsed}
           title={isCollapsed ? "Perluas sidebar" : "Ciutkan sidebar"}
           aria-label={isCollapsed ? "Perluas sidebar" : "Ciutkan sidebar"}
-          className="hidden lg:inline-flex w-10 h-10 rounded-[10px] text-zinc-700 hover:bg-brand-100 hover:text-brand-900 items-center justify-center transition-colors shrink-0"
+          className="hidden lg:inline-flex w-10 h-10 rounded-xl text-zinc-700 hover:bg-brand-100/80 hover:text-brand-900 items-center justify-center transition-colors shrink-0"
         >
           <SidebarSimple size={19} aria-hidden="true" />
         </button>
       </div>
 
       <div className={`flex-1 overflow-y-auto ${isCollapsed ? "p-3" : "p-3.5"}`}>
-        {!isCollapsed && (
-          <div className="text-xs font-semibold text-[#525E57] px-3 mt-1 mb-2">
-            Menu Analisis
-          </div>
-        )}
-        <nav aria-label="Navigasi utama" className="space-y-1">
+        <nav aria-label="Navigasi utama" className="space-y-1.5">
           {ANALYSIS_NAV.map((item) => {
             const Icon = item.icon;
             const active = location.pathname === item.to;
@@ -115,25 +110,25 @@ export function AppShell({ children, disclaimer }: Props) {
                 title={isCollapsed ? item.label : undefined}
                 aria-label={item.label}
                 aria-current={active ? "page" : undefined}
-                className={`group relative flex items-center min-h-[44px] rounded-[10px] text-sm transition-colors duration-150 ${
+                className={`group relative flex items-center min-h-[44px] rounded-xl text-sm transition-all duration-200 ${
                   isCollapsed ? "justify-center px-0" : "gap-3 px-3.5"
                 } ${
                   active
                     ? "text-brand-900 font-bold"
-                    : "text-zinc-700 font-medium hover:bg-[#F1F7F3] hover:text-zinc-950"
+                    : "text-zinc-700 font-medium hover:bg-white/75 hover:text-zinc-950"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="sidebar-active-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-[10px] bg-brand-100 border border-brand-700/35"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-100/95 via-brand-50/90 to-white/75 border border-brand-500/35 shadow-[0_6px_18px_-8px_rgba(46,158,91,0.42),inset_0_1px_0_rgba(255,255,255,0.9)]"
                     aria-hidden="true"
                   />
                 )}
                 {active && (
                   <span
-                    className={`absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r bg-brand-700 z-10 ${
+                    className={`absolute top-2.5 bottom-2.5 w-[3px] rounded-full bg-brand-500 shadow-[0_0_10px_rgba(46,158,91,0.8)] z-10 ${
                       isCollapsed ? "left-0.5" : "left-0"
                     }`}
                     aria-hidden="true"
@@ -142,7 +137,9 @@ export function AppShell({ children, disclaimer }: Props) {
                 <Icon
                   size={19}
                   weight={active ? "fill" : "regular"}
-                  className={`relative z-10 shrink-0 ${active ? "text-brand-800" : "text-zinc-700"}`}
+                  className={`relative z-10 shrink-0 transition-transform duration-200 ${
+                    active ? "text-brand-700" : "group-hover:scale-105"
+                  }`}
                   aria-hidden="true"
                 />
                 {!isCollapsed && <span className="relative z-10 truncate">{item.label}</span>}
@@ -151,14 +148,14 @@ export function AppShell({ children, disclaimer }: Props) {
           })}
         </nav>
 
-        <div className="my-4 h-px bg-[#D5E2DA]" aria-hidden="true" />
+        <div className="my-4 h-px bg-emerald-950/[0.08]" aria-hidden="true" />
 
         <nav aria-label="Navigasi beranda" className="space-y-1">
           <NavLink
             to="/"
             title={isCollapsed ? "Beranda" : undefined}
             aria-label="Beranda"
-            className={`flex items-center min-h-[44px] rounded-[10px] text-sm font-medium text-zinc-700 hover:bg-[#F1F7F3] hover:text-zinc-950 transition-colors ${
+            className={`flex items-center min-h-[44px] rounded-xl text-sm font-medium text-zinc-700 hover:bg-white/75 hover:text-zinc-950 transition-colors ${
               isCollapsed ? "justify-center px-0" : "gap-3 px-3.5"
             }`}
           >
@@ -178,8 +175,8 @@ export function AppShell({ children, disclaimer }: Props) {
 
       <motion.aside
         animate={{ width: collapsed ? 76 : 258 }}
-        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="hidden lg:flex flex-col shrink-0 bg-white border-r border-[#D5E2DA] sticky top-0 h-screen overflow-hidden z-30"
+        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        className="hidden lg:flex flex-col shrink-0 bg-white/72 backdrop-blur-2xl border-r border-white/85 shadow-[4px_0_30px_-16px_rgba(15,61,34,0.12)] sticky top-0 h-screen overflow-hidden z-30"
       >
         {renderSidebarLinks(collapsed)}
       </motion.aside>
@@ -190,16 +187,16 @@ export function AppShell({ children, disclaimer }: Props) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[1050] bg-brand-950/35 lg:hidden"
+            className="fixed inset-0 z-[1050] bg-brand-950/35 backdrop-blur-xs lg:hidden"
             onClick={() => setMobileOpen(false)}
           >
             <motion.aside
               initial={{ x: -280 }}
               animate={{ x: 0 }}
               exit={{ x: -280 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-[272px] max-w-[85vw] h-[100dvh] glass-surface border-r border-[#D5E2DA] p-3 flex flex-col shadow-float overflow-y-auto"
+              className="w-[272px] max-w-[85vw] h-[100dvh] bg-white/92 backdrop-blur-2xl border-r border-white/90 p-3 flex flex-col shadow-2xl overflow-y-auto"
               role="dialog"
               aria-modal="true"
               aria-label="Menu navigasi"
@@ -210,7 +207,7 @@ export function AppShell({ children, disclaimer }: Props) {
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Tutup menu"
-                  className="w-11 h-11 rounded-[10px] text-zinc-700 hover:bg-brand-100 hover:text-brand-900 flex items-center justify-center transition-colors"
+                  className="w-11 h-11 rounded-xl text-zinc-700 hover:bg-brand-100/70 hover:text-brand-900 flex items-center justify-center transition-colors"
                 >
                   <X size={20} aria-hidden="true" />
                 </button>
@@ -223,10 +220,10 @@ export function AppShell({ children, disclaimer }: Props) {
 
       <div className="flex-1 min-w-0 w-full flex flex-col overflow-x-clip">
         <header
-          className={`sticky top-0 z-40 h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 flex items-center transition-all duration-150 border-b glass-surface ${
+          className={`sticky top-0 z-40 h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 flex items-center transition-all duration-200 border-b ${
             scrolled
-              ? "border-[#C5D6CC] shadow-[0_6px_20px_-14px_rgba(15,61,34,0.18)]"
-              : "border-[#D5E2DA]"
+              ? "bg-white/84 backdrop-blur-2xl border-emerald-950/[0.08] shadow-[0_8px_28px_-16px_rgba(15,61,34,0.14)]"
+              : "bg-white/62 backdrop-blur-xl border-white/75"
           }`}
         >
           <div className="max-w-[1380px] w-full mx-auto flex items-center justify-between gap-3">
@@ -236,7 +233,7 @@ export function AppShell({ children, disclaimer }: Props) {
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-expanded={mobileOpen}
-                className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[10px] bg-white border border-[#7C8F84] text-zinc-900 text-sm font-semibold hover:border-brand-700 transition-colors shrink-0"
+                className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full bg-white/90 border border-[#7C8F84] text-zinc-900 text-sm font-semibold hover:border-brand-700 transition-colors shrink-0"
               >
                 <List size={18} weight="bold" aria-hidden="true" />
                 <span>Menu</span>

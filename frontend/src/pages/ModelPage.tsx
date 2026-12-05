@@ -23,14 +23,15 @@ import {
   PageTransition,
   SkeletonCard,
 } from "../components/MotionPrimitives";
-import { Badge, FeaturePageHeader, GlassCard } from "../components/ui/primitives";
+import { FeaturePageHeader, GlassCard } from "../components/ui/primitives";
 
-const CHART_TOOLTIP_STYLE = {
-  backgroundColor: "#0F3D22",
-  border: "1px solid #2E9E5B",
-  borderRadius: 10,
+const GLASS_TOOLTIP_STYLE = {
+  backgroundColor: "rgba(9, 36, 20, 0.94)",
+  border: "1px solid rgba(111,207,151,0.28)",
+  borderRadius: 12,
   color: "#FFFFFF",
   fontSize: 12,
+  backdropFilter: "blur(8px)",
 };
 
 function ConfusionMatrixCard({
@@ -46,7 +47,7 @@ function ConfusionMatrixCard({
 }) {
   const maxVal = Math.max(1, ...matrix.flat());
   return (
-    <div className="min-w-0 rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-4 overflow-x-auto">
+    <div className="min-w-0 rounded-2xl bg-white/65 border border-emerald-950/[0.08] p-4 overflow-x-auto">
       <div className="text-sm font-bold text-zinc-950 mb-3">{title}</div>
       <table className="w-full text-xs border-separate border-spacing-1.5 min-w-[340px]">
         <thead>
@@ -78,12 +79,12 @@ function ConfusionMatrixCard({
                         ? "#1F6B3B"
                         : intensity > 0.12
                           ? "#C6E6D2"
-                          : "#FFFFFF";
+                          : "rgba(255, 255, 255, 0.92)";
                   const fg = intensity > 0.35 ? "#FFFFFF" : "#0F172A";
                   return (
                     <td
                       key={ci}
-                      className="text-center py-3 px-2 rounded-lg font-extrabold font-mono-num border border-[#D5E2DA] transition-colors"
+                      className="text-center py-3 px-2 rounded-xl font-extrabold font-mono-num border border-emerald-950/[0.08] transition-colors"
                       style={{ backgroundColor: bg, color: fg }}
                     >
                       {asPercent ? `${pct.toFixed(1)}%` : val.toLocaleString("id-ID")}
@@ -188,19 +189,18 @@ export default function ModelPage() {
   const topFeatData = (data.top_features[featModel][featClass] || []).slice(0, 15);
 
   const cellHighlight = (win: boolean) =>
-    win ? "bg-brand-100 text-brand-900 font-extrabold" : "text-zinc-900";
+    win ? "bg-brand-100/80 text-brand-900 font-extrabold" : "text-zinc-900";
 
   return (
     <PageTransition>
       <div className="space-y-5">
         <FeaturePageHeader
           title="Perbandingan Model"
-          badge={<Badge variant="emerald">Terbaik: {data.summary.best_model_name}</Badge>}
           action={
             <a
               href="/api/model/export-zip"
               download="hasil_nb_svm_stunting.zip"
-              className="w-full sm:w-auto min-h-[44px] px-5 rounded-[10px] emerald-btn-glow text-white font-bold text-xs inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+              className="w-full sm:w-auto min-h-[44px] px-5 rounded-full emerald-btn-glow text-white font-bold text-xs inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
             >
               <DownloadSimple size={16} weight="bold" aria-hidden="true" />
               <span>Ekspor ZIP 300 DPI</span>
@@ -209,17 +209,14 @@ export default function ModelPage() {
         />
 
         <GlassCard className="p-4 sm:p-5 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-[0.95rem] font-extrabold text-zinc-950">
-              Metrik Evaluasi NB vs SVM (Split 80:20 &amp; 5-Fold CV)
-            </h2>
-            <Badge variant="subtle">Macro Average</Badge>
-          </div>
+          <h2 className="text-[0.95rem] font-extrabold text-zinc-950">
+            Metrik Evaluasi NB vs SVM (Split 80:20 &amp; 5-Fold CV)
+          </h2>
 
-          <div className="overflow-x-auto rounded-xl border border-[#D5E2DA] bg-white">
+          <div className="overflow-x-auto rounded-2xl border border-emerald-950/[0.08] bg-white/70">
             <table className="w-full text-xs sm:text-sm border-collapse min-w-[740px]">
               <thead>
-                <tr className="border-b border-[#D5E2DA] text-[#525E57] text-left bg-[#F5FAF7]">
+                <tr className="border-b border-emerald-950/[0.08] text-[#525E57] text-left bg-white/80">
                   <th className="py-2.5 px-3.5 font-bold">Algoritma</th>
                   <th className="py-2.5 px-3 font-bold text-right">Accuracy</th>
                   <th className="py-2.5 px-3 font-bold text-right">Precision</th>
@@ -230,9 +227,9 @@ export default function ModelPage() {
                   <th className="py-2.5 px-3 font-bold text-right">Prediksi (dtk)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4EFE8] font-mono-num">
-                <tr className="hover:bg-[#F5FAF7] transition-colors">
-                  <td className="py-3 px-3.5 font-sans font-bold text-zinc-950">Naive Bayes (MultinomialNB)</td>
+              <tbody className="divide-y divide-emerald-950/[0.06] font-mono-num">
+                <tr className="hover:bg-brand-50/45 transition-colors">
+                  <td className="py-3 px-3.5 font-bold text-zinc-950">Naive Bayes (MultinomialNB)</td>
                   <td className={`py-3 px-3 text-right ${cellHighlight(nb.accuracy >= svm.accuracy)}`}>{nb.accuracy.toFixed(4)}</td>
                   <td className={`py-3 px-3 text-right ${cellHighlight(nb.precision_macro >= svm.precision_macro)}`}>{nb.precision_macro.toFixed(4)}</td>
                   <td className={`py-3 px-3 text-right ${cellHighlight(nb.recall_macro >= svm.recall_macro)}`}>{nb.recall_macro.toFixed(4)}</td>
@@ -243,8 +240,8 @@ export default function ModelPage() {
                   <td className={`py-3 px-3 text-right ${cellHighlight(nb.train_time_sec <= svm.train_time_sec)}`}>{nb.train_time_sec.toFixed(4)}</td>
                   <td className={`py-3 px-3 text-right ${cellHighlight(nb.pred_time_sec <= svm.pred_time_sec)}`}>{nb.pred_time_sec.toFixed(4)}</td>
                 </tr>
-                <tr className="hover:bg-[#F5FAF7] transition-colors">
-                  <td className="py-3 px-3.5 font-sans font-bold text-zinc-950">SVM (Linear Kernel)</td>
+                <tr className="hover:bg-brand-50/45 transition-colors">
+                  <td className="py-3 px-3.5 font-bold text-zinc-950">SVM (Linear Kernel)</td>
                   <td className={`py-3 px-3 text-right ${cellHighlight(svm.accuracy >= nb.accuracy)}`}>{svm.accuracy.toFixed(4)}</td>
                   <td className={`py-3 px-3 text-right ${cellHighlight(svm.precision_macro >= nb.precision_macro)}`}>{svm.precision_macro.toFixed(4)}</td>
                   <td className={`py-3 px-3 text-right ${cellHighlight(svm.recall_macro >= nb.recall_macro)}`}>{svm.recall_macro.toFixed(4)}</td>
@@ -262,7 +259,17 @@ export default function ModelPage() {
           <div className="h-[285px] w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={groupedComp} margin={{ top: 10, right: 8, left: 0, bottom: 16 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E4EFE8" vertical={false} />
+                <defs>
+                  <linearGradient id="modelBarSvm" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#2E9E5B" />
+                    <stop offset="100%" stopColor="#0F3D22" />
+                  </linearGradient>
+                  <linearGradient id="modelBarNb" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#8EE0B0" />
+                    <stop offset="100%" stopColor="#4CC37D" />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,61,34,0.08)" vertical={false} />
                 <XAxis
                   dataKey="metrik"
                   interval={0}
@@ -274,10 +281,10 @@ export default function ModelPage() {
                   tickLine={false}
                 />
                 <YAxis width={42} domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={CHART_TOOLTIP_STYLE} cursor={{ fill: "rgba(31,107,59,0.07)" }} />
+                <Tooltip contentStyle={GLASS_TOOLTIP_STYLE} cursor={{ fill: "rgba(46,158,91,0.07)" }} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="nb" name="Naive Bayes" fill="#5CC988" radius={[6, 6, 0, 0]} maxBarSize={40} />
-                <Bar dataKey="svm" name="SVM Linear" fill="#14532D" radius={[6, 6, 0, 0]} maxBarSize={40} />
+                <Bar dataKey="nb" name="Naive Bayes" fill="url(#modelBarNb)" radius={[8, 8, 0, 0]} maxBarSize={40} />
+                <Bar dataKey="svm" name="SVM Linear" fill="url(#modelBarSvm)" radius={[8, 8, 0, 0]} maxBarSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -286,7 +293,7 @@ export default function ModelPage() {
         <GlassCard className="p-4 sm:p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[0.95rem] font-extrabold text-zinc-950">Confusion Matrix &amp; Laporan per Kelas</h2>
-            <div className="inline-flex p-1 rounded-[10px] bg-[#EEF5F0] border border-[#B8CAC0]">
+            <div className="inline-flex p-1 rounded-full bg-white/75 border border-emerald-950/10">
               {[
                 { val: false, label: "Jumlah" },
                 { val: true, label: "Persen (%)" },
@@ -295,7 +302,7 @@ export default function ModelPage() {
                   key={opt.label}
                   type="button"
                   onClick={() => setCmPercent(opt.val)}
-                  className={`relative min-h-[40px] sm:min-h-[34px] px-4 py-1.5 text-xs font-bold rounded-[8px] transition-colors ${
+                  className={`relative min-h-[40px] sm:min-h-[34px] px-4 py-1.5 text-xs font-bold rounded-full transition-colors ${
                     cmPercent === opt.val ? "text-brand-900" : "text-zinc-700 hover:text-zinc-950"
                   }`}
                 >
@@ -303,7 +310,7 @@ export default function ModelPage() {
                     <motion.span
                       layoutId="cm-mode-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 bg-white rounded-[8px] border border-[#7C8F84]"
+                      className="absolute inset-0 bg-brand-100/95 rounded-full border border-brand-500/35"
                     />
                   )}
                   <span className="relative z-10">{opt.label}</span>
@@ -314,20 +321,20 @@ export default function ModelPage() {
 
           <div className="grid lg:grid-cols-2 gap-4">
             <ConfusionMatrixCard
-              title={`Naive Bayes (Acc ${nb.accuracy.toFixed(4)})`}
+              title={`Naive Bayes (Accuracy ${nb.accuracy.toFixed(4)})`}
               matrix={nb.confusion_matrix}
               classes={data.classes}
               asPercent={cmPercent}
             />
             <ConfusionMatrixCard
-              title={`SVM Linear (Acc ${svm.accuracy.toFixed(4)})`}
+              title={`SVM Linear (Accuracy ${svm.accuracy.toFixed(4)})`}
               matrix={svm.confusion_matrix}
               classes={data.classes}
               asPercent={cmPercent}
             />
           </div>
 
-          <div className="pt-3 border-t border-[#E4EFE8]">
+          <div className="pt-3 border-t border-emerald-950/[0.08]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="text-sm font-bold text-zinc-950">Classification Report per Kelas</div>
               <div className="inline-flex gap-2">
@@ -336,10 +343,10 @@ export default function ModelPage() {
                     key={mk}
                     type="button"
                     onClick={() => setReportModel(mk)}
-                    className={`min-h-[44px] sm:min-h-[36px] px-3.5 rounded-[8px] text-xs font-bold border transition-colors ${
+                    className={`min-h-[44px] sm:min-h-[36px] px-3.5 rounded-full text-xs font-bold border transition-all ${
                       reportModel === mk
-                        ? "bg-brand-100 text-brand-900 border-brand-700"
-                        : "bg-white text-zinc-700 border-[#7C8F84] hover:border-brand-700"
+                        ? "bg-brand-100/95 text-brand-900 border-brand-700"
+                        : "bg-white/80 text-zinc-700 border-[#7C8F84] hover:border-brand-700"
                     }`}
                   >
                     {mk === "svm_linear" ? "SVM Linear" : "Naive Bayes"}
@@ -347,10 +354,10 @@ export default function ModelPage() {
                 ))}
               </div>
             </div>
-            <div className="overflow-x-auto rounded-xl border border-[#D5E2DA] bg-white">
+            <div className="overflow-x-auto rounded-2xl border border-emerald-950/[0.08] bg-white/70">
               <table className="w-full text-xs sm:text-sm border-collapse min-w-[460px]">
                 <thead>
-                  <tr className="border-b border-[#D5E2DA] text-[#525E57] text-left bg-[#F5FAF7]">
+                  <tr className="border-b border-emerald-950/[0.08] text-[#525E57] text-left bg-white/80">
                     <th className="py-2.5 px-3.5">Kelas</th>
                     <th className="py-2.5 px-3 text-right">Precision</th>
                     <th className="py-2.5 px-3 text-right">Recall</th>
@@ -358,12 +365,12 @@ export default function ModelPage() {
                     <th className="py-2.5 px-3 text-right">Support</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4EFE8] font-mono-num">
+                <tbody className="divide-y divide-emerald-950/[0.06] font-mono-num">
                   {data.classes.map((cls) => {
                     const row = activeReport.per_class[cls];
                     return (
-                      <tr key={cls} className="hover:bg-[#F5FAF7] transition-colors">
-                        <td className="py-2.5 px-3.5 font-sans"><LabelBadge label={cls} /></td>
+                      <tr key={cls} className="hover:bg-brand-50/45 transition-colors">
+                        <td className="py-2.5 px-3.5"><LabelBadge label={cls} /></td>
                         <td className="py-2.5 px-3 text-right font-semibold">{row.precision.toFixed(4)}</td>
                         <td className="py-2.5 px-3 text-right font-semibold">{row.recall.toFixed(4)}</td>
                         <td className="py-2.5 px-3 text-right font-bold text-brand-900">{row.f1_score.toFixed(4)}</td>
@@ -371,15 +378,15 @@ export default function ModelPage() {
                       </tr>
                     );
                   })}
-                  <tr className="bg-[#F5FAF7] font-bold text-zinc-950">
-                    <td className="py-2.5 px-3.5 font-sans">Macro Avg</td>
+                  <tr className="bg-brand-50/60 font-bold text-zinc-950">
+                    <td className="py-2.5 px-3.5">Macro Avg</td>
                     <td className="py-2.5 px-3 text-right">{activeReport.macro_avg.precision.toFixed(4)}</td>
                     <td className="py-2.5 px-3 text-right">{activeReport.macro_avg.recall.toFixed(4)}</td>
                     <td className="py-2.5 px-3 text-right">{activeReport.macro_avg.f1_score.toFixed(4)}</td>
                     <td className="py-2.5 px-3 text-right">{activeReport.macro_avg.support}</td>
                   </tr>
-                  <tr className="bg-[#F5FAF7] font-bold text-zinc-950">
-                    <td className="py-2.5 px-3.5 font-sans">Weighted Avg</td>
+                  <tr className="bg-brand-50/60 font-bold text-zinc-950">
+                    <td className="py-2.5 px-3.5">Weighted Avg</td>
                     <td className="py-2.5 px-3 text-right">{activeReport.weighted_avg.precision.toFixed(4)}</td>
                     <td className="py-2.5 px-3 text-right">{activeReport.weighted_avg.recall.toFixed(4)}</td>
                     <td className="py-2.5 px-3 text-right">{activeReport.weighted_avg.f1_score.toFixed(4)}</td>
@@ -394,7 +401,7 @@ export default function ModelPage() {
         <GlassCard className="p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[0.95rem] font-extrabold text-zinc-950">Stabilitas F1-Macro Lintas Skenario Validasi</h2>
-            <div className="inline-flex flex-wrap p-1 rounded-[10px] bg-[#EEF5F0] border border-[#B8CAC0] gap-1" role="tablist">
+            <div className="inline-flex flex-wrap p-1 rounded-full bg-white/75 border border-emerald-950/10 gap-1" role="tablist">
               {[
                 { key: "cv", label: "5-Fold CV" },
                 { key: "split", label: "Split 80/70/60" },
@@ -406,7 +413,7 @@ export default function ModelPage() {
                   role="tab"
                   aria-selected={valTab === t.key}
                   onClick={() => setValTab(t.key as "cv" | "split" | "group")}
-                  className={`relative min-h-[44px] sm:min-h-[36px] px-4 text-xs font-bold rounded-[8px] transition-colors ${
+                  className={`relative min-h-[44px] sm:min-h-[36px] px-4 text-xs font-bold rounded-full transition-colors ${
                     valTab === t.key ? "text-brand-900" : "text-zinc-700 hover:text-zinc-950"
                   }`}
                 >
@@ -414,7 +421,7 @@ export default function ModelPage() {
                     <motion.span
                       layoutId="val-tab-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 bg-white rounded-[8px] border border-[#7C8F84]"
+                      className="absolute inset-0 bg-brand-100/95 rounded-full border border-brand-500/35"
                     />
                   )}
                   <span className="relative z-10">{t.label}</span>
@@ -427,12 +434,12 @@ export default function ModelPage() {
             <div className="h-[270px] w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={cvFoldData} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E4EFE8" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,61,34,0.08)" />
                   <XAxis dataKey="fold" tick={{ fill: "#3F4B44", fontSize: 12, fontWeight: 600 }} axisLine={false} tickLine={false} />
                   <YAxis width={42} domain={[0.65, 0.95]} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
+                  <Tooltip contentStyle={GLASS_TOOLTIP_STYLE} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Line type="monotone" dataKey="nb_f1" name="Naive Bayes F1-Macro" stroke="#2E9E5B" strokeWidth={3} dot={{ r: 5, fill: "#2E9E5B" }} />
+                  <Line type="monotone" dataKey="nb_f1" name="Naive Bayes F1-Macro" stroke="#4CC37D" strokeWidth={3} dot={{ r: 5, fill: "#4CC37D" }} />
                   <Line type="monotone" dataKey="svm_f1" name="SVM Linear F1-Macro" stroke="#0F3D22" strokeWidth={3} dot={{ r: 5, fill: "#0F3D22" }} />
                 </LineChart>
               </ResponsiveContainer>
@@ -443,33 +450,48 @@ export default function ModelPage() {
             <div className="h-[270px] w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={splitGrouped} margin={{ top: 10, right: 10, left: 0, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E4EFE8" vertical={false} />
+                  <defs>
+                    <linearGradient id="splitBarSvm" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#2E9E5B" />
+                      <stop offset="100%" stopColor="#0F3D22" />
+                    </linearGradient>
+                    <linearGradient id="splitBarNb" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#8EE0B0" />
+                      <stop offset="100%" stopColor="#4CC37D" />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,61,34,0.08)" vertical={false} />
                   <XAxis dataKey="split" tick={{ fill: "#3F4B44", fontSize: 12, fontWeight: 600 }} axisLine={false} tickLine={false} />
                   <YAxis width={42} domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <Tooltip contentStyle={CHART_TOOLTIP_STYLE} cursor={{ fill: "rgba(31,107,59,0.07)" }} />
+                  <Tooltip contentStyle={GLASS_TOOLTIP_STYLE} cursor={{ fill: "rgba(46,158,91,0.07)" }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="nb" name="Naive Bayes F1-Macro" fill="#5CC988" radius={[6, 6, 0, 0]} maxBarSize={48} />
-                  <Bar dataKey="svm" name="SVM Linear F1-Macro" fill="#14532D" radius={[6, 6, 0, 0]} maxBarSize={48} />
+                  <Bar dataKey="nb" name="Naive Bayes F1-Macro" fill="url(#splitBarNb)" radius={[8, 8, 0, 0]} maxBarSize={48} />
+                  <Bar dataKey="svm" name="SVM Linear F1-Macro" fill="url(#splitBarSvm)" radius={[8, 8, 0, 0]} maxBarSize={48} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           )}
 
           {valTab === "group" && (
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="subtle" className="font-mono-num">
-                  {gs.train_articles} artikel latih ({gs.train_rows.toLocaleString("id-ID")} teks)
-                </Badge>
-                <Badge variant="subtle" className="font-mono-num">
-                  {gs.test_articles} artikel uji ({gs.test_rows.toLocaleString("id-ID")} teks)
-                </Badge>
-                <Badge variant="emerald">0 bocor artikel</Badge>
+            <div className="space-y-3">
+              <div className="text-xs font-semibold text-[#525E57] font-mono-num">
+                {gs.train_articles} artikel latih ({gs.train_rows.toLocaleString("id-ID")} teks) ·{" "}
+                {gs.test_articles} artikel uji ({gs.test_rows.toLocaleString("id-ID")} teks)
               </div>
               <div className="h-[285px] w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={groupComp} margin={{ top: 10, right: 10, left: 0, bottom: 20 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E4EFE8" vertical={false} />
+                    <defs>
+                      <linearGradient id="groupBarSvm" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#2E9E5B" />
+                        <stop offset="100%" stopColor="#0F3D22" />
+                      </linearGradient>
+                      <linearGradient id="groupBarNb" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#8EE0B0" />
+                        <stop offset="100%" stopColor="#4CC37D" />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,61,34,0.08)" vertical={false} />
                     <XAxis
                       dataKey="skenario"
                       interval={0}
@@ -481,10 +503,10 @@ export default function ModelPage() {
                       tickLine={false}
                     />
                     <YAxis width={42} domain={[0, 1]} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <Tooltip contentStyle={CHART_TOOLTIP_STYLE} cursor={{ fill: "rgba(31,107,59,0.07)" }} />
+                    <Tooltip contentStyle={GLASS_TOOLTIP_STYLE} cursor={{ fill: "rgba(46,158,91,0.07)" }} />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Bar dataKey="nb" name="Naive Bayes F1-Macro" fill="#5CC988" radius={[6, 6, 0, 0]} maxBarSize={44} />
-                    <Bar dataKey="svm" name="SVM Linear F1-Macro" fill="#14532D" radius={[6, 6, 0, 0]} maxBarSize={44} />
+                    <Bar dataKey="nb" name="Naive Bayes F1-Macro" fill="url(#groupBarNb)" radius={[8, 8, 0, 0]} maxBarSize={44} />
+                    <Bar dataKey="svm" name="SVM Linear F1-Macro" fill="url(#groupBarSvm)" radius={[8, 8, 0, 0]} maxBarSize={44} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -494,24 +516,14 @@ export default function ModelPage() {
 
         <div className="grid xl:grid-cols-12 gap-4">
           <GlassCard className="min-w-0 xl:col-span-7 p-4 sm:p-5 space-y-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-[0.95rem] font-extrabold text-zinc-950">Kesalahan Prediksi Uji 80:20</h2>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="emerald" className="font-mono-num">
-                  SVM {data.summary.total_errors_svm}
-                </Badge>
-                <Badge variant="subtle" className="font-mono-num">
-                  NB {data.summary.total_errors_nb} / {data.summary.total_test_rows}
-                </Badge>
-              </div>
-            </div>
+            <h2 className="text-[0.95rem] font-extrabold text-zinc-950">Kesalahan Prediksi Uji 80:20</h2>
 
             <div className="grid sm:grid-cols-3 gap-2.5">
               <select
                 aria-label="Pilih model untuk analisis kesalahan"
                 value={errModel}
                 onChange={(e) => setErrModel(e.target.value as "svm" | "nb")}
-                className="min-h-[44px] sm:min-h-[40px] rounded-[10px] border border-[#7C8F84] px-3 text-xs font-bold bg-white text-zinc-950"
+                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-bold bg-white/90 text-zinc-950"
               >
                 <option value="svm">Model: SVM Linear</option>
                 <option value="nb">Model: Naive Bayes</option>
@@ -520,7 +532,7 @@ export default function ModelPage() {
                 aria-label="Filter label aktual"
                 value={errActual}
                 onChange={(e) => setErrActual(e.target.value)}
-                className="min-h-[44px] sm:min-h-[40px] rounded-[10px] border border-[#7C8F84] px-3 text-xs font-semibold bg-white text-zinc-950"
+                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-semibold bg-white/90 text-zinc-950"
               >
                 <option value="Semua">Aktual: Semua</option>
                 {LABEL_ORDER.map((c) => (
@@ -531,7 +543,7 @@ export default function ModelPage() {
                 aria-label="Filter label prediksi"
                 value={errPred}
                 onChange={(e) => setErrPred(e.target.value)}
-                className="min-h-[44px] sm:min-h-[40px] rounded-[10px] border border-[#7C8F84] px-3 text-xs font-semibold bg-white text-zinc-950"
+                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-semibold bg-white/90 text-zinc-950"
               >
                 <option value="Semua">Prediksi: Semua</option>
                 {LABEL_ORDER.map((c) => (
@@ -541,21 +553,21 @@ export default function ModelPage() {
             </div>
 
             <div className="text-xs font-mono-num text-[#525E57]">
-              {Math.min(35, filteredErrors.length)} / {filteredErrors.length} kasus
+              Menampilkan {Math.min(35, filteredErrors.length)} dari {filteredErrors.length} kasus
             </div>
 
-            <div className="overflow-x-auto max-h-[340px] overflow-y-auto border border-[#D5E2DA] rounded-xl bg-white">
+            <div className="overflow-x-auto max-h-[340px] overflow-y-auto border border-emerald-950/[0.08] rounded-2xl bg-white/70">
               <table className="w-full text-xs border-collapse min-w-[500px]">
-                <thead className="sticky top-0 bg-[#F5FAF7] border-b border-[#D5E2DA] text-[#525E57]">
+                <thead className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-emerald-950/[0.08] text-[#525E57]">
                   <tr>
                     <th className="text-left p-2.5">Artikel &amp; Cuplikan</th>
                     <th className="text-left p-2.5">Aktual</th>
                     <th className="text-left p-2.5">Prediksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4EFE8]">
+                <tbody className="divide-y divide-emerald-950/[0.06]">
                   {filteredErrors.slice(0, 35).map((r) => (
-                    <tr key={`${r.row_id}-${errModel}`} className="hover:bg-[#F5FAF7] transition-colors">
+                    <tr key={`${r.row_id}-${errModel}`} className="hover:bg-brand-50/45 transition-colors">
                       <td className="p-2.5 min-w-[200px] max-w-[340px]">
                         <div className="font-bold text-zinc-950 truncate">{r.judul}</div>
                         <div className="text-zinc-700 line-clamp-2 mt-0.5">{r.teks}</div>
@@ -579,16 +591,13 @@ export default function ModelPage() {
           </GlassCard>
 
           <GlassCard className="min-w-0 xl:col-span-5 p-4 sm:p-5 space-y-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-[0.95rem] font-extrabold text-zinc-950">15 Fitur N-Gram Paling Berpengaruh</h2>
-              <Badge variant="subtle">{featModel === "svm_linear" ? "Koefisien" : "Log-Odds"}</Badge>
-            </div>
+            <h2 className="text-[0.95rem] font-extrabold text-zinc-950">15 Fitur N-Gram Paling Berpengaruh</h2>
             <div className="grid grid-cols-2 gap-2.5">
               <select
                 aria-label="Pilih model fitur penting"
                 value={featModel}
                 onChange={(e) => setFeatModel(e.target.value as "svm_linear" | "naive_bayes")}
-                className="min-h-[44px] sm:min-h-[40px] rounded-[10px] border border-[#7C8F84] px-3 text-xs font-bold bg-white text-zinc-950"
+                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-bold bg-white/90 text-zinc-950"
               >
                 <option value="svm_linear">SVM Linear</option>
                 <option value="naive_bayes">Naive Bayes</option>
@@ -597,7 +606,7 @@ export default function ModelPage() {
                 aria-label="Pilih kelas target fitur penting"
                 value={featClass}
                 onChange={(e) => setFeatClass(e.target.value)}
-                className="min-h-[44px] sm:min-h-[40px] rounded-[10px] border border-[#7C8F84] px-3 text-xs font-bold bg-white text-zinc-950"
+                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-bold bg-white/90 text-zinc-950"
               >
                 {LABEL_ORDER.map((c) => (
                   <option key={c} value={c}>{LABEL_META[c].display}</option>
@@ -607,7 +616,7 @@ export default function ModelPage() {
             <div className="h-[360px] w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={topFeatData} layout="vertical" margin={{ top: 4, right: 16, left: 0, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E4EFE8" horizontal={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,61,34,0.08)" horizontal={false} />
                   <XAxis type="number" tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
                   <YAxis
                     dataKey="fitur"
@@ -618,8 +627,8 @@ export default function ModelPage() {
                     axisLine={false}
                     tickLine={false}
                   />
-                  <Tooltip contentStyle={CHART_TOOLTIP_STYLE} cursor={{ fill: "rgba(31,107,59,0.07)" }} />
-                  <Bar dataKey="skor" fill={LABEL_META[featClass]?.bar || "#1F6B3B"} radius={[0, 6, 6, 0]} maxBarSize={18} />
+                  <Tooltip contentStyle={GLASS_TOOLTIP_STYLE} cursor={{ fill: "rgba(46,158,91,0.07)" }} />
+                  <Bar dataKey="skor" fill={LABEL_META[featClass]?.bar || "#1F6B3B"} radius={[0, 7, 7, 0]} maxBarSize={18} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

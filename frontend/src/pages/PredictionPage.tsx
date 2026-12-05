@@ -97,22 +97,12 @@ export default function PredictionPage() {
   return (
     <PageTransition>
       <div className="space-y-5">
-        <FeaturePageHeader
-          title="Prediksi Teks"
-          badge={
-            typeof res?.matched_tokens === "number" ? (
-              <Badge variant={hasZeroMatch ? "rose" : "emerald"} className="font-mono-num">
-                {res.matched_tokens} fitur TF-IDF cocok
-              </Badge>
-            ) : undefined
-          }
-        />
+        <FeaturePageHeader title="Prediksi Teks" />
 
         <div className="space-y-4">
           <GlassCard className="p-4 sm:p-5 space-y-4">
             {samples.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-[#525E57] mr-1">Contoh cepat:</span>
                 {samples.map((s, i) => {
                   const isSelected = activeSampleIdx === i && !isDirty;
                   return (
@@ -126,10 +116,10 @@ export default function PredictionPage() {
                         setTeks(s.teks);
                         void runPredict(s.teks, s.judul);
                       }}
-                      className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-[10px] border text-xs font-bold transition-colors ${
+                      className={`min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-full border text-xs font-bold transition-all ${
                         isSelected
-                          ? "bg-brand-900 border-brand-900 text-white"
-                          : "bg-white hover:bg-brand-50 border-[#7C8F84] hover:border-brand-700 text-zinc-900 hover:text-brand-900"
+                          ? "emerald-btn-glow border-transparent text-white"
+                          : "bg-white/80 hover:bg-brand-50 border-[#7C8F84] hover:border-brand-700 text-zinc-900 hover:text-brand-900"
                       }`}
                     >
                       {s.nama}
@@ -154,13 +144,13 @@ export default function PredictionPage() {
                     setActiveSampleIdx(null);
                   }}
                   placeholder="Judul artikel kesehatan anak..."
-                  className="w-full min-h-[44px] rounded-[10px] border border-[#7C8F84] px-3.5 text-sm bg-white text-zinc-950 placeholder:text-zinc-500"
+                  className="w-full min-h-[44px] rounded-xl border border-[#7C8F84] px-3.5 text-sm bg-white/90 focus:bg-white text-zinc-950 placeholder:text-zinc-500"
                 />
               </div>
               <div className="md:col-span-5 min-w-0">
                 <div className="text-xs font-bold text-zinc-800 mb-1.5">Mode Tampilan</div>
                 <div
-                  className="grid grid-cols-3 gap-1 p-1 rounded-[10px] bg-[#EEF5F0] border border-[#B8CAC0]"
+                  className="grid grid-cols-3 gap-1 p-1 rounded-full bg-white/75 border border-emerald-950/10"
                   role="tablist"
                 >
                   {(["Bandingkan", "SVM Linear", "Naive Bayes"] as const).map((m) => (
@@ -170,7 +160,7 @@ export default function PredictionPage() {
                       role="tab"
                       aria-selected={mode === m}
                       onClick={() => setMode(m)}
-                      className={`relative min-h-[44px] sm:min-h-[36px] rounded-[8px] text-xs font-bold transition-colors ${
+                      className={`relative min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-bold transition-colors ${
                         mode === m ? "text-brand-900" : "text-zinc-700 hover:text-zinc-950"
                       }`}
                     >
@@ -178,7 +168,7 @@ export default function PredictionPage() {
                         <motion.span
                           layoutId="pred-mode-pill"
                           transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 bg-white rounded-[8px] border border-[#7C8F84]"
+                          className="absolute inset-0 bg-brand-100/95 rounded-full border border-brand-500/35"
                         />
                       )}
                       <span className="relative z-10">{m}</span>
@@ -197,7 +187,7 @@ export default function PredictionPage() {
                   {teks.length.toLocaleString("id-ID")} / 3.000
                 </span>
               </div>
-              <div className="rounded-xl bg-white border border-[#7C8F84] focus-within:border-brand-900 focus-within:ring-2 focus-within:ring-brand-900 transition-all overflow-hidden">
+              <div className="rounded-2xl bg-white/85 border border-[#7C8F84] focus-within:bg-white focus-within:border-brand-900 focus-within:ring-2 focus-within:ring-brand-900 transition-all overflow-hidden">
                 <textarea
                   ref={textareaRef}
                   id="pred-teks"
@@ -214,33 +204,30 @@ export default function PredictionPage() {
                       void runPredict();
                     }
                   }}
-                  placeholder="Tempelkan paragraf artikel kesehatan anak... (Ctrl + Enter)"
+                  placeholder="Tempelkan paragraf artikel kesehatan anak..."
                   className="w-full bg-transparent p-3.5 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-y focus:outline-none"
                 />
-                <div className="px-3.5 py-2.5 bg-[#F5FAF7] border-t border-[#D5E2DA] flex flex-wrap items-center justify-between gap-2.5">
-                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                    <Button
-                      variant="primary"
-                      size="md"
-                      onClick={() => void runPredict()}
-                      disabled={loading || !teks.trim()}
-                      className="w-full sm:w-auto"
-                    >
-                      {loading && <SpinnerGap size={16} className="animate-spin" aria-hidden="true" />}
-                      <span>{isDirty ? "Perbarui Klasifikasi" : "Klasifikasikan Teks"}</span>
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      size="md"
-                      onClick={handleClear}
-                      disabled={loading || (!teks && !judul && !res)}
-                      className="w-full sm:w-auto"
-                    >
-                      <Eraser size={16} aria-hidden="true" />
-                      <span>Bersihkan</span>
-                    </Button>
-                  </div>
-                  <span className="text-xs font-mono-num text-[#525E57] hidden sm:inline">Ctrl + Enter</span>
+                <div className="px-3.5 py-2.5 bg-white/75 border-t border-emerald-950/[0.08] flex flex-wrap items-center gap-2">
+                  <Button
+                    variant="primary"
+                    size="md"
+                    onClick={() => void runPredict()}
+                    disabled={loading || !teks.trim()}
+                    className="w-full sm:w-auto"
+                  >
+                    {loading && <SpinnerGap size={16} className="animate-spin" aria-hidden="true" />}
+                    <span>{isDirty ? "Perbarui Klasifikasi" : "Klasifikasikan Teks"}</span>
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={handleClear}
+                    disabled={loading || (!teks && !judul && !res)}
+                    className="w-full sm:w-auto"
+                  >
+                    <Eraser size={16} aria-hidden="true" />
+                    <span>Bersihkan</span>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -263,7 +250,7 @@ export default function PredictionPage() {
           ) : res ? (
             <div className={`space-y-4 transition-opacity duration-150 ${isDirty ? "opacity-65" : "opacity-100"}`}>
               {isDirty && (
-                <div className="rounded-xl bg-brand-50 border border-brand-700/40 px-4 py-2.5 text-xs font-semibold text-brand-900 flex flex-wrap items-center justify-between gap-2">
+                <div className="rounded-2xl bg-brand-50/90 backdrop-blur-md border border-brand-700/35 px-4 py-2.5 text-xs font-semibold text-brand-900 flex flex-wrap items-center justify-between gap-2">
                   <span>Input berubah sejak prediksi terakhir.</span>
                   <button
                     type="button"
@@ -278,34 +265,27 @@ export default function PredictionPage() {
               {hasZeroMatch ? (
                 <div
                   role="alert"
-                  className="rounded-xl bg-rose-50 border border-rose-300 px-4 py-3 text-xs font-semibold text-rose-900 flex items-center gap-2"
+                  className="rounded-2xl bg-rose-50 border border-rose-300 px-4 py-3 text-xs font-semibold text-rose-900 flex items-center gap-2"
                 >
                   <WarningCircle size={17} weight="bold" className="shrink-0" aria-hidden="true" />
                   <span>0 kata cocok dengan kamus TF-IDF. Masukkan kalimat kesehatan atau gizi anak.</span>
                 </div>
-              ) : (
+              ) : mode === "Bandingkan" ? (
                 <div className="flex flex-wrap items-center gap-2">
-                  {mode === "Bandingkan" && (
-                    <Badge variant={res.agree ? "emerald" : "amber"} className="px-3 py-1 text-xs">
-                      {res.agree ? (
-                        <CheckCircle size={14} weight="fill" aria-hidden="true" />
-                      ) : (
-                        <WarningCircle size={14} weight="fill" aria-hidden="true" />
-                      )}
-                      <span>
-                        {res.agree
-                          ? `Model Sepakat: ${LABEL_META[res.svm.label]?.display || res.svm.label}`
-                          : `Berbeda: SVM ${LABEL_META[res.svm.label]?.display || res.svm.label} · NB ${LABEL_META[res.nb.label]?.display || res.nb.label}`}
-                      </span>
-                    </Badge>
-                  )}
-                  {res.char_len < 20 && (
-                    <Badge variant="amber" className="px-3 py-1 text-xs">
-                      Teks &lt; 20 karakter
-                    </Badge>
-                  )}
+                  <Badge variant={res.agree ? "emerald" : "amber"} className="px-3 py-1 text-xs">
+                    {res.agree ? (
+                      <CheckCircle size={14} weight="fill" aria-hidden="true" />
+                    ) : (
+                      <WarningCircle size={14} weight="fill" aria-hidden="true" />
+                    )}
+                    <span>
+                      {res.agree
+                        ? `Model Sepakat: ${LABEL_META[res.svm.label]?.display || res.svm.label}`
+                        : `Berbeda: SVM ${LABEL_META[res.svm.label]?.display || res.svm.label} · NB ${LABEL_META[res.nb.label]?.display || res.nb.label}`}
+                    </span>
+                  </Badge>
                 </div>
-              )}
+              ) : null}
 
               <div className={`grid gap-4 ${mode === "Bandingkan" ? "md:grid-cols-2" : "grid-cols-1"}`}>
                 {(mode === "Bandingkan" || mode === "SVM Linear") && (
@@ -320,7 +300,7 @@ export default function PredictionPage() {
                 <button
                   type="button"
                   onClick={() => setShowClean((v) => !v)}
-                  className="min-h-[44px] sm:min-h-[40px] px-3 rounded-[10px] text-xs font-bold text-brand-900 hover:bg-brand-100 transition-colors"
+                  className="min-h-[44px] sm:min-h-[40px] px-3.5 rounded-full text-xs font-bold text-brand-900 hover:bg-brand-100/80 transition-colors"
                 >
                   {showClean ? "Sembunyikan hasil preprocessing" : "Hasil preprocessing"}
                 </button>
@@ -342,7 +322,7 @@ export default function PredictionPage() {
                 </Button>
 
                 {showClean && (
-                  <pre className="w-full rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-3 text-xs text-zinc-950 whitespace-pre-wrap font-mono">
+                  <pre className="w-full rounded-xl bg-white/85 border border-emerald-950/[0.08] p-3 text-xs text-zinc-950 whitespace-pre-wrap font-mono">
                     {res.teks_bersih || "(kosong setelah pembersihan)"}
                   </pre>
                 )}

@@ -28,7 +28,6 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-  SectionKicker,
   Separator,
 } from "../components/ui/primitives";
 
@@ -233,7 +232,7 @@ export default function LandingPage() {
               onClick={() => setMobileMenu((v) => !v)}
               aria-expanded={mobileMenu}
               aria-label="Buka menu navigasi"
-              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[10px] bg-white border border-[#7C8F84] text-zinc-900 text-sm font-semibold shrink-0"
+              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full bg-white/90 border border-[#7C8F84] text-zinc-900 text-sm font-semibold shrink-0"
             >
               {mobileMenu ? <X size={18} aria-hidden="true" /> : <List size={18} aria-hidden="true" />}
               <span>Menu</span>
@@ -339,7 +338,7 @@ export default function LandingPage() {
                     whileHover={{ y: -1.5 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={(e) => scrollToSection(e, "uji-klasifikasi")}
-                    className="min-h-[48px] px-6 rounded-[10px] emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all"
+                    className="min-h-[48px] px-6 rounded-full emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all"
                   >
                     <span>Coba Klasifikasi Teks</span>
                     <ArrowRight size={15} weight="bold" aria-hidden="true" />
@@ -390,7 +389,7 @@ export default function LandingPage() {
                     initial={{ opacity: 0, y: 14, scale: 0.99 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className="p-2 bg-white rounded-[24px] border border-[#D5E2DA] shadow-elevated"
+                    className="p-2 bg-white/75 backdrop-blur-xl rounded-[26px] sm:rounded-[28px] border border-white/85 ring-1 ring-emerald-950/[0.06] shadow-[0_22px_52px_-20px_rgba(15,61,34,0.22),0_0_28px_-8px_rgba(46,158,91,0.18)]"
                   >
                     <div className="group relative rounded-[20px] overflow-hidden bg-white sm:bg-brand-900">
                       {data.hero_image && (
@@ -442,9 +441,6 @@ export default function LandingPage() {
                           <div className="pl-3 sm:pl-3.5 min-w-0">
                             <div className="flex items-center justify-between gap-1">
                               <span className="text-[0.72rem] font-bold text-zinc-700 truncate">Naive Bayes</span>
-                              <span className="hidden sm:inline text-[0.66rem] font-semibold text-zinc-500 shrink-0">
-                                Multinomial
-                              </span>
                             </div>
                             <div className="font-mono-num text-[1.24rem] sm:text-[1.48rem] font-bold text-zinc-900 leading-tight mt-0.5">
                               <CountUpNumber value={(nbM?.f1_macro ?? 0) * 100} decimals={2} suffix="%" />
@@ -478,7 +474,6 @@ export default function LandingPage() {
                 <div className="p-4 sm:p-6 md:p-8">
                   <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-5">
                     <CardHeader>
-                      <SectionKicker index="01" label="Uji Klasifikasi" />
                       <CardTitle>Prediksi Teks Instan</CardTitle>
                     </CardHeader>
                     <button
@@ -492,10 +487,8 @@ export default function LandingPage() {
 
                   <Separator className="mb-5" />
 
-                  {/* Sample Selector Pills */}
                   {data?.samples && (
                     <div className="flex flex-wrap items-center gap-2 mb-5">
-                      <span className="text-xs font-semibold text-zinc-500 mr-1">Contoh cepat:</span>
                       {data.samples.map((s, idx) => {
                         const selected = activeSampleIdx === idx;
                         return (
@@ -508,10 +501,10 @@ export default function LandingPage() {
                               setDemoText(s.teks);
                               void runDemoPredict(s.teks);
                             }}
-                            className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-2 sm:py-1.5 rounded-[10px] border text-xs font-semibold transition-colors ${
+                            className={`min-h-[44px] sm:min-h-[38px] px-4 py-2 sm:py-1.5 rounded-full border text-xs font-semibold transition-all ${
                               selected
-                                ? "bg-brand-900 border-brand-900 text-white"
-                                : "bg-white hover:bg-brand-50 border-[#7C8F84] hover:border-brand-700 text-zinc-800 hover:text-brand-900"
+                                ? "emerald-btn-glow border-transparent text-white"
+                                : "bg-white/80 hover:bg-brand-50 border-[#7C8F84] hover:border-brand-700 text-zinc-800 hover:text-brand-900"
                             }`}
                           >
                             {s.nama}
@@ -612,7 +605,6 @@ export default function LandingPage() {
             <section id="konteks-lapangan" className="scroll-mt-[84px] mt-12 sm:mt-14">
               <RevealOnScroll>
                 <div className="mb-5">
-                  <SectionKicker index="02" label="Konteks Lapangan" />
                   <h2 className="text-xl sm:text-[1.5rem] font-extrabold tracking-[-0.025em] text-zinc-950">
                     Pertumbuhan &amp; Gizi Anak
                   </h2>
@@ -622,7 +614,7 @@ export default function LandingPage() {
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 {data.images.map((img, i) => (
                   <RevealOnScroll key={img.key} delay={i * 0.06}>
-                    <figure className="group h-full flex flex-col rounded-2xl glass-card glass-card-hover overflow-hidden">
+                    <figure className="group h-full flex flex-col rounded-[24px] glass-card glass-card-hover ring-1 ring-emerald-950/[0.05] overflow-hidden">
                       <div className="p-2 pb-0">
                         <div className="relative rounded-[16px] overflow-hidden bg-zinc-100">
                           <img
@@ -634,9 +626,6 @@ export default function LandingPage() {
                             loading={i === 0 ? undefined : "lazy"}
                             className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                           />
-                          <span className="font-mono-num absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/95 text-[0.7rem] font-bold text-brand-900 border border-[#D5E2DA]">
-                            0{i + 1}
-                          </span>
                         </div>
                       </div>
                       <figcaption className="p-5 flex-1 flex flex-col">
@@ -659,7 +648,6 @@ export default function LandingPage() {
             <Card className="lg:col-span-7 min-w-0 p-5 sm:p-7 flex flex-col justify-between">
               <div>
                 <CardHeader className="mb-5">
-                  <SectionKicker index="03" label="Sumber Data" />
                   <CardTitle>Atribusi Sumber Artikel</CardTitle>
                 </CardHeader>
 
@@ -709,11 +697,8 @@ export default function LandingPage() {
               </div>
             </Card>
 
-            <div className="lg:col-span-5 min-w-0 dark-wave-panel rounded-2xl p-5 sm:p-7 text-white border border-white/15 flex flex-col justify-between">
+            <div className="lg:col-span-5 min-w-0 dark-wave-panel rounded-[24px] p-5 sm:p-7 text-white border border-white/15 flex flex-col justify-between">
               <div>
-                <Badge variant="dark" className="mb-3.5 text-xs">
-                  Batasan Penggunaan
-                </Badge>
                 <h2 className="text-xl font-extrabold leading-snug tracking-[-0.02em] mb-3">
                   Klasifikasi teks artikel, bukan alat diagnosis klinis
                 </h2>
