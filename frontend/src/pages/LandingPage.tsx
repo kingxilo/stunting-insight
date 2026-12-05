@@ -29,6 +29,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  SectionKicker,
+  Separator,
 } from "../components/ui/primitives";
 
 const NAV_LINKS = [
@@ -163,18 +165,18 @@ export default function LandingPage() {
         Lewati ke konten utama
       </a>
 
-      {/* Fixed Frosted Glass Navbar with Segmented Navigation Pill */}
+      {/* Fixed Frosted Glass Navbar with Architectural Segmented Pill */}
       <motion.header
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-200 ${
           scrolled
-            ? "bg-white/90 backdrop-blur-md border-zinc-200/90 shadow-[0_6px_24px_-12px_rgba(15,61,34,0.14)]"
-            : "bg-white/75 backdrop-blur-md border-zinc-200/70"
+            ? "bg-white/90 backdrop-blur-xl border-zinc-200/90 shadow-[0_8px_28px_-14px_rgba(15,61,34,0.16)]"
+            : "bg-white/75 backdrop-blur-lg border-zinc-200/70"
         }`}
       >
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 h-[68px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 h-[68px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3">
           <a
             href="#top"
             onClick={scrollToTop}
@@ -186,7 +188,7 @@ export default function LandingPage() {
 
           <nav
             aria-label="Navigasi beranda"
-            className="hidden lg:inline-flex items-center gap-0.5 p-1 rounded-full bg-zinc-100/90 border border-zinc-200/80 justify-self-center"
+            className="hidden lg:inline-flex items-center gap-0.5 p-1 rounded-full bg-zinc-100/90 border border-zinc-200/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] justify-self-center"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -198,7 +200,7 @@ export default function LandingPage() {
                   aria-current={isActive ? "location" : undefined}
                   className={`relative px-4 py-1.5 rounded-full text-[0.83rem] transition-colors ${
                     isActive
-                      ? "font-bold text-[#0F3D22]"
+                      ? "font-bold text-brand-900"
                       : "font-semibold text-zinc-600 hover:text-zinc-950"
                   }`}
                 >
@@ -234,7 +236,7 @@ export default function LandingPage() {
               onClick={() => setMobileMenu((v) => !v)}
               aria-expanded={mobileMenu}
               aria-label="Buka menu navigasi"
-              className="lg:hidden inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-full bg-white border border-zinc-300 text-zinc-900 text-sm font-semibold shrink-0"
+              className="lg:hidden inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-full bg-white border border-zinc-200/95 shadow-[0_1px_2px_rgba(0,0,0,0.04)] text-zinc-900 text-sm font-semibold shrink-0"
             >
               {mobileMenu ? <X size={18} aria-hidden="true" /> : <List size={18} aria-hidden="true" />}
               <span>Menu</span>
@@ -245,7 +247,7 @@ export default function LandingPage() {
         {/* Scroll Progress Accent */}
         <motion.div
           style={{ scaleX: scrollBarScale }}
-          className="h-[2px] bg-gradient-to-r from-[#0F3D22] via-[#1F6B3B] to-[#6FCF97] origin-left"
+          className="h-[2px] bg-gradient-to-r from-brand-900 via-brand-700 to-brand-500 origin-left"
           aria-hidden="true"
         />
 
@@ -255,9 +257,9 @@ export default function LandingPage() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden overflow-hidden bg-white border-t border-zinc-200"
+              className="lg:hidden overflow-hidden bg-white/95 backdrop-blur-xl border-t border-zinc-200/80 shadow-lg"
             >
-              <div className="px-4 py-3 space-y-1">
+              <div className="px-4 py-3.5 space-y-1">
                 {NAV_LINKS.map((link) => {
                   const isActive = activeSection === link.id;
                   return (
@@ -268,7 +270,7 @@ export default function LandingPage() {
                       aria-current={isActive ? "location" : undefined}
                       className={`block px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm transition-colors ${
                         isActive
-                          ? "bg-[#E6F5EC] text-[#0F3D22] font-bold"
+                          ? "bg-brand-100 text-brand-900 font-bold"
                           : "font-semibold text-zinc-800 hover:bg-zinc-100"
                       }`}
                     >
@@ -276,14 +278,15 @@ export default function LandingPage() {
                     </a>
                   );
                 })}
-                <div className="pt-2">
+                <div className="pt-2.5">
                   <Button
                     variant="primary"
                     size="md"
                     onClick={() => navigate("/dashboard")}
                     className="w-full"
                   >
-                    Buka Dashboard
+                    <span>Buka Dashboard</span>
+                    <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                   </Button>
                 </div>
               </div>
@@ -296,20 +299,20 @@ export default function LandingPage() {
         <main id="top" className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-[68px] pb-0">
           {err && <ErrorStateCard message={err} onRetry={() => void load()} />}
 
-          {/* HERO: Auto Mobile/Tablet Flow + Full Desktop First-Screen Framing */}
-          <section className="py-6 sm:py-8 lg:min-h-[calc(100dvh-68px)] lg:py-10 lg:flex lg:items-center">
-            <div className="w-full grid lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 items-center">
+          {/* HERO: Editorial Typography + Double-Bezel Gallery Frame */}
+          <section className="py-6 sm:py-9 lg:min-h-[calc(100dvh-68px)] lg:py-10 lg:flex lg:items-center">
+            <div className="w-full grid lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-11 items-center">
               {/* Left Editorial Column */}
-              <div className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-6">
-                <div className="space-y-3.5 sm:space-y-4">
+              <div className="lg:col-span-6 min-w-0 space-y-6">
+                <div className="space-y-4">
                   <motion.h1
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.46, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-[clamp(1.85rem,5.2vw,3.2rem)] font-extrabold tracking-[-0.03em] leading-[1.09] text-zinc-950"
+                    className="text-[clamp(1.9rem,5.1vw,3.25rem)] font-extrabold tracking-[-0.032em] leading-[1.08] text-zinc-950"
                   >
                     Perbandingan <span className="whitespace-nowrap">Naive Bayes</span> &amp; SVM untuk{" "}
-                    <span className="font-editorial italic font-semibold text-[#1F6B3B] tracking-[-0.015em]">
+                    <span className="font-editorial italic font-semibold text-brand-700 tracking-[-0.015em]">
                       Klasifikasi Status Stunting
                     </span>
                   </motion.h1>
@@ -318,7 +321,7 @@ export default function LandingPage() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.46, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-[0.94rem] sm:text-[1.02rem] leading-[1.66] text-zinc-600 max-w-[48ch]"
+                    className="text-[0.95rem] sm:text-[1.02rem] leading-[1.68] text-zinc-600 max-w-[48ch]"
                   >
                     Evaluasi kinerja <strong className="font-semibold text-zinc-900">Multinomial Naive Bayes</strong> dan{" "}
                     <strong className="font-semibold text-zinc-900">SVM Linear</strong> pada{" "}
@@ -333,27 +336,28 @@ export default function LandingPage() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.44, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1"
+                  className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-0.5"
                 >
                   <motion.a
                     href="#uji-klasifikasi"
                     whileHover={{ y: -1.5 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={(e) => scrollToSection(e, "uji-klasifikasi")}
-                    className="min-h-[48px] px-6 rounded-full bg-[#0F3D22] hover:bg-[#17552E] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all shadow-[0_10px_24px_-6px_rgba(15,61,34,0.45)]"
+                    className="min-h-[48px] px-6 rounded-full bg-gradient-to-b from-brand-800 to-brand-900 hover:from-brand-700 hover:to-brand-900 text-white font-bold text-sm inline-flex items-center justify-center gap-2 ring-1 ring-inset ring-white/15 transition-all shadow-[0_10px_24px_-6px_rgba(15,61,34,0.48)]"
                   >
                     <span>Coba Klasifikasi Teks</span>
                     <ArrowRight size={15} weight="bold" aria-hidden="true" />
                   </motion.a>
 
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
+                    size="lg"
                     onClick={() => navigate("/model")}
-                    className="min-h-[48px] px-4 rounded-full text-sm font-bold text-zinc-700 hover:text-[#0F3D22] hover:bg-[#E6F5EC]/70 inline-flex items-center justify-center gap-1.5 transition-colors"
+                    className="w-full sm:w-auto"
                   >
                     <span>Detail Evaluasi Model</span>
                     <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </motion.div>
 
                 {/* Minimal Hairline Metric Strip */}
@@ -362,7 +366,7 @@ export default function LandingPage() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.46, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className="pt-4 sm:pt-5 border-t border-zinc-200/90 grid grid-cols-3 divide-x divide-zinc-200/80 max-w-[460px]"
+                    className="pt-5 border-t border-zinc-200/90 grid grid-cols-3 divide-x divide-zinc-200/80 max-w-[460px]"
                   >
                     {[
                       { val: ds.total_rows, suffix: "", label: "Potongan teks" },
@@ -370,8 +374,10 @@ export default function LandingPage() {
                       { val: ds.num_classes, suffix: " kelas", label: "Target gizi" },
                     ].map((item) => (
                       <div key={item.label} className="px-2.5 sm:px-4 first:pl-0 last:pr-0 min-w-0">
-                        <dt className="text-[0.7rem] sm:text-[0.74rem] font-medium text-zinc-500 truncate">{item.label}</dt>
-                        <dd className="font-mono-num text-[1.06rem] sm:text-[1.24rem] font-bold text-zinc-950 mt-0.5 leading-tight whitespace-nowrap">
+                        <dt className="text-[0.7rem] sm:text-[0.74rem] font-medium text-zinc-500 truncate">
+                          {item.label}
+                        </dt>
+                        <dd className="font-mono-num text-[1.08rem] sm:text-[1.28rem] font-bold text-zinc-950 mt-0.5 leading-tight whitespace-nowrap">
                           <CountUpNumber value={item.val} suffix={item.suffix} />
                         </dd>
                       </div>
@@ -380,7 +386,7 @@ export default function LandingPage() {
                 )}
               </div>
 
-              {/* Right Gallery Hero Frame: Stacked Cleanly on Phones, Floating Frosted Dock on Tablet/Desktop */}
+              {/* Right Double-Bezel Gallery Frame */}
               <div className="lg:col-span-6 min-w-0">
                 {!data ? (
                   <SkeletonCard className="w-full h-[360px] sm:h-[460px]" />
@@ -389,72 +395,76 @@ export default function LandingPage() {
                     initial={{ opacity: 0, y: 18, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.56, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className="group relative rounded-[22px] sm:rounded-[24px] overflow-hidden bg-white sm:bg-[#0F3D22] ring-1 ring-black/8 shadow-[0_22px_50px_-22px_rgba(15,61,34,0.3)]"
+                    className="p-2 bg-white/90 rounded-[26px] sm:rounded-[28px] border border-zinc-200/90 ring-1 ring-inset ring-black/[0.02] shadow-elevated"
                   >
-                    {data.hero_image && (
-                      <motion.img
-                        initial={{ scale: 1.05 }}
-                        animate={{ scale: 1 }}
-                        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                        src={data.hero_image.url}
-                        alt={data.hero_image.alt}
-                        width={data.hero_image.width}
-                        height={data.hero_image.height}
-                        fetchPriority="high"
-                        className="w-full h-[230px] sm:h-[448px] lg:h-[472px] object-cover object-[center_22%] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    <div className="group relative rounded-[20px] overflow-hidden bg-white sm:bg-brand-900">
+                      {data.hero_image && (
+                        <motion.img
+                          initial={{ scale: 1.05 }}
+                          animate={{ scale: 1 }}
+                          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                          src={data.hero_image.url}
+                          alt={data.hero_image.alt}
+                          width={data.hero_image.width}
+                          height={data.hero_image.height}
+                          fetchPriority="high"
+                          className="w-full h-[230px] sm:h-[440px] lg:h-[464px] object-cover object-[center_22%] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                        />
+                      )}
+
+                      {/* Lower scrim on tablet/desktop for crisp floating dock contrast */}
+                      <div
+                        className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-brand-950/75 via-brand-950/20 to-transparent"
+                        aria-hidden="true"
                       />
-                    )}
 
-                    {/* Subtle lower scrim (tablet/desktop floating dock only) */}
-                    <div
-                      className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#071E11]/75 via-[#071E11]/25 to-transparent"
-                      aria-hidden="true"
-                    />
+                      {/* Model Comparison Dock (stacked cleanly on mobile, frosted glass floating on sm+) */}
+                      <div className="relative sm:absolute sm:inset-x-3.5 sm:bottom-3.5 rounded-none sm:rounded-[16px] bg-white sm:glass-surface border-t sm:border border-zinc-200/80 sm:border-white/85 sm:shadow-float p-3.5 sm:p-4">
+                        <div className="grid grid-cols-2 gap-3 divide-x divide-zinc-200/80">
+                          <div className="pr-1 min-w-0">
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-[0.72rem] font-bold text-brand-900 truncate">SVM Linear</span>
+                              <Badge variant="emerald" className="px-1.5 sm:px-2 py-0 text-[0.64rem]">
+                                Terbaik
+                              </Badge>
+                            </div>
+                            <div className="font-mono-num text-[1.24rem] sm:text-[1.48rem] font-bold text-zinc-950 leading-tight mt-0.5">
+                              <CountUpNumber value={(svmM?.f1_macro ?? 0) * 100} decimals={2} suffix="%" />
+                            </div>
+                            <div className="h-1.5 w-full rounded-full bg-zinc-200/80 overflow-hidden my-1.5">
+                              <motion.div
+                                initial={{ width: 0 }}
+                                animate={{ width: `${Math.min(100, (svmM?.f1_macro ?? 0) * 100)}%` }}
+                                transition={{ duration: 0.8, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                                className="h-full rounded-full bg-gradient-to-r from-brand-900 to-brand-500"
+                              />
+                            </div>
+                            <div className="text-[0.68rem] sm:text-[0.7rem] text-zinc-600 font-mono-num truncate">
+                              <span className="hidden sm:inline">F1-Macro · </span>Akurasi {((svmM?.accuracy ?? 0) * 100).toFixed(2)}%
+                            </div>
+                          </div>
 
-                    {/* Model Comparison Dock (inline below photo on phones; frosted floating dock on sm+) */}
-                    <div className="relative sm:absolute sm:inset-x-4 sm:bottom-4 rounded-none sm:rounded-[18px] bg-white sm:bg-white/93 sm:backdrop-blur-md border-t sm:border border-zinc-200/80 sm:border-white/85 sm:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.28)] p-3.5 sm:p-4">
-                      <div className="grid grid-cols-2 gap-3 divide-x divide-zinc-200/80">
-                        <div className="pr-1 min-w-0">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="text-[0.72rem] font-bold text-[#0F3D22] truncate">SVM Linear</span>
-                            <span className="text-[0.64rem] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-[#E6F5EC] text-[#0F3D22] shrink-0">
-                              Terbaik
-                            </span>
-                          </div>
-                          <div className="font-mono-num text-[1.25rem] sm:text-[1.48rem] font-bold text-zinc-950 leading-tight mt-0.5">
-                            <CountUpNumber value={(svmM?.f1_macro ?? 0) * 100} decimals={2} suffix="%" />
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-zinc-200/80 overflow-hidden my-1.5">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${Math.min(100, (svmM?.f1_macro ?? 0) * 100)}%` }}
-                              transition={{ duration: 0.8, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                              className="h-full rounded-full bg-gradient-to-r from-[#0F3D22] to-[#2E9E5B]"
-                            />
-                          </div>
-                          <div className="text-[0.68rem] sm:text-[0.7rem] text-zinc-600 font-mono-num truncate">
-                            <span className="hidden sm:inline">F1-Macro · </span>Akurasi {((svmM?.accuracy ?? 0) * 100).toFixed(2)}%
-                          </div>
-                        </div>
-
-                        <div className="pl-3 sm:pl-3.5 min-w-0">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="text-[0.72rem] font-bold text-zinc-700 truncate">Naive Bayes</span>
-                            <span className="hidden sm:inline text-[0.66rem] font-semibold text-zinc-500 shrink-0">Multinomial</span>
-                          </div>
-                          <div className="font-mono-num text-[1.25rem] sm:text-[1.48rem] font-bold text-zinc-900 leading-tight mt-0.5">
-                            <CountUpNumber value={(nbM?.f1_macro ?? 0) * 100} decimals={2} suffix="%" />
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-zinc-200/80 overflow-hidden my-1.5">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${Math.min(100, (nbM?.f1_macro ?? 0) * 100)}%` }}
-                              transition={{ duration: 0.8, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-                              className="h-full rounded-full bg-zinc-500"
-                            />
-                          </div>
-                          <div className="text-[0.68rem] sm:text-[0.7rem] text-zinc-600 font-mono-num truncate">
-                            <span className="hidden sm:inline">F1-Macro · </span>Akurasi {((nbM?.accuracy ?? 0) * 100).toFixed(2)}%
+                          <div className="pl-3 sm:pl-3.5 min-w-0">
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-[0.72rem] font-bold text-zinc-700 truncate">Naive Bayes</span>
+                              <span className="hidden sm:inline text-[0.66rem] font-semibold text-zinc-500 shrink-0">
+                                Multinomial
+                              </span>
+                            </div>
+                            <div className="font-mono-num text-[1.24rem] sm:text-[1.48rem] font-bold text-zinc-900 leading-tight mt-0.5">
+                              <CountUpNumber value={(nbM?.f1_macro ?? 0) * 100} decimals={2} suffix="%" />
+                            </div>
+                            <div className="h-1.5 w-full rounded-full bg-zinc-200/80 overflow-hidden my-1.5">
+                              <motion.div
+                                initial={{ width: 0 }}
+                                animate={{ width: `${Math.min(100, (nbM?.f1_macro ?? 0) * 100)}%` }}
+                                transition={{ duration: 0.8, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
+                                className="h-full rounded-full bg-zinc-500"
+                              />
+                            </div>
+                            <div className="text-[0.68rem] sm:text-[0.7rem] text-zinc-600 font-mono-num truncate">
+                              <span className="hidden sm:inline">F1-Macro · </span>Akurasi {((nbM?.accuracy ?? 0) * 100).toFixed(2)}%
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -469,10 +479,12 @@ export default function LandingPage() {
           <section id="uji-klasifikasi" className="scroll-mt-[84px] mt-8 lg:mt-4">
             <RevealOnScroll>
               <Card className="overflow-hidden">
+                <div className="h-[3px] w-full bg-gradient-to-r from-brand-900 via-brand-700 to-brand-500/70" aria-hidden="true" />
                 <div className="p-4 sm:p-6 md:p-8">
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-6 border-b border-zinc-200/80">
+                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-5">
                     <CardHeader>
-                      <CardTitle>Uji Klasifikasi Teks Naive Bayes vs SVM</CardTitle>
+                      <SectionKicker index="01" label="Uji Klasifikasi" />
+                      <CardTitle>Perbandingan Prediksi Teks Secara Instan</CardTitle>
                       <CardDescription>
                         Pilih sampel di bawah atau tempelkan paragraf artikel kesehatan anak untuk membandingkan prediksi kedua model secara langsung.
                       </CardDescription>
@@ -480,14 +492,16 @@ export default function LandingPage() {
                     <button
                       type="button"
                       onClick={() => navigate("/prediksi")}
-                      className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#0F3D22] hover:text-[#1F6B3B] transition-colors"
+                      className="shrink-0 inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 text-xs font-bold text-brand-900 hover:text-brand-700 transition-colors"
                     >
                       <span>Buka halaman Prediksi Teks</span>
                       <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                     </button>
                   </div>
 
-                  {/* Clean Sample Selector Pills */}
+                  <Separator className="mb-5" />
+
+                  {/* Sample Selector Pills */}
                   {data?.samples && (
                     <div className="flex flex-wrap items-center gap-2 mb-5">
                       <span className="text-xs font-semibold text-zinc-500 mr-1">Contoh cepat:</span>
@@ -505,7 +519,7 @@ export default function LandingPage() {
                             }}
                             className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-2 sm:py-1.5 rounded-full border text-xs font-semibold transition-all ${
                               selected
-                                ? "bg-[#0F3D22] border-[#0F3D22] text-white shadow-xs"
+                                ? "bg-brand-900 border-brand-900 text-white shadow-xs"
                                 : "bg-zinc-50 hover:bg-white border-zinc-200 hover:border-zinc-300 text-zinc-700 hover:text-zinc-950"
                             }`}
                           >
@@ -522,7 +536,7 @@ export default function LandingPage() {
                       <label htmlFor="landing-demo-textarea" className="text-xs font-bold text-zinc-800 mb-2">
                         Teks artikel atau catatan pertumbuhan
                       </label>
-                      <div className="flex-1 flex flex-col rounded-2xl bg-zinc-50/80 border border-zinc-200 focus-within:bg-white focus-within:border-[#1F6B3B] focus-within:ring-4 focus-within:ring-[#1F6B3B]/10 transition-all overflow-hidden">
+                      <div className="flex-1 flex flex-col rounded-2xl bg-zinc-50/80 border border-zinc-200/95 focus-within:bg-white focus-within:border-brand-700 focus-within:ring-4 focus-within:ring-brand-700/10 transition-all overflow-hidden">
                         <textarea
                           id="landing-demo-textarea"
                           rows={7}
@@ -533,9 +547,9 @@ export default function LandingPage() {
                             setActiveSampleIdx(null);
                           }}
                           placeholder="Tempelkan paragraf artikel kesehatan atau pertumbuhan anak..."
-                          className="w-full flex-1 min-h-[210px] bg-transparent p-4 text-sm text-zinc-900 placeholder:text-zinc-400 leading-relaxed resize-none focus:outline-none"
+                          className="w-full flex-1 min-h-[200px] sm:min-h-[210px] bg-transparent p-4 text-sm text-zinc-900 placeholder:text-zinc-400 leading-relaxed resize-none focus:outline-none"
                         />
-                        <div className="px-3.5 py-2.5 bg-white/85 border-t border-zinc-200/80 flex flex-wrap items-center justify-between gap-2">
+                        <div className="px-3.5 py-2.5 bg-white/90 border-t border-zinc-200/80 flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-3">
                             <span className="font-mono-num text-[0.72rem] text-zinc-500">
                               {demoText.length}/1500
@@ -548,7 +562,7 @@ export default function LandingPage() {
                                   setActiveSampleIdx(null);
                                   setPred(null);
                                 }}
-                                className="text-xs font-semibold text-zinc-500 hover:text-zinc-900 transition-colors"
+                                className="min-h-[36px] px-1 text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition-colors"
                               >
                                 Bersihkan
                               </button>
@@ -602,39 +616,40 @@ export default function LandingPage() {
             </RevealOnScroll>
           </section>
 
-          {/* SECTION 3: 3-Column Editorial Context Gallery */}
+          {/* SECTION 3: Double-Bezel Editorial Context Gallery */}
           {data && data.images.length > 0 && (
-            <section id="konteks-lapangan" className="scroll-mt-[84px] mt-12">
+            <section id="konteks-lapangan" className="scroll-mt-[84px] mt-12 sm:mt-14">
               <RevealOnScroll>
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
-                  <div>
-                    <h2 className="text-xl sm:text-[1.45rem] font-extrabold tracking-[-0.02em] text-zinc-950">
-                      Konteks Lapangan: Pertumbuhan &amp; Gizi Anak
-                    </h2>
-                    <p className="text-sm text-zinc-600 mt-1">
-                      Tiga pilar pencegahan stunting yang menjadi inti cakupan data artikel penelitian.
-                    </p>
-                  </div>
+                <div className="mb-5">
+                  <SectionKicker index="02" label="Konteks Lapangan" />
+                  <h2 className="text-xl sm:text-[1.5rem] font-extrabold tracking-[-0.025em] text-zinc-950">
+                    Pertumbuhan &amp; Gizi Anak
+                  </h2>
+                  <p className="text-sm text-zinc-600 mt-1 max-w-2xl">
+                    Tiga pilar pencegahan stunting yang menjadi inti cakupan data artikel penelitian.
+                  </p>
                 </div>
               </RevealOnScroll>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 {data.images.map((img, i) => (
                   <RevealOnScroll key={img.key} delay={i * 0.06}>
-                    <figure className="group h-full flex flex-col rounded-[22px] bg-white border border-zinc-200/90 overflow-hidden shadow-[0_1px_2px_rgba(15,61,34,0.03),0_10px_28px_-16px_rgba(15,61,34,0.1)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_-16px_rgba(15,61,34,0.18)]">
-                      <div className="relative overflow-hidden bg-zinc-100">
-                        <img
-                          src={img.url}
-                          alt={img.alt}
-                          width={img.width}
-                          height={img.height}
-                          fetchPriority={i === 0 ? "high" : undefined}
-                          loading={i === 0 ? undefined : "lazy"}
-                          className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                        />
-                        <span className="font-mono-num absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-sm text-[0.7rem] font-bold text-[#0F3D22] border border-white/80">
-                          0{i + 1}
-                        </span>
+                    <figure className="group h-full flex flex-col rounded-[24px] bg-white border border-zinc-200/85 ring-1 ring-inset ring-black/[0.02] shadow-card overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated">
+                      <div className="p-2 pb-0">
+                        <div className="relative rounded-[16px] overflow-hidden bg-zinc-100">
+                          <img
+                            src={img.url}
+                            alt={img.alt}
+                            width={img.width}
+                            height={img.height}
+                            fetchPriority={i === 0 ? "high" : undefined}
+                            loading={i === 0 ? undefined : "lazy"}
+                            className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                          />
+                          <span className="font-mono-num absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full glass-surface text-[0.7rem] font-bold text-brand-900 border border-white/85 shadow-xs">
+                            0{i + 1}
+                          </span>
+                        </div>
                       </div>
                       <figcaption className="p-5 flex-1 flex flex-col">
                         <h3 className="text-[1rem] font-bold text-zinc-950 leading-snug mb-1.5">
@@ -652,10 +667,11 @@ export default function LandingPage() {
           )}
 
           {/* SECTION 4: Asymmetric Bento Pair (Sources + Non-Medical Scope) */}
-          <section id="sumber-data" className="scroll-mt-[84px] mt-10 sm:mt-12 grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          <section id="sumber-data" className="scroll-mt-[84px] mt-12 sm:mt-14 grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
             <Card className="lg:col-span-7 min-w-0 p-5 sm:p-7 flex flex-col justify-between">
               <div>
                 <CardHeader className="mb-5">
+                  <SectionKicker index="03" label="Sumber Data" />
                   <CardTitle>Atribusi Sumber Artikel</CardTitle>
                   <CardDescription>
                     Distribusi potongan teks berlabel berdasarkan lembaga kesehatan penerbit resmi.
@@ -684,7 +700,7 @@ export default function LandingPage() {
                                 href={String(url)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-sans font-bold text-[#0F3D22] hover:underline inline-flex items-center gap-0.5"
+                                className="font-sans font-bold text-brand-900 hover:underline inline-flex items-center gap-0.5"
                               >
                                 Situs <ArrowUpRight size={12} aria-hidden="true" />
                               </a>
@@ -692,7 +708,7 @@ export default function LandingPage() {
                           </div>
                           <div className="h-2 rounded-full bg-zinc-100 overflow-hidden">
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-[#0F3D22] to-[#2E9E5B]"
+                              className="h-full rounded-full bg-gradient-to-r from-brand-900 to-brand-500"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
@@ -708,9 +724,9 @@ export default function LandingPage() {
               </div>
             </Card>
 
-            <div className="lg:col-span-5 min-w-0 dark-wave-panel rounded-[22px] p-5 sm:p-7 text-white flex flex-col justify-between shadow-[0_18px_40px_-18px_rgba(7,30,17,0.45)]">
+            <div className="lg:col-span-5 min-w-0 dark-wave-panel rounded-[24px] p-5 sm:p-7 text-white ring-1 ring-inset ring-white/10 flex flex-col justify-between shadow-[0_22px_48px_-20px_rgba(7,30,17,0.48)]">
               <div>
-                <Badge variant="dark" className="mb-3 uppercase tracking-wider text-[0.68rem]">
+                <Badge variant="dark" className="mb-3.5 uppercase tracking-wider text-[0.68rem]">
                   Batasan Penggunaan
                 </Badge>
                 <h2 className="text-xl font-extrabold leading-snug tracking-[-0.02em] mb-3">
@@ -728,8 +744,8 @@ export default function LandingPage() {
         </main>
 
         {/* Full-Width Editorial Footer Aligned to 1160px Spine */}
-        <footer className="mt-12 sm:mt-14 bg-[#0B2E1A] text-white border-t border-[#071E11]">
-          <div className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-10 sm:pt-11 pb-24 sm:pb-7">
+        <footer className="mt-12 sm:mt-16 bg-brand-950 text-white border-t border-white/10">
+          <div className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-24 sm:pb-8">
             <div className="grid md:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-white/12 items-start">
               <div className="md:col-span-5 space-y-3.5">
                 <div className="flex items-center gap-2.5">

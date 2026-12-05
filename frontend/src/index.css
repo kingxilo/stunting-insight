@@ -1,7 +1,35 @@
 @import "tailwindcss";
 
+@theme {
+  /* Emerald Healthcare Analytics Brand Scale (Tailwind v4 @theme) */
+  --color-brand-50: #F1F8F4;
+  --color-brand-100: #E6F5EC;
+  --color-brand-200: #C7EAD4;
+  --color-brand-500: #2E9E5B;
+  --color-brand-700: #1F6B3B;
+  --color-brand-800: #17552E;
+  --color-brand-900: #0F3D22;
+  --color-brand-950: #092414;
+
+  /* Surface & Ink Tokens */
+  --color-surface: #FFFFFF;
+  --color-surface-canvas: #FAFBF9;
+  --color-surface-subtle: #F4F6F5;
+  --color-hairline: #E4E9E6;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Newsreader", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layered Elevation Shadows */
+  --shadow-card: 0 1px 2px rgba(15, 61, 34, 0.04), 0 10px 28px -16px rgba(15, 61, 34, 0.12);
+  --shadow-elevated: 0 2px 6px rgba(15, 61, 34, 0.05), 0 24px 56px -24px rgba(15, 61, 34, 0.24);
+  --shadow-float: 0 12px 32px -10px rgba(9, 36, 20, 0.28);
+}
+
 :root {
-  /* Semantic Color Tokens (Emerald Healthcare Analytics) */
+  /* Semantic Color Tokens (Backward-Compatible Across All Pages) */
   --color-primary: #1F6B3B;
   --color-primary-dark: #0F3D22;
   --color-accent: #2E9E5B;
@@ -14,7 +42,6 @@
   --color-text-secondary: #4B5563;
   --color-text-muted: #525E57;
 
-  /* Backward-compatible aliases */
   --bg-content: var(--color-background);
   --card-bg: var(--color-card);
   --border: var(--color-border);
@@ -27,7 +54,6 @@
   --text-secondary: var(--color-text-secondary);
   --text-muted: var(--color-text-muted);
 
-  /* 4/8px Spacing & Radius Tokens */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -40,7 +66,6 @@
   --radius-badge: 6px;
   --header-height: 76px;
 
-  /* Motion Timing Tokens */
   --duration-fast: 150ms;
   --duration-normal: 240ms;
   --duration-slow: 420ms;
@@ -48,7 +73,7 @@
 }
 
 html {
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
   overflow-x: clip;
 }
@@ -58,24 +83,31 @@ body {
 }
 
 .font-editorial {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-editorial);
 }
 
 .font-mono-num {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-.bg-editorial-grid {
-  background-color: #F8FAF9;
-  background-image:
-    radial-gradient(ellipse 72% 48% at 75% 4%, rgba(46, 158, 91, 0.1), transparent 64%),
-    radial-gradient(ellipse 52% 42% at 14% 12%, rgba(15, 61, 34, 0.05), transparent 60%),
-    radial-gradient(rgba(15, 61, 34, 0.055) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 24px 24px;
+@utility glass-surface {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-/* Base-layer typography & interaction affordances (ui-ux-pro-max + WCAG 2.2 AA). */
+.bg-editorial-grid {
+  background-color: #FAFBF9;
+  background-image:
+    radial-gradient(ellipse 68% 44% at 76% 4%, rgba(46, 158, 91, 0.11), transparent 64%),
+    radial-gradient(ellipse 50% 38% at 12% 10%, rgba(15, 61, 34, 0.055), transparent 58%),
+    linear-gradient(to right, rgba(15, 61, 34, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 61, 34, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px;
+}
+
+/* Base-layer typography & interaction affordances (ui-styling + WCAG 2.2 AA). */
 @layer base {
   .grid > * {
     min-width: 0;
