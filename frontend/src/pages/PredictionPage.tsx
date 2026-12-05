@@ -33,6 +33,13 @@ export default function PredictionPage() {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(300, Math.max(124, el.scrollHeight))}px`;
+  }, [teks]);
+
+  useEffect(() => {
     let cancelled = false;
     api
       .getOverview()
@@ -205,7 +212,7 @@ export default function PredictionPage() {
                     }
                   }}
                   placeholder="Tempelkan paragraf artikel kesehatan anak..."
-                  className="w-full bg-transparent p-3.5 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-y focus:outline-none"
+                  className="w-full min-h-[124px] max-h-[300px] bg-transparent p-3.5 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-none focus:outline-none"
                 />
                 <div className="px-3.5 py-2.5 bg-white/75 border-t border-emerald-950/[0.08] flex flex-wrap items-center gap-2">
                   <Button

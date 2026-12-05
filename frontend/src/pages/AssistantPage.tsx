@@ -166,6 +166,13 @@ export default function AssistantPage() {
   }, [turns]);
 
   useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(128, Math.max(44, el.scrollHeight))}px`;
+  }, [input]);
+
+  useEffect(() => {
     const state = location.state as { prefill?: string } | null;
     if (state?.prefill && prefillHandledRef.current !== state.prefill) {
       prefillHandledRef.current = state.prefill;

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, DownloadSimple, Funnel, MagnifyingGlass, SpinnerGap } from "@phosphor-icons/react";
+import { ArrowUpRight, DownloadSimple, Funnel, MagnifyingGlass, SpinnerGap, X } from "@phosphor-icons/react";
 import {
   Bar,
   BarChart,
@@ -388,46 +388,63 @@ export default function ExplorationPage() {
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
                   placeholder="anemia, vaksin..."
-                  className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-[#7C8F84] bg-white/90 text-sm text-zinc-950 placeholder:text-zinc-500 transition-colors"
+                  className="w-full min-h-[44px] pl-10 pr-10 rounded-xl border border-[#7C8F84] bg-white/90 text-sm text-zinc-950 placeholder:text-zinc-500 transition-colors"
                 />
+                {keyword.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setKeyword("")}
+                    aria-label="Hapus kata kunci"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-[#525E57] hover:bg-brand-100 hover:text-brand-900 inline-flex items-center justify-center transition-colors"
+                  >
+                    <X size={15} weight="bold" aria-hidden="true" />
+                  </button>
+                )}
               </div>
             </div>
           </div>
 
-          {overview && (
-            <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-emerald-950/[0.08]">
-              <div>
-                <label htmlFor="min-len-slider" className="flex justify-between text-xs font-semibold text-zinc-700 mb-1">
-                  <span>Min panjang karakter</span>
-                  <strong className="text-zinc-950 font-mono-num">{minLen.toLocaleString("id-ID")}</strong>
-                </label>
-                <input
-                  id="min-len-slider"
-                  type="range"
-                  min={overview.length_bounds.min}
-                  max={overview.length_bounds.max}
-                  value={minLen}
-                  onChange={(e) => handleMinLenChange(Number(e.target.value))}
-                  className="w-full accent-[#1F6B3B]"
-                />
+          {overview && (() => {
+            const span = Math.max(1, overview.length_bounds.max - overview.length_bounds.min);
+            const minPct = ((minLen - overview.length_bounds.min) / span) * 100;
+            const maxPct = ((maxLen - overview.length_bounds.min) / span) * 100;
+            return (
+              <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-emerald-950/[0.08]">
+                <div>
+                  <label htmlFor="min-len-slider" className="flex justify-between text-xs font-semibold text-zinc-700 mb-2">
+                    <span>Min panjang karakter</span>
+                    <strong className="text-zinc-950 font-mono-num">{minLen.toLocaleString("id-ID")}</strong>
+                  </label>
+                  <input
+                    id="min-len-slider"
+                    type="range"
+                    min={overview.length_bounds.min}
+                    max={overview.length_bounds.max}
+                    value={minLen}
+                    onChange={(e) => handleMinLenChange(Number(e.target.value))}
+                    style={{ "--range-pct": `${minPct}%` } as CSSProperties}
+                    className="w-full glass-range"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="max-len-slider" className="flex justify-between text-xs font-semibold text-zinc-700 mb-2">
+                    <span>Maks panjang karakter</span>
+                    <strong className="text-zinc-950 font-mono-num">{maxLen.toLocaleString("id-ID")}</strong>
+                  </label>
+                  <input
+                    id="max-len-slider"
+                    type="range"
+                    min={overview.length_bounds.min}
+                    max={overview.length_bounds.max}
+                    value={maxLen}
+                    onChange={(e) => handleMaxLenChange(Number(e.target.value))}
+                    style={{ "--range-pct": `${maxPct}%` } as CSSProperties}
+                    className="w-full glass-range"
+                  />
+                </div>
               </div>
-              <div>
-                <label htmlFor="max-len-slider" className="flex justify-between text-xs font-semibold text-zinc-700 mb-1">
-                  <span>Maks panjang karakter</span>
-                  <strong className="text-zinc-950 font-mono-num">{maxLen.toLocaleString("id-ID")}</strong>
-                </label>
-                <input
-                  id="max-len-slider"
-                  type="range"
-                  min={overview.length_bounds.min}
-                  max={overview.length_bounds.max}
-                  value={maxLen}
-                  onChange={(e) => handleMaxLenChange(Number(e.target.value))}
-                  className="w-full accent-[#1F6B3B]"
-                />
-              </div>
-            </div>
-          )}
+            );
+          })()}
         </GlassCard>
 
         {err && <ErrorStateCard message={err} onRetry={() => setRetryTick((n) => n + 1)} />}
