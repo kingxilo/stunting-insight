@@ -12,7 +12,6 @@ import {
   MagnifyingGlass,
   PaperPlaneRight,
   Scales,
-  Sparkle,
   SpinnerGap,
   Trash,
   WarningCircle,
@@ -20,7 +19,7 @@ import {
 import { api } from "../lib/api";
 import type { ChatTurn } from "../lib/types";
 import { LabelBadge, PageTransition } from "../components/MotionPrimitives";
-import { Badge, GlassCard } from "../components/ui/primitives";
+import { GlassCard } from "../components/ui/primitives";
 
 const PROMPT_CARDS = [
   {
@@ -30,7 +29,7 @@ const PROMPT_CARDS = [
     prompt: "Model mana yang lebih baik dan apa buktinya dari 80:20, 5-Fold CV, dan Group Split?",
   },
   {
-    icon: Sparkle,
+    icon: WarningCircle,
     title: "Kelas stunting tersulit",
     subtitle: "Analisis recall dan kesalahan prediksi",
     prompt: "Kenapa kelas stunting paling sulit diprediksi oleh Naive Bayes?",
@@ -68,7 +67,7 @@ function renderInlineMarkdown(text: string): ReactNode[] {
       return (
         <code
           key={i}
-          className="px-1.5 py-0.5 rounded bg-brand-100/80 border border-brand-500/25 text-brand-900 font-mono text-[0.82em]"
+          className="px-1.5 py-0.5 rounded bg-brand-100 border border-[#B8D4C2] text-brand-900 font-mono text-[0.82em]"
         >
           {part.slice(1, -1)}
         </code>
@@ -105,7 +104,7 @@ function FormattedMessage({ content }: { content: string }) {
           return (
             <blockquote
               key={idx}
-              className="border-l-[3px] border-brand-500 pl-3 py-0.5 text-xs text-zinc-600 italic"
+              className="border-l-[3px] border-brand-700 pl-3 py-0.5 text-xs text-zinc-700 italic"
             >
               {renderInlineMarkdown(line.slice(2))}
             </blockquote>
@@ -114,7 +113,7 @@ function FormattedMessage({ content }: { content: string }) {
         if (line.startsWith("- ") || line.startsWith("* ")) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 shrink-0" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-700 mt-2 shrink-0" aria-hidden="true" />
               <div className="flex-1">{renderInlineMarkdown(line.slice(2))}</div>
             </div>
           );
@@ -136,7 +135,7 @@ function AssistantMark({ size = 32 }: { size?: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="40" height="40" rx="11" fill="#0F3D22" />
+      <rect width="40" height="40" rx="10" fill="#0F3D22" />
       <path
         d="M10.5 14.5C10.5 12.6 12.1 11.5 14.4 11.5H18.8V14.2H14.6C13.7 14.2 13.3 14.6 13.3 15.2C13.3 15.8 13.8 16.1 14.9 16.4L16.5 16.8C18.7 17.4 19.7 18.6 19.7 20.5C19.7 22.8 18 24.3 15.2 24.3H10.5V21.5H15.1C16.2 21.5 16.8 21.1 16.8 20.4C16.8 19.8 16.3 19.4 15.1 19.1L13.6 18.7C11.5 18.1 10.5 16.8 10.5 14.5Z"
         fill="#FFFFFF"
@@ -255,7 +254,7 @@ export default function AssistantPage() {
       setCopiedIdx(idx);
       window.setTimeout(() => setCopiedIdx(null), 1800);
     } catch {
-      // ignore clipboard permission fallback
+      // Clipboard API may be blocked on insecure origins
     }
   };
 
@@ -283,16 +282,12 @@ export default function AssistantPage() {
   return (
     <PageTransition>
       <GlassCard className="flex flex-col h-[calc(100dvh-92px)] lg:h-[calc(100dvh-104px)] min-h-[420px] max-h-[840px] overflow-hidden">
-        {/* Compact Frosted Header */}
-        <header className="px-4 sm:px-5 py-3 border-b border-emerald-950/[0.08] bg-white/75 backdrop-blur-xl flex items-center justify-between gap-2.5 shrink-0">
+        <header className="px-4 sm:px-5 py-3 border-b border-[#D5E2DA] bg-white flex items-center justify-between gap-2.5 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <AssistantMark size={36} />
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <h1 className="text-base sm:text-lg font-extrabold text-zinc-950 tracking-tight truncate">
-                Asisten AI
-              </h1>
-              <Badge variant="emerald">RAG · Gemini</Badge>
-            </div>
+            <h1 className="text-base sm:text-lg font-extrabold text-zinc-950 tracking-tight truncate">
+              Asisten AI
+            </h1>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -301,7 +296,7 @@ export default function AssistantPage() {
               onClick={handleDownloadTranscript}
               disabled={turns.length === 0}
               aria-label="Unduh transkrip Markdown"
-              className="min-h-[42px] sm:min-h-[36px] px-3.5 rounded-full bg-white/80 border border-emerald-950/10 hover:border-brand-500/45 hover:bg-brand-50 text-zinc-800 hover:text-brand-900 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-all"
+              className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-[10px] bg-white border border-[#7C8F84] hover:border-brand-700 hover:bg-brand-50 text-zinc-900 hover:text-brand-900 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
             >
               <DownloadSimple size={15} weight="bold" aria-hidden="true" />
               <span className="hidden sm:inline">Unduh (.md)</span>
@@ -316,7 +311,7 @@ export default function AssistantPage() {
               }}
               disabled={turns.length === 0 || streaming}
               aria-label="Reset percakapan"
-              className="min-h-[42px] sm:min-h-[36px] px-3.5 rounded-full bg-white/80 border border-emerald-950/10 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 text-zinc-800 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-all"
+              className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-[10px] bg-white border border-[#7C8F84] hover:border-rose-700 hover:bg-rose-50 hover:text-rose-800 text-zinc-900 font-semibold text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors"
             >
               <Trash size={15} weight="bold" aria-hidden="true" />
               <span className="hidden sm:inline">Reset</span>
@@ -324,10 +319,9 @@ export default function AssistantPage() {
           </div>
         </header>
 
-        {/* Main Chat Canvas */}
         <div
           aria-live="polite"
-          className="flex-1 overflow-y-auto px-3 sm:px-6 py-5 sm:py-6 bg-gradient-to-b from-white/30 to-brand-50/45 flex flex-col"
+          className="flex-1 overflow-y-auto px-3 sm:px-6 py-5 sm:py-6 bg-[#F5FAF7] flex flex-col"
         >
           {turns.length === 0 ? (
             <div className="my-auto w-full max-w-[720px] mx-auto py-2 space-y-5">
@@ -348,7 +342,7 @@ export default function AssistantPage() {
                       onClick={() => void sendMessage(card.prompt)}
                       className="group text-left rounded-2xl glass-card glass-card-hover p-4 flex items-start gap-3.5 disabled:opacity-50"
                     >
-                      <span className="w-9 h-9 rounded-xl bg-brand-100/90 group-hover:bg-brand-800 text-brand-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                      <span className="w-9 h-9 rounded-lg bg-brand-100 group-hover:bg-brand-800 text-brand-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
                         <Icon size={18} weight="bold" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -357,11 +351,11 @@ export default function AssistantPage() {
                           <ArrowRight
                             size={14}
                             weight="bold"
-                            className="text-zinc-400 group-hover:text-brand-800 group-hover:translate-x-0.5 transition-transform shrink-0"
+                            className="text-[#525E57] group-hover:text-brand-800 group-hover:translate-x-0.5 transition-transform shrink-0"
                             aria-hidden="true"
                           />
                         </div>
-                        <p className="text-xs text-zinc-500 mt-0.5 truncate">{card.subtitle}</p>
+                        <p className="text-xs text-[#525E57] mt-0.5 truncate">{card.subtitle}</p>
                       </div>
                     </button>
                   );
@@ -389,22 +383,22 @@ export default function AssistantPage() {
 
                     <div className={`min-w-0 ${isUser ? "max-w-[90%] sm:max-w-[78%]" : "flex-1 max-w-full sm:max-w-[90%]"}`}>
                       {isUser ? (
-                        <div className="rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#1F6B3B] to-[#0F3D22] text-white px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap shadow-[0_8px_22px_-8px_rgba(15,61,34,0.45)]">
+                        <div className="rounded-2xl rounded-tr-sm bg-brand-800 text-white px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap">
                           {turn.content}
                         </div>
                       ) : (
-                        <div className="rounded-2xl rounded-tl-sm bg-white/88 backdrop-blur-md border border-emerald-950/[0.09] px-4 py-3.5 shadow-[0_4px_18px_-6px_rgba(15,61,34,0.08)]">
+                        <div className="rounded-2xl rounded-tl-sm bg-white border border-[#D5E2DA] px-4 py-3.5">
                           {turn.content ? (
                             <FormattedMessage content={turn.content} />
                           ) : isLastStreaming ? (
-                            <div className="flex items-center gap-2 text-xs font-semibold text-zinc-500 py-1">
+                            <div className="flex items-center gap-2 text-xs font-semibold text-[#525E57] py-1">
                               <SpinnerGap size={15} className="animate-spin text-brand-700" aria-hidden="true" />
                               <span>Menyusun jawaban...</span>
                             </div>
                           ) : null}
 
                           {turn.content && !isLastStreaming && (
-                            <div className="mt-3 pt-2.5 border-t border-emerald-950/[0.07] flex flex-wrap items-center justify-between gap-2">
+                            <div className="mt-3 pt-2.5 border-t border-[#E4EFE8] flex flex-wrap items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 {turn.sources && turn.sources.length > 0 && (
                                   <button
@@ -412,7 +406,7 @@ export default function AssistantPage() {
                                     onClick={() =>
                                       setOpenSources((prev) => ({ ...prev, [idx]: !prev[idx] }))
                                     }
-                                    className="min-h-[36px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-100/80 hover:bg-brand-100 border border-brand-500/30 text-xs font-bold text-brand-900 transition-colors"
+                                    className="min-h-[40px] sm:min-h-[32px] inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-brand-100 hover:bg-brand-200 border border-[#8FC9A7] text-xs font-bold text-brand-900 transition-colors"
                                   >
                                     <BookOpen size={14} weight="bold" aria-hidden="true" />
                                     <span>
@@ -426,7 +420,7 @@ export default function AssistantPage() {
                               <button
                                 type="button"
                                 onClick={() => void handleCopy(turn.content, idx)}
-                                className="min-h-[36px] sm:min-h-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold text-zinc-500 hover:text-brand-900 hover:bg-brand-50 transition-colors"
+                                className="min-h-[40px] sm:min-h-[32px] inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-xs font-semibold text-[#525E57] hover:text-brand-900 hover:bg-brand-50 transition-colors"
                               >
                                 {copiedIdx === idx ? (
                                   <>
@@ -455,14 +449,14 @@ export default function AssistantPage() {
                                   {turn.sources.map((src, sIdx) => (
                                     <div
                                       key={sIdx}
-                                      className="rounded-xl bg-white/80 border border-emerald-950/[0.08] p-3 text-xs space-y-1.5"
+                                      className="rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-3 text-xs space-y-1.5"
                                     >
                                       <div className="flex flex-wrap items-center justify-between gap-2">
                                         <strong className="text-zinc-950 leading-snug">{src.judul}</strong>
                                         <LabelBadge label={src.label} />
                                       </div>
-                                      <p className="text-zinc-600 line-clamp-2 leading-relaxed">{src.teks}</p>
-                                      <div className="flex items-center justify-between gap-2 text-[0.72rem] text-zinc-500">
+                                      <p className="text-zinc-700 line-clamp-2 leading-relaxed">{src.teks}</p>
+                                      <div className="flex items-center justify-between gap-2 text-xs text-[#525E57]">
                                         <span>
                                           {src.sumber}
                                           {typeof src.skor_kemiripan === "number"
@@ -497,13 +491,12 @@ export default function AssistantPage() {
           )}
         </div>
 
-        {/* Integrated Frosted Composer */}
-        <div className="px-3 sm:px-6 pt-3 sm:pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/80 backdrop-blur-xl border-t border-emerald-950/[0.08] shrink-0">
+        <div className="px-3 sm:px-6 pt-3 sm:pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#D5E2DA] shrink-0">
           <div className="w-full max-w-[740px] mx-auto space-y-2">
             {rateError && (
               <div
                 role="alert"
-                className="rounded-xl bg-rose-50/95 border border-rose-200 px-3.5 py-2 text-xs font-semibold text-rose-900 flex items-center gap-2"
+                className="rounded-xl bg-rose-50 border border-rose-300 px-3.5 py-2 text-xs font-semibold text-rose-900 flex items-center gap-2"
               >
                 <WarningCircle size={16} weight="bold" aria-hidden="true" />
                 <span>{rateError}</span>
@@ -512,7 +505,7 @@ export default function AssistantPage() {
 
             <form
               onSubmit={handleSubmit}
-              className="flex items-end gap-2 rounded-2xl bg-white/85 border border-emerald-950/15 focus-within:border-brand-700 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-500/15 p-1.5 sm:p-2 transition-all"
+              className="flex items-end gap-2 rounded-xl bg-white border border-[#7C8F84] focus-within:border-brand-900 focus-within:ring-2 focus-within:ring-brand-900 p-1.5 sm:p-2 transition-all"
             >
               <label htmlFor="assistant-chat-input" className="sr-only">
                 Tulis pertanyaan untuk Asisten AI
@@ -531,13 +524,13 @@ export default function AssistantPage() {
                 }}
                 maxLength={MAX_CHARS}
                 placeholder="Tanyakan performa model, stunting, atau /klasifikasi..."
-                className="flex-1 min-h-[44px] max-h-32 bg-transparent px-2.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 resize-none focus:outline-none"
+                className="flex-1 min-h-[44px] max-h-32 bg-transparent px-2.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-500 resize-none focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={streaming || !input.trim()}
                 aria-label="Kirim pesan"
-                className="min-h-[44px] min-w-[44px] px-4 rounded-xl emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-45 transition-all active:scale-[0.98] shrink-0"
+                className="min-h-[44px] min-w-[44px] px-4 rounded-[10px] emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-45 transition-all active:scale-[0.98] shrink-0"
               >
                 {streaming ? (
                   <SpinnerGap size={17} className="animate-spin" aria-hidden="true" />

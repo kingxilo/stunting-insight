@@ -11,24 +11,24 @@ export const LABEL_META: Record<
 > = {
   sehat: {
     display: "Sehat",
-    bar: "#2E9E5B",
-    text: "#14532D",
-    bg: "#E6F5EC",
-    border: "rgba(46, 158, 91, 0.35)",
+    bar: "#1F6B3B",
+    text: "#0F3D22",
+    bg: "#E3F7EB",
+    border: "#8FC9A7",
   },
   "beresiko stunting": {
     display: "Beresiko Stunting",
     bar: "#D97706",
-    text: "#92400E",
+    text: "#78350F",
     bg: "#FEF3C7",
-    border: "rgba(217, 119, 6, 0.35)",
+    border: "#E5B454",
   },
   stunting: {
     display: "Stunting",
     bar: "#DC2626",
     text: "#991B1B",
     bg: "#FEE2E2",
-    border: "rgba(220, 38, 38, 0.35)",
+    border: "#EB9B9B",
   },
 };
 
@@ -57,7 +57,7 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
       </svg>
       {!compact && (
         <div className="min-w-0">
-          <div className="text-[1.08rem] font-extrabold tracking-tight text-[#111827] leading-tight truncate">
+          <div className="text-[1.06rem] font-extrabold tracking-tight text-zinc-950 leading-tight truncate">
             Stunting Insight
           </div>
           <div className="text-[0.72rem] font-semibold text-[#525E57] leading-tight">
@@ -74,9 +74,9 @@ export const MOTION_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export function PageTransition({ children }: { children: ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: MOTION_EASE } }}
-      exit={{ opacity: 0, y: -4, transition: { duration: 0.16, ease: MOTION_EASE } }}
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0, transition: { duration: 0.22, ease: MOTION_EASE } }}
+      exit={{ opacity: 0, y: -4, transition: { duration: 0.14, ease: MOTION_EASE } }}
     >
       {children}
     </motion.div>
@@ -94,10 +94,10 @@ export function RevealOnScroll({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.38, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.34, delay, ease: MOTION_EASE }}
       className={className}
     >
       {children}
@@ -128,7 +128,7 @@ export function CountUpNumber({
     }
     let raf = 0;
     const start = performance.now();
-    const duration = 640;
+    const duration = 560;
     const tick = (now: number) => {
       const p = Math.min((now - start) / duration, 1);
       const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
@@ -156,14 +156,14 @@ export function LabelBadge({ label }: { label: string }) {
   const key = (label || "").trim().toLowerCase();
   const meta = LABEL_META[key] || {
     display: label,
-    bar: "#2E9E5B",
-    text: "#14532D",
-    bg: "#E6F5EC",
-    border: "rgba(46,158,91,0.35)",
+    bar: "#1F6B3B",
+    text: "#0F3D22",
+    bg: "#E3F7EB",
+    border: "#8FC9A7",
   };
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-xs font-bold whitespace-nowrap"
+      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-bold whitespace-nowrap"
       style={{
         backgroundColor: meta.bg,
         color: meta.text,
@@ -191,13 +191,13 @@ export function ScoreBarList({
     <div
       role="region"
       aria-label={`Hasil prediksi ${title}`}
-      className="min-w-0 glass-card glass-card-hover rounded-[20px] p-4 sm:p-5 ring-1 ring-emerald-950/[0.05]"
+      className="min-w-0 glass-card rounded-2xl p-4 sm:p-5"
     >
       <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
         <strong className="text-[0.92rem] font-bold text-zinc-950">{title}</strong>
         <LabelBadge label={block.label} />
       </div>
-      <div className="text-[0.7rem] text-zinc-500 mb-3.5">{block.score_type}</div>
+      <div className="text-xs text-[#525E57] mb-3.5">{block.score_type}</div>
       <div className="space-y-2.5">
         {LABEL_ORDER.map((cls) => {
           const pct = (block.scores[cls] ?? 0) * 100;
@@ -208,11 +208,11 @@ export function ScoreBarList({
                 <span>{meta.display}</span>
                 <span className="font-mono-num text-zinc-950">{pct.toFixed(1)}%</span>
               </div>
-              <div className="h-2 w-full rounded-full bg-emerald-950/[0.07] overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-[#E8F0EB] overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
-                  transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.48, ease: MOTION_EASE }}
                   className="h-full rounded-full"
                   style={{ backgroundColor: meta.bar }}
                 />
@@ -225,16 +225,22 @@ export function ScoreBarList({
   );
 }
 
-export function SkeletonCard({ className = "h-36" }: { className?: string }) {
+export function SkeletonCard({
+  className = "h-36",
+  label = "Memuat data analisis...",
+}: {
+  className?: string;
+  label?: string;
+}) {
   return (
     <div
-      className={`rounded-[22px] glass-card p-5 animate-pulse ${className}`}
+      className={`rounded-2xl glass-card p-5 animate-pulse motion-reduce:animate-none ${className}`}
+      role="status"
       aria-busy="true"
-      aria-label="Memuat data"
     >
-      <div className="h-4 w-32 bg-emerald-900/10 rounded-full mb-3" />
-      <div className="h-8 w-24 bg-emerald-900/12 rounded-lg mb-3" />
-      <div className="h-3 w-44 bg-emerald-900/8 rounded-full" />
+      <span className="text-xs font-semibold text-[#525E57] block mb-3">{label}</span>
+      <div className="h-7 w-24 bg-[#E4EFE8] rounded-lg mb-3" aria-hidden="true" />
+      <div className="h-3 w-44 bg-[#EDF4F0] rounded" aria-hidden="true" />
     </div>
   );
 }
@@ -249,7 +255,7 @@ export function EmptyStateCard({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-[22px] glass-card border-dashed border-emerald-900/20 p-8 text-center">
+    <div className="rounded-2xl glass-card border-dashed border-[#7C8F84] p-8 text-center">
       <div className="text-base font-bold text-zinc-950 mb-1">{title}</div>
       <p className="text-sm text-zinc-600 max-w-md mx-auto mb-4">{description}</p>
       {action}
@@ -267,9 +273,9 @@ export function ErrorStateCard({
   return (
     <div
       role="alert"
-      className="rounded-[20px] bg-rose-50/90 backdrop-blur-md border border-rose-300/60 p-4 flex items-start gap-3 text-rose-900"
+      className="rounded-2xl bg-rose-50 border border-rose-300 p-4 flex items-start gap-3 text-rose-900"
     >
-      <WarningCircle size={22} weight="bold" className="shrink-0 mt-0.5 text-rose-600" aria-hidden="true" />
+      <WarningCircle size={22} weight="bold" className="shrink-0 mt-0.5 text-rose-700" aria-hidden="true" />
       <div className="flex-1 min-w-0">
         <div className="font-bold text-sm mb-0.5">Gagal memuat data</div>
         <p className="text-xs text-rose-800">{message}</p>
@@ -278,7 +284,7 @@ export function ErrorStateCard({
         <button
           type="button"
           onClick={onRetry}
-          className="px-3.5 py-2 min-h-[40px] rounded-full bg-rose-700 text-white font-semibold text-xs hover:bg-rose-800 transition-colors shrink-0"
+          className="px-4 py-2 min-h-[44px] rounded-[10px] bg-rose-700 text-white font-semibold text-xs hover:bg-rose-800 transition-colors shrink-0"
         >
           Coba Lagi
         </button>
@@ -290,16 +296,14 @@ export function ErrorStateCard({
 export function SiteFooter({ disclaimer }: { disclaimer?: string }) {
   void disclaimer;
   return (
-    <footer className="mt-8 rounded-2xl glass-card px-4 py-3 text-[0.74rem] text-zinc-600 flex flex-wrap items-center justify-between gap-2.5">
-      <span className="font-medium text-zinc-700">
-        Klasifikasi teks artikel, bukan diagnosis klinis
-      </span>
+    <footer className="mt-8 rounded-2xl glass-card px-4 py-3 text-xs text-zinc-700 flex flex-wrap items-center justify-between gap-2.5">
+      <span className="font-medium">Klasifikasi teks artikel, bukan diagnosis klinis</span>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold">
         <a
           href="https://www.unicef.org"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-brand-900 hover:text-brand-700 hover:underline"
+          className="inline-flex items-center gap-0.5 min-h-[44px] sm:min-h-0 text-brand-900 hover:text-brand-700 hover:underline"
         >
           UNICEF <ArrowUpRight size={12} aria-hidden="true" />
         </a>
@@ -307,7 +311,7 @@ export function SiteFooter({ disclaimer }: { disclaimer?: string }) {
           href="https://www.who.int"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-brand-900 hover:text-brand-700 hover:underline"
+          className="inline-flex items-center gap-0.5 min-h-[44px] sm:min-h-0 text-brand-900 hover:text-brand-700 hover:underline"
         >
           WHO <ArrowUpRight size={12} aria-hidden="true" />
         </a>
@@ -315,7 +319,7 @@ export function SiteFooter({ disclaimer }: { disclaimer?: string }) {
           href="https://www.kemkes.go.id"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-brand-900 hover:text-brand-700 hover:underline"
+          className="inline-flex items-center gap-0.5 min-h-[44px] sm:min-h-0 text-brand-900 hover:text-brand-700 hover:underline"
         >
           Kemenkes RI <ArrowUpRight size={12} aria-hidden="true" />
         </a>

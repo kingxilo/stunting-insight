@@ -112,7 +112,7 @@ export default function PredictionPage() {
           <GlassCard className="p-4 sm:p-5 space-y-4">
             {samples.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-zinc-500 mr-1">Contoh cepat:</span>
+                <span className="text-xs font-bold text-[#525E57] mr-1">Contoh cepat:</span>
                 {samples.map((s, i) => {
                   const isSelected = activeSampleIdx === i && !isDirty;
                   return (
@@ -126,10 +126,10 @@ export default function PredictionPage() {
                         setTeks(s.teks);
                         void runPredict(s.teks, s.judul);
                       }}
-                      className={`min-h-[42px] sm:min-h-[36px] px-3.5 py-1.5 rounded-full border text-xs font-bold transition-all ${
+                      className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-[10px] border text-xs font-bold transition-colors ${
                         isSelected
-                          ? "emerald-btn-glow border-transparent text-white"
-                          : "bg-white/75 hover:bg-brand-50/90 border-emerald-950/10 hover:border-brand-500/45 text-zinc-800 hover:text-brand-900"
+                          ? "bg-brand-900 border-brand-900 text-white"
+                          : "bg-white hover:bg-brand-50 border-[#7C8F84] hover:border-brand-700 text-zinc-900 hover:text-brand-900"
                       }`}
                     >
                       {s.nama}
@@ -141,7 +141,7 @@ export default function PredictionPage() {
 
             <div className="grid md:grid-cols-12 gap-4 items-end">
               <div className="md:col-span-7 min-w-0">
-                <label htmlFor="pred-judul" className="block text-xs font-bold text-zinc-700 mb-1.5">
+                <label htmlFor="pred-judul" className="block text-xs font-bold text-zinc-800 mb-1.5">
                   Judul Artikel (opsional)
                 </label>
                 <input
@@ -154,13 +154,13 @@ export default function PredictionPage() {
                     setActiveSampleIdx(null);
                   }}
                   placeholder="Judul artikel kesehatan anak..."
-                  className="w-full min-h-[44px] rounded-xl border border-emerald-950/15 px-3.5 text-sm bg-white/85 focus:bg-white focus:border-brand-700 focus:ring-2 focus:ring-brand-500/20 transition-all"
+                  className="w-full min-h-[44px] rounded-[10px] border border-[#7C8F84] px-3.5 text-sm bg-white text-zinc-950 placeholder:text-zinc-500"
                 />
               </div>
               <div className="md:col-span-5 min-w-0">
-                <div className="text-xs font-bold text-zinc-700 mb-1.5">Mode Tampilan</div>
+                <div className="text-xs font-bold text-zinc-800 mb-1.5">Mode Tampilan</div>
                 <div
-                  className="grid grid-cols-3 gap-1 p-1 rounded-full bg-white/75 border border-emerald-950/10"
+                  className="grid grid-cols-3 gap-1 p-1 rounded-[10px] bg-[#EEF5F0] border border-[#B8CAC0]"
                   role="tablist"
                 >
                   {(["Bandingkan", "SVM Linear", "Naive Bayes"] as const).map((m) => (
@@ -170,15 +170,15 @@ export default function PredictionPage() {
                       role="tab"
                       aria-selected={mode === m}
                       onClick={() => setMode(m)}
-                      className={`relative min-h-[42px] sm:min-h-[36px] rounded-full text-xs font-bold transition-colors ${
-                        mode === m ? "text-brand-900" : "text-zinc-600 hover:text-zinc-950"
+                      className={`relative min-h-[44px] sm:min-h-[36px] rounded-[8px] text-xs font-bold transition-colors ${
+                        mode === m ? "text-brand-900" : "text-zinc-700 hover:text-zinc-950"
                       }`}
                     >
                       {mode === m && (
                         <motion.span
                           layoutId="pred-mode-pill"
                           transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 bg-brand-100/90 rounded-full border border-brand-500/35"
+                          className="absolute inset-0 bg-white rounded-[8px] border border-[#7C8F84]"
                         />
                       )}
                       <span className="relative z-10">{m}</span>
@@ -190,14 +190,14 @@ export default function PredictionPage() {
 
             <div>
               <div className="flex justify-between items-baseline mb-1.5">
-                <label htmlFor="pred-teks" className="text-xs font-bold text-zinc-700">
+                <label htmlFor="pred-teks" className="text-xs font-bold text-zinc-800">
                   Teks Artikel
                 </label>
-                <span className="text-xs font-mono-num text-zinc-500">
+                <span className="text-xs font-mono-num text-[#525E57]">
                   {teks.length.toLocaleString("id-ID")} / 3.000
                 </span>
               </div>
-              <div className="rounded-2xl bg-white/80 border border-emerald-950/15 focus-within:bg-white focus-within:border-brand-700 focus-within:ring-4 focus-within:ring-brand-500/15 transition-all overflow-hidden">
+              <div className="rounded-xl bg-white border border-[#7C8F84] focus-within:border-brand-900 focus-within:ring-2 focus-within:ring-brand-900 transition-all overflow-hidden">
                 <textarea
                   ref={textareaRef}
                   id="pred-teks"
@@ -215,9 +215,9 @@ export default function PredictionPage() {
                     }
                   }}
                   placeholder="Tempelkan paragraf artikel kesehatan anak... (Ctrl + Enter)"
-                  className="w-full bg-transparent p-3.5 text-sm text-zinc-950 placeholder:text-zinc-400 leading-relaxed resize-y focus:outline-none"
+                  className="w-full bg-transparent p-3.5 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-y focus:outline-none"
                 />
-                <div className="px-3.5 py-2.5 bg-white/75 border-t border-emerald-950/[0.08] flex flex-wrap items-center justify-between gap-2.5">
+                <div className="px-3.5 py-2.5 bg-[#F5FAF7] border-t border-[#D5E2DA] flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                     <Button
                       variant="primary"
@@ -240,7 +240,7 @@ export default function PredictionPage() {
                       <span>Bersihkan</span>
                     </Button>
                   </div>
-                  <span className="text-xs font-mono-num text-zinc-500 hidden sm:inline">Ctrl + Enter</span>
+                  <span className="text-xs font-mono-num text-[#525E57] hidden sm:inline">Ctrl + Enter</span>
                 </div>
               </div>
             </div>
@@ -248,7 +248,7 @@ export default function PredictionPage() {
             {err && (
               <div
                 role="alert"
-                className="rounded-xl bg-rose-50/95 border border-rose-200 px-4 py-2.5 text-xs font-bold text-rose-900"
+                className="rounded-xl bg-rose-50 border border-rose-300 px-4 py-2.5 text-xs font-bold text-rose-900"
               >
                 {err}
               </div>
@@ -257,18 +257,18 @@ export default function PredictionPage() {
 
           {loading && !res ? (
             <div className="grid md:grid-cols-2 gap-4">
-              <SkeletonCard className="h-44" />
-              <SkeletonCard className="h-44" />
+              <SkeletonCard className="h-44" label="Menjalankan prediksi SVM Linear..." />
+              <SkeletonCard className="h-44" label="Menjalankan prediksi Naive Bayes..." />
             </div>
           ) : res ? (
-            <div className={`space-y-4 transition-opacity duration-200 ${isDirty ? "opacity-65" : "opacity-100"}`}>
+            <div className={`space-y-4 transition-opacity duration-150 ${isDirty ? "opacity-65" : "opacity-100"}`}>
               {isDirty && (
-                <div className="rounded-2xl bg-brand-50/90 backdrop-blur-md border border-brand-500/35 px-4 py-2.5 text-xs font-semibold text-brand-900 flex flex-wrap items-center justify-between gap-2">
+                <div className="rounded-xl bg-brand-50 border border-brand-700/40 px-4 py-2.5 text-xs font-semibold text-brand-900 flex flex-wrap items-center justify-between gap-2">
                   <span>Input berubah sejak prediksi terakhir.</span>
                   <button
                     type="button"
                     onClick={() => void runPredict()}
-                    className="font-bold text-brand-900 underline"
+                    className="min-h-[36px] font-bold text-brand-900 underline"
                   >
                     Perbarui sekarang
                   </button>
@@ -278,7 +278,7 @@ export default function PredictionPage() {
               {hasZeroMatch ? (
                 <div
                   role="alert"
-                  className="rounded-2xl bg-rose-50/95 border border-rose-200 px-4 py-3 text-xs font-semibold text-rose-900 flex items-center gap-2"
+                  className="rounded-xl bg-rose-50 border border-rose-300 px-4 py-3 text-xs font-semibold text-rose-900 flex items-center gap-2"
                 >
                   <WarningCircle size={17} weight="bold" className="shrink-0" aria-hidden="true" />
                   <span>0 kata cocok dengan kamus TF-IDF. Masukkan kalimat kesehatan atau gizi anak.</span>
@@ -320,7 +320,7 @@ export default function PredictionPage() {
                 <button
                   type="button"
                   onClick={() => setShowClean((v) => !v)}
-                  className="min-h-[40px] px-3 rounded-full text-xs font-bold text-brand-900 hover:bg-brand-100/70 transition-colors"
+                  className="min-h-[44px] sm:min-h-[40px] px-3 rounded-[10px] text-xs font-bold text-brand-900 hover:bg-brand-100 transition-colors"
                 >
                   {showClean ? "Sembunyikan hasil preprocessing" : "Hasil preprocessing"}
                 </button>
@@ -342,7 +342,7 @@ export default function PredictionPage() {
                 </Button>
 
                 {showClean && (
-                  <pre className="w-full rounded-xl bg-white/80 border border-emerald-950/[0.08] p-3 text-xs text-zinc-900 whitespace-pre-wrap font-mono">
+                  <pre className="w-full rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-3 text-xs text-zinc-950 whitespace-pre-wrap font-mono">
                     {res.teks_bersih || "(kosong setelah pembersihan)"}
                   </pre>
                 )}

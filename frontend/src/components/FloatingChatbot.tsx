@@ -25,7 +25,7 @@ function renderInlineMarkdown(text: string): ReactNode[] {
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={i} className="font-bold text-[#111827]">
+        <strong key={i} className="font-bold text-zinc-950">
           {part.slice(2, -2)}
         </strong>
       );
@@ -34,7 +34,7 @@ function renderInlineMarkdown(text: string): ReactNode[] {
       return (
         <code
           key={i}
-          className="px-1 py-0.5 rounded bg-[#F1F7F3] border border-[#D5DDD8] text-[#0F3D22] font-mono text-[0.82em]"
+          className="px-1 py-0.5 rounded bg-brand-100 border border-[#B8D4C2] text-brand-900 font-mono text-[0.82em]"
         >
           {part.slice(1, -1)}
         </code>
@@ -47,7 +47,7 @@ function renderInlineMarkdown(text: string): ReactNode[] {
 function QuickFormattedMessage({ content }: { content: string }) {
   const lines = content.split("\n");
   return (
-    <div className="space-y-1.5 text-[0.84rem] leading-relaxed text-[#111827]">
+    <div className="space-y-1.5 text-[0.84rem] leading-relaxed text-zinc-900">
       {lines.map((raw, idx) => {
         const line = raw.trimEnd();
         if (!line.trim()) {
@@ -55,14 +55,14 @@ function QuickFormattedMessage({ content }: { content: string }) {
         }
         if (line.startsWith("### ")) {
           return (
-            <div key={idx} className="font-extrabold text-[#0F3D22] pt-0.5">
+            <div key={idx} className="font-extrabold text-brand-900 pt-0.5">
               {renderInlineMarkdown(line.slice(4))}
             </div>
           );
         }
         if (line.startsWith("## ")) {
           return (
-            <div key={idx} className="font-extrabold text-[#0F3D22] text-sm pt-0.5">
+            <div key={idx} className="font-extrabold text-brand-900 text-sm pt-0.5">
               {renderInlineMarkdown(line.slice(3))}
             </div>
           );
@@ -70,7 +70,7 @@ function QuickFormattedMessage({ content }: { content: string }) {
         if (line.startsWith("- ") || line.startsWith("* ")) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2E9E5B] mt-2 shrink-0" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-700 mt-2 shrink-0" aria-hidden="true" />
               <div className="flex-1">{renderInlineMarkdown(line.slice(2))}</div>
             </div>
           );
@@ -195,7 +195,7 @@ export function FloatingChatbot() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[1060] bg-[#0F172A]/35 flex justify-end"
+            className="fixed inset-0 z-[1060] bg-zinc-950/35 flex justify-end"
             onClick={() => setOpen(false)}
           >
             <motion.section
@@ -208,9 +208,9 @@ export function FloatingChatbot() {
               role="dialog"
               aria-modal="true"
               aria-label="Panel cepat Asisten AI Stunting Insight"
-              className="w-full max-w-[420px] h-[100dvh] bg-white/92 backdrop-blur-2xl border-l border-white/90 shadow-2xl flex flex-col"
+              className="w-full max-w-[420px] h-[100dvh] glass-surface border-l border-[#D5E2DA] shadow-float flex flex-col"
             >
-              <div className="px-4 py-3.5 border-b border-emerald-950/[0.08] flex items-center justify-between gap-2 bg-white/65">
+              <div className="px-4 py-3 border-b border-[#D5E2DA] flex items-center justify-between gap-2 bg-white/80">
                 <div className="min-w-0">
                   <div className="font-extrabold text-sm text-zinc-950">Asisten AI</div>
                 </div>
@@ -224,9 +224,9 @@ export function FloatingChatbot() {
                       }}
                       title="Hapus percakapan"
                       aria-label="Hapus percakapan cepat"
-                      className="w-10 h-10 rounded-lg text-[#4B5563] hover:bg-[#FEF2F2] hover:text-[#991B1B] flex items-center justify-center transition-colors"
+                      className="w-11 h-11 rounded-[10px] text-zinc-700 hover:bg-rose-50 hover:text-rose-800 flex items-center justify-center transition-colors"
                     >
-                      <Trash size={17} aria-hidden="true" />
+                      <Trash size={18} aria-hidden="true" />
                     </button>
                   )}
                   <button
@@ -237,7 +237,7 @@ export function FloatingChatbot() {
                     }}
                     title="Buka halaman penuh Asisten AI"
                     aria-label="Buka layar penuh Asisten AI"
-                    className="w-10 h-10 rounded-lg text-[#4B5563] hover:bg-[#F1F7F3] hover:text-[#0F3D22] flex items-center justify-center transition-colors"
+                    className="w-11 h-11 rounded-[10px] text-zinc-700 hover:bg-brand-100 hover:text-brand-900 flex items-center justify-center transition-colors"
                   >
                     <ArrowsOutSimple size={18} aria-hidden="true" />
                   </button>
@@ -245,26 +245,24 @@ export function FloatingChatbot() {
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="Tutup panel cepat chatbot"
-                    className="w-10 h-10 rounded-lg text-[#4B5563] hover:bg-[#F4F6F5] flex items-center justify-center transition-colors"
+                    className="w-11 h-11 rounded-[10px] text-zinc-700 hover:bg-zinc-100 flex items-center justify-center transition-colors"
                   >
                     <X size={19} aria-hidden="true" />
                   </button>
                 </div>
               </div>
 
-              <div ref={scrollRef} aria-live="polite" className="flex-1 overflow-y-auto p-4 space-y-3 bg-glassy-dashboard">
+              <div ref={scrollRef} aria-live="polite" className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F5FAF7]">
                 {turns.length === 0 ? (
                   <div className="rounded-2xl glass-card p-4 space-y-3">
-                    <div className="text-sm font-bold text-zinc-950">
-                      Mulai percakapan
-                    </div>
-                    <div className="space-y-1.5">
+                    <div className="text-sm font-bold text-zinc-950">Mulai percakapan</div>
+                    <div className="space-y-2">
                       {QUICK_CHIPS.map((chip) => (
                         <button
                           key={chip}
                           type="button"
                           onClick={() => void sendMessage(chip)}
-                          className="w-full text-left text-xs font-semibold text-brand-900 bg-white/80 hover:bg-brand-100/80 border border-emerald-950/10 hover:border-brand-500/40 rounded-xl px-3.5 py-2.5 transition-all"
+                          className="w-full min-h-[44px] text-left text-xs font-semibold text-brand-900 bg-white hover:bg-brand-100 border border-[#7C8F84] hover:border-brand-700 rounded-[10px] px-3.5 py-2.5 transition-colors"
                         >
                           {chip}
                         </button>
@@ -283,8 +281,8 @@ export function FloatingChatbot() {
                         <div
                           className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                             t.role === "user"
-                              ? "bg-[#1F6B3B] text-white whitespace-pre-wrap"
-                              : "bg-white text-[#111827] border border-[#D5DDD8]"
+                              ? "bg-brand-800 text-white whitespace-pre-wrap"
+                              : "bg-white text-zinc-900 border border-[#D5E2DA]"
                           }`}
                         >
                           {t.role === "user" ? (
@@ -303,9 +301,9 @@ export function FloatingChatbot() {
                                   setOpenSources((prev) => ({ ...prev, [idx]: !prev[idx] }))
                                 }
                                 aria-expanded={sourcesExpanded}
-                                className="inline-flex items-center gap-1.5 text-[0.72rem] font-bold text-[#0F3D22] hover:underline"
+                                className="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-bold text-brand-900 hover:underline"
                               >
-                                <BookOpen size={13} aria-hidden="true" />
+                                <BookOpen size={14} aria-hidden="true" />
                                 <span>
                                   {sourcesExpanded ? "Sembunyikan" : "Lihat"} {t.sources?.length} sumber rujukan
                                 </span>
@@ -316,9 +314,9 @@ export function FloatingChatbot() {
                                   {t.sources?.slice(0, 4).map((src, sIdx) => (
                                     <li
                                       key={sIdx}
-                                      className="rounded-lg bg-[#F8FAF9] border border-[#E5ECE8] px-2.5 py-2 text-[0.72rem]"
+                                      className="rounded-[10px] bg-[#F5FAF7] border border-[#D5E2DA] px-2.5 py-2 text-xs"
                                     >
-                                      <div className="font-bold text-[#111827] line-clamp-2">
+                                      <div className="font-bold text-zinc-950 line-clamp-2">
                                         {src.judul}
                                       </div>
                                       <div className="flex items-center justify-between gap-2 mt-1 text-[#525E57]">
@@ -328,10 +326,10 @@ export function FloatingChatbot() {
                                             href={src.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="shrink-0 font-bold text-[#0F3D22] hover:underline inline-flex items-center gap-0.5"
+                                            className="shrink-0 font-bold text-brand-900 hover:underline inline-flex items-center gap-0.5"
                                           >
                                             <span>Buka</span>
-                                            <ArrowUpRight size={11} aria-hidden="true" />
+                                            <ArrowUpRight size={12} aria-hidden="true" />
                                           </a>
                                         )}
                                       </div>
@@ -350,7 +348,7 @@ export function FloatingChatbot() {
 
               <form
                 onSubmit={handleSubmit}
-                className="px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#D5DDD8] flex items-center gap-2"
+                className="px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#D5E2DA] flex items-center gap-2"
               >
                 <label htmlFor="quick-chat-input" className="sr-only">
                   Ketik pertanyaan untuk Asisten AI
@@ -363,13 +361,13 @@ export function FloatingChatbot() {
                   onChange={(e) => setInput(e.target.value)}
                   maxLength={2000}
                   placeholder="Tulis pertanyaan atau /klasifikasi..."
-                  className="flex-1 min-h-[44px] rounded-[10px] border border-[#85948B] px-3.5 text-sm text-[#111827] bg-white"
+                  className="flex-1 min-h-[44px] rounded-[10px] border border-[#7C8F84] px-3.5 text-sm text-zinc-950 placeholder:text-zinc-500 bg-white"
                 />
                 <button
                   type="submit"
                   disabled={streaming || !input.trim()}
                   aria-label="Kirim pesan"
-                  className="w-11 h-11 rounded-[10px] bg-[#1F6B3B] hover:bg-[#0F3D22] text-white flex items-center justify-center disabled:opacity-50 transition-colors shrink-0"
+                  className="w-11 h-11 rounded-[10px] bg-brand-700 hover:bg-brand-900 text-white flex items-center justify-center disabled:opacity-50 transition-colors shrink-0"
                 >
                   {streaming ? (
                     <SpinnerGap size={18} className="animate-spin" aria-hidden="true" />

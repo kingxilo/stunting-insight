@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  /* Emerald Luminescent Healthcare Brand Scale */
   --color-brand-50: #F1FBF5;
   --color-brand-100: #E3F7EB;
   --color-brand-200: #C0ECD2;
@@ -12,22 +11,18 @@
   --color-brand-900: #0F3D22;
   --color-brand-950: #082213;
 
-  /* Surface & Ink Tokens */
   --color-surface: #FFFFFF;
   --color-surface-canvas: #F5FAF7;
   --color-surface-subtle: #EEF5F0;
-  --color-hairline: #DCE7E0;
+  --color-hairline: #D5E2DA;
+  --color-control-border: #7C8F84;
 
-  /* Typography */
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-editorial: "Newsreader", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Layered Glass & Emerald Glow Shadows */
-  --shadow-card: 0 1px 2px rgba(15, 61, 34, 0.04), 0 14px 34px -18px rgba(15, 61, 34, 0.14);
-  --shadow-elevated: 0 2px 6px rgba(15, 61, 34, 0.05), 0 24px 56px -22px rgba(15, 61, 34, 0.24);
-  --shadow-float: 0 14px 36px -10px rgba(8, 34, 19, 0.28);
-  --shadow-glow: 0 16px 40px -14px rgba(31, 107, 59, 0.28), 0 0 26px -6px rgba(46, 158, 91, 0.26);
+  --shadow-elevated: 0 12px 32px -16px rgba(15, 61, 34, 0.2);
+  --shadow-float: 0 14px 36px -12px rgba(8, 34, 19, 0.26);
 }
 
 :root {
@@ -38,31 +33,18 @@
   --color-background: #F5FAF7;
   --color-card: #FFFFFF;
   --color-border: #D5E2DA;
-  --color-border-strong: #85998D;
+  --color-border-strong: #7C8F84;
   --color-text: #0F172A;
   --color-text-secondary: #475569;
-  --color-text-muted: #52635A;
+  --color-text-muted: #525E57;
 
-  --bg-content: var(--color-background);
-  --card-bg: var(--color-card);
-  --border: var(--color-border);
-  --border-strong: var(--color-border-strong);
-  --green-primary: var(--color-primary);
-  --green-dark: var(--color-primary-dark);
-  --green-accent: var(--color-accent);
-  --green-light: var(--color-accent-soft);
-  --text-primary: var(--color-text);
-  --text-secondary: var(--color-text-secondary);
-  --text-muted: var(--color-text-muted);
-
-  --radius-card: 20px;
-  --radius-control: 12px;
-  --radius-badge: 9999px;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-badge: 6px;
   --header-height: 72px;
 
   --duration-fast: 150ms;
-  --duration-normal: 240ms;
-  --duration-slow: 420ms;
+  --duration-normal: 220ms;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -86,88 +68,60 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Frosted glass accent reserved strictly for floating chrome (topbar, Hero dock, drawers) per R-10 */
 @utility glass-surface {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
+/* Grounded porcelain card surface without page-wide blur or floating shadows (R-10, R-12) */
 @utility glass-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow:
-    0 1px 2px rgba(15, 61, 34, 0.04),
-    0 14px 34px -18px rgba(15, 61, 34, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  background: #FFFFFF;
+  border: 1px solid #D5E2DA;
 }
 
 @utility glass-card-hover {
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 220ms ease,
-    background-color 220ms ease;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 200ms ease;
   &:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.9);
-    border-color: rgba(46, 158, 91, 0.38);
-    box-shadow:
-      0 20px 42px -18px rgba(15, 61, 34, 0.2),
-      0 0 26px -6px rgba(46, 158, 91, 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border-color: #1F6B3B;
+    box-shadow: 0 10px 24px -16px rgba(15, 61, 34, 0.22);
   }
 }
 
+/* Focal emerald card carrying the screen's single ambient emerald glow (R-13) */
 @utility glass-emerald-card {
   background:
-    radial-gradient(circle at 86% 14%, rgba(111, 207, 151, 0.38) 0%, transparent 48%),
-    radial-gradient(circle at 12% 88%, rgba(46, 158, 91, 0.34) 0%, transparent 54%),
-    linear-gradient(145deg, #1B6438 0%, #114727 56%, #092615 100%);
-  border: 1px solid rgba(111, 207, 151, 0.28);
+    radial-gradient(circle at 88% 12%, rgba(76, 195, 125, 0.28) 0%, transparent 48%),
+    linear-gradient(148deg, #1B6438 0%, #114727 58%, #092615 100%);
+  border: 1px solid rgba(111, 207, 151, 0.32);
   box-shadow:
-    0 18px 40px -14px rgba(15, 61, 34, 0.44),
-    0 0 28px -6px rgba(46, 158, 91, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 16px 34px -16px rgba(15, 61, 34, 0.42),
+    0 0 24px -8px rgba(46, 158, 91, 0.28);
 }
 
+/* Primary CTA carrying restrained emerald glow accent (R-13) */
 @utility emerald-btn-glow {
   background: linear-gradient(180deg, #1F6B3B 0%, #0F3D22 100%);
   box-shadow:
-    0 8px 22px -6px rgba(15, 61, 34, 0.45),
-    0 0 18px -4px rgba(46, 158, 91, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 6px 18px -6px rgba(15, 61, 34, 0.42),
+    0 0 16px -6px rgba(46, 158, 91, 0.28);
   &:hover {
     background: linear-gradient(180deg, #257D46 0%, #134A29 100%);
     box-shadow:
-      0 12px 28px -6px rgba(15, 61, 34, 0.52),
-      0 0 24px -2px rgba(46, 158, 91, 0.44),
-      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      0 10px 22px -6px rgba(15, 61, 34, 0.48),
+      0 0 20px -4px rgba(46, 158, 91, 0.36);
   }
 }
 
-/* Luminous Emerald & White Ambient Canvas for All Feature Pages */
-.bg-glassy-dashboard {
-  background-color: #F4F9F6;
-  background-image:
-    radial-gradient(ellipse 56% 42% at 88% 4%, rgba(46, 158, 91, 0.18), transparent 64%),
-    radial-gradient(ellipse 46% 38% at 14% 18%, rgba(111, 207, 151, 0.16), transparent 62%),
-    radial-gradient(ellipse 52% 40% at 54% 92%, rgba(46, 158, 91, 0.11), transparent 68%),
-    linear-gradient(to right, rgba(15, 61, 34, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 61, 34, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  background-attachment: fixed;
-}
-
+/* Clean porcelain canvas with subtle top emerald wash; no grid lines or multi-orb blobs (R-01, R-07) */
+.bg-glassy-dashboard,
 .bg-editorial-grid {
   background-color: #F5FAF7;
-  background-image:
-    radial-gradient(ellipse 68% 46% at 80% 4%, rgba(46, 158, 91, 0.17), transparent 64%),
-    radial-gradient(ellipse 52% 40% at 12% 14%, rgba(111, 207, 151, 0.14), transparent 60%),
-    radial-gradient(ellipse 48% 36% at 50% 88%, rgba(46, 158, 91, 0.09), transparent 65%),
-    linear-gradient(to right, rgba(15, 61, 34, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 61, 34, 0.028) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-image: linear-gradient(180deg, rgba(46, 158, 91, 0.065) 0%, rgba(245, 250, 247, 0) 280px);
 }
 
 @layer base {
@@ -190,10 +144,21 @@ body {
   summary,
   select:not(:disabled),
   label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
   input[type="checkbox"]:not(:disabled),
   input[type="radio"]:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]),
-  [role="tab"] {
+  input[type="file"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  input[type="color"]:not(:disabled) {
     cursor: pointer;
     scroll-margin-bottom: 84px;
   }
@@ -204,9 +169,7 @@ body {
     scroll-margin-bottom: 84px;
   }
 
-  button:disabled,
-  input:disabled,
-  select:disabled,
+  :disabled,
   [aria-disabled="true"] {
     cursor: not-allowed;
   }
@@ -247,17 +210,18 @@ body {
 
 .dark-wave-panel {
   background:
-    radial-gradient(circle at 86% 16%, rgba(111, 207, 151, 0.36) 0%, transparent 48%),
-    radial-gradient(circle at 14% 86%, rgba(46, 158, 91, 0.36) 0%, transparent 55%),
-    repeating-radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 14px),
+    radial-gradient(circle at 88% 14%, rgba(76, 195, 125, 0.26) 0%, transparent 48%),
     linear-gradient(150deg, #16552F 0%, #082213 100%);
-  box-shadow:
-    0 20px 44px -16px rgba(8, 34, 19, 0.46),
-    0 0 28px -8px rgba(46, 158, 91, 0.3);
+  box-shadow: 0 18px 40px -18px rgba(8, 34, 19, 0.44);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-pulse,
+  .animate-spin {
+    animation: none;
   }
 }

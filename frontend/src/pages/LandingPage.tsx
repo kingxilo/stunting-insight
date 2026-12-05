@@ -164,15 +164,14 @@ export default function LandingPage() {
         Lewati ke konten utama
       </a>
 
-      {/* Fixed Frosted Glass Navbar with Architectural Segmented Pill */}
       <motion.header
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-200 ${
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 inset-x-0 z-50 border-b glass-surface transition-all duration-150 ${
           scrolled
-            ? "bg-white/90 backdrop-blur-xl border-zinc-200/90 shadow-[0_8px_28px_-14px_rgba(15,61,34,0.16)]"
-            : "bg-white/75 backdrop-blur-lg border-zinc-200/70"
+            ? "border-[#C5D6CC] shadow-[0_8px_24px_-14px_rgba(15,61,34,0.16)]"
+            : "border-[#D5E2DA]"
         }`}
       >
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 h-[68px] flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3">
@@ -226,7 +225,6 @@ export default function LandingPage() {
                 className="min-h-[40px] px-5 text-[0.83rem]"
               >
                 <span>Buka Dashboard</span>
-                <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
               </Button>
             </div>
 
@@ -235,7 +233,7 @@ export default function LandingPage() {
               onClick={() => setMobileMenu((v) => !v)}
               aria-expanded={mobileMenu}
               aria-label="Buka menu navigasi"
-              className="lg:hidden inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-full bg-white border border-zinc-200/95 shadow-[0_1px_2px_rgba(0,0,0,0.04)] text-zinc-900 text-sm font-semibold shrink-0"
+              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[10px] bg-white border border-[#7C8F84] text-zinc-900 text-sm font-semibold shrink-0"
             >
               {mobileMenu ? <X size={18} aria-hidden="true" /> : <List size={18} aria-hidden="true" />}
               <span>Menu</span>
@@ -285,7 +283,6 @@ export default function LandingPage() {
                     className="w-full"
                   >
                     <span>Buka Dashboard</span>
-                    <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                   </Button>
                 </div>
               </div>
@@ -342,7 +339,7 @@ export default function LandingPage() {
                     whileHover={{ y: -1.5 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={(e) => scrollToSection(e, "uji-klasifikasi")}
-                    className="min-h-[48px] px-6 rounded-full emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all"
+                    className="min-h-[48px] px-6 rounded-[10px] emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all"
                   >
                     <span>Coba Klasifikasi Teks</span>
                     <ArrowRight size={15} weight="bold" aria-hidden="true" />
@@ -355,7 +352,6 @@ export default function LandingPage() {
                     className="w-full sm:w-auto"
                   >
                     <span>Detail Evaluasi Model</span>
-                    <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                   </Button>
                 </motion.div>
 
@@ -391,10 +387,10 @@ export default function LandingPage() {
                   <SkeletonCard className="w-full h-[360px] sm:h-[460px]" />
                 ) : (
                   <motion.div
-                    initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 14, scale: 0.99 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ duration: 0.56, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className="p-2 bg-white/75 backdrop-blur-xl rounded-[26px] sm:rounded-[28px] border border-white/85 ring-1 ring-emerald-950/[0.06] shadow-[0_22px_52px_-20px_rgba(15,61,34,0.22),0_0_28px_-8px_rgba(46,158,91,0.18)]"
+                    transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    className="p-2 bg-white rounded-[24px] border border-[#D5E2DA] shadow-elevated"
                   >
                     <div className="group relative rounded-[20px] overflow-hidden bg-white sm:bg-brand-900">
                       {data.hero_image && (
@@ -488,10 +484,9 @@ export default function LandingPage() {
                     <button
                       type="button"
                       onClick={() => navigate("/prediksi")}
-                      className="shrink-0 inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 text-xs font-bold text-brand-900 hover:text-brand-700 transition-colors"
+                      className="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 text-xs font-bold text-brand-900 hover:text-brand-700 hover:underline transition-colors"
                     >
                       <span>Buka halaman Prediksi Teks</span>
-                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                     </button>
                   </div>
 
@@ -513,10 +508,10 @@ export default function LandingPage() {
                               setDemoText(s.teks);
                               void runDemoPredict(s.teks);
                             }}
-                            className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-2 sm:py-1.5 rounded-full border text-xs font-semibold transition-all ${
+                            className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-2 sm:py-1.5 rounded-[10px] border text-xs font-semibold transition-colors ${
                               selected
-                                ? "emerald-btn-glow border-transparent text-white"
-                                : "bg-white/75 hover:bg-brand-50/90 border-emerald-950/10 hover:border-brand-500/45 text-zinc-700 hover:text-brand-900"
+                                ? "bg-brand-900 border-brand-900 text-white"
+                                : "bg-white hover:bg-brand-50 border-[#7C8F84] hover:border-brand-700 text-zinc-800 hover:text-brand-900"
                             }`}
                           >
                             {s.nama}
@@ -532,7 +527,7 @@ export default function LandingPage() {
                       <label htmlFor="landing-demo-textarea" className="text-xs font-bold text-zinc-800 mb-2">
                         Teks artikel atau catatan pertumbuhan
                       </label>
-                      <div className="flex-1 flex flex-col rounded-2xl bg-white/75 border border-emerald-950/12 focus-within:bg-white focus-within:border-brand-700 focus-within:ring-4 focus-within:ring-brand-500/15 transition-all overflow-hidden">
+                      <div className="flex-1 flex flex-col rounded-xl bg-white border border-[#7C8F84] focus-within:border-brand-900 focus-within:ring-2 focus-within:ring-brand-900 transition-all overflow-hidden">
                         <textarea
                           id="landing-demo-textarea"
                           rows={7}
@@ -543,7 +538,7 @@ export default function LandingPage() {
                             setActiveSampleIdx(null);
                           }}
                           placeholder="Tempelkan paragraf artikel kesehatan atau pertumbuhan anak..."
-                          className="w-full flex-1 min-h-[200px] sm:min-h-[210px] bg-transparent p-4 text-sm text-zinc-900 placeholder:text-zinc-400 leading-relaxed resize-none focus:outline-none"
+                          className="w-full flex-1 min-h-[200px] sm:min-h-[210px] bg-transparent p-4 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-none focus:outline-none"
                         />
                         <div className="px-3.5 py-2.5 bg-white/90 border-t border-zinc-200/80 flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-3">
@@ -627,7 +622,7 @@ export default function LandingPage() {
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 {data.images.map((img, i) => (
                   <RevealOnScroll key={img.key} delay={i * 0.06}>
-                    <figure className="group h-full flex flex-col rounded-[24px] glass-card glass-card-hover ring-1 ring-emerald-950/[0.05] overflow-hidden">
+                    <figure className="group h-full flex flex-col rounded-2xl glass-card glass-card-hover overflow-hidden">
                       <div className="p-2 pb-0">
                         <div className="relative rounded-[16px] overflow-hidden bg-zinc-100">
                           <img
@@ -639,7 +634,7 @@ export default function LandingPage() {
                             loading={i === 0 ? undefined : "lazy"}
                             className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                           />
-                          <span className="font-mono-num absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full glass-surface text-[0.7rem] font-bold text-brand-900 border border-white/85 shadow-xs">
+                          <span className="font-mono-num absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/95 text-[0.7rem] font-bold text-brand-900 border border-[#D5E2DA]">
                             0{i + 1}
                           </span>
                         </div>
@@ -714,9 +709,9 @@ export default function LandingPage() {
               </div>
             </Card>
 
-            <div className="lg:col-span-5 min-w-0 dark-wave-panel rounded-[24px] p-5 sm:p-7 text-white ring-1 ring-inset ring-white/10 flex flex-col justify-between shadow-[0_22px_48px_-20px_rgba(7,30,17,0.48)]">
+            <div className="lg:col-span-5 min-w-0 dark-wave-panel rounded-2xl p-5 sm:p-7 text-white border border-white/15 flex flex-col justify-between">
               <div>
-                <Badge variant="dark" className="mb-3.5 uppercase tracking-wider text-[0.68rem]">
+                <Badge variant="dark" className="mb-3.5 text-xs">
                   Batasan Penggunaan
                 </Badge>
                 <h2 className="text-xl font-extrabold leading-snug tracking-[-0.02em] mb-3">

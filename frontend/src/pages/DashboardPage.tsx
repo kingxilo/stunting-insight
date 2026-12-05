@@ -47,7 +47,7 @@ function HalfDonutGauge({
   const arcLen = Math.PI * r;
 
   const segs = [
-    { key: "sehat", val: sehat, color: "#2E9E5B", label: "Sehat" },
+    { key: "sehat", val: sehat, color: "#1F6B3B", label: "Sehat" },
     { key: "beresiko", val: beresiko, color: "#D97706", label: "Beresiko" },
     { key: "stunting", val: stunting, color: "#DC2626", label: "Stunting" },
   ];
@@ -66,7 +66,7 @@ function HalfDonutGauge({
         <path
           d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
           fill="none"
-          stroke="rgba(15,61,34,0.08)"
+          stroke="#E5EFE9"
           strokeWidth="22"
           strokeLinecap="round"
         />
@@ -86,24 +86,24 @@ function HalfDonutGauge({
               strokeDashoffset={dashOffset}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             />
           );
         })}
         <text x={cx} y={cy - 18} textAnchor="middle" className="fill-zinc-950 font-extrabold text-[27px] font-mono-num">
           {stuntingPct.toFixed(1)}%
         </text>
-        <text x={cx} y={cy + 2} textAnchor="middle" className="fill-zinc-500 font-semibold text-[11px]">
+        <text x={cx} y={cy + 2} textAnchor="middle" className="fill-[#525E57] font-semibold text-[11px]">
           Stunting
         </text>
       </svg>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 mt-1 text-xs font-semibold text-zinc-700">
+      <div className="flex flex-wrap items-center justify-center gap-3 mt-1 text-xs font-semibold text-zinc-800">
         {segs.map((s) => (
           <span key={s.key} className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: s.color }} aria-hidden="true" />
             <span>{s.label}</span>
-            <span className="font-mono-num text-zinc-500">
+            <span className="font-mono-num text-[#525E57]">
               {((s.val / total) * 100).toFixed(1)}%
             </span>
           </span>
@@ -165,13 +165,13 @@ export default function DashboardPage() {
       <div className="space-y-5">
         <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {[0, 1, 2, 3].map((k) => (
-            <SkeletonCard key={k} />
+            <SkeletonCard key={k} label="Memuat ringkasan data..." />
           ))}
         </div>
         <div className="grid md:grid-cols-2 xl:grid-cols-12 gap-4">
-          <SkeletonCard className="md:col-span-2 xl:col-span-6 h-72" />
-          <SkeletonCard className="md:col-span-1 xl:col-span-3 h-72" />
-          <SkeletonCard className="md:col-span-1 xl:col-span-3 h-72" />
+          <SkeletonCard className="md:col-span-2 xl:col-span-6 h-72" label="Memuat grafik distribusi..." />
+          <SkeletonCard className="md:col-span-1 xl:col-span-3 h-72" label="Memuat ringkasan model..." />
+          <SkeletonCard className="md:col-span-1 xl:col-span-3 h-72" label="Memuat daftar artikel..." />
         </div>
       </div>
     );
@@ -234,25 +234,24 @@ export default function DashboardPage() {
           }
         />
 
-        {/* Row 1: 4 Glassy KPI Cards */}
         <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {kpis.map((kpi, idx) => (
             <motion.div
               key={kpi.title}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.34, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
               className="min-w-0"
             >
               {kpi.featured ? (
                 <GlassEmeraldCard interactive className="h-full p-5 flex flex-col justify-between">
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-sm font-semibold text-[#C7F0D6]">{kpi.title}</span>
+                    <span className="text-sm font-semibold text-[#E3F7EB]">{kpi.title}</span>
                     <button
                       type="button"
                       onClick={() => navigate(kpi.targetUrl)}
                       aria-label={`Buka detail ${kpi.title}`}
-                      className="w-9 h-9 rounded-full flex items-center justify-center bg-white/15 hover:bg-white/25 text-white transition-all hover:scale-105"
+                      className="w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-white/15 hover:bg-white/25 text-white transition-colors"
                     >
                       <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
                     </button>
@@ -260,8 +259,8 @@ export default function DashboardPage() {
                   <div className="font-mono-num text-3xl sm:text-[2.1rem] font-extrabold leading-none my-1.5 text-white">
                     <CountUpNumber value={kpi.value} />
                   </div>
-                  <div className="flex items-center gap-2 text-xs mt-2.5 text-[#D6F5E3]">
-                    <span className="px-2 py-0.5 rounded-full font-bold bg-white/15 text-white font-mono-num">
+                  <div className="flex items-center gap-2 text-xs mt-2.5 text-[#E3F7EB]">
+                    <span className="px-2 py-0.5 rounded-md font-bold bg-white/15 text-white font-mono-num">
                       {kpi.pill}
                     </span>
                     <span>{kpi.sub}</span>
@@ -270,12 +269,12 @@ export default function DashboardPage() {
               ) : (
                 <GlassCard interactive className="h-full p-5 flex flex-col justify-between">
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-sm font-semibold text-zinc-600">{kpi.title}</span>
+                    <span className="text-sm font-semibold text-zinc-700">{kpi.title}</span>
                     <button
                       type="button"
                       onClick={() => navigate(kpi.targetUrl)}
                       aria-label={`Buka detail ${kpi.title}`}
-                      className="w-9 h-9 rounded-full flex items-center justify-center bg-brand-50/90 hover:bg-brand-100 text-brand-900 border border-brand-500/20 transition-all hover:scale-105"
+                      className="w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-brand-50 hover:bg-brand-100 text-brand-900 border border-[#7C8F84] transition-colors"
                     >
                       <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
                     </button>
@@ -283,8 +282,8 @@ export default function DashboardPage() {
                   <div className="font-mono-num text-3xl sm:text-[2.1rem] font-extrabold leading-none my-1.5 text-zinc-950">
                     <CountUpNumber value={kpi.value} />
                   </div>
-                  <div className="flex items-center gap-2 text-xs mt-2.5 text-zinc-500">
-                    <span className="px-2 py-0.5 rounded-full font-bold bg-brand-100 text-brand-900 font-mono-num">
+                  <div className="flex items-center gap-2 text-xs mt-2.5 text-[#525E57]">
+                    <span className="px-2 py-0.5 rounded-md font-bold bg-brand-100 text-brand-900 font-mono-num">
                       {kpi.pill}
                     </span>
                     <span>{kpi.sub}</span>
@@ -295,15 +294,16 @@ export default function DashboardPage() {
           ))}
         </div>
 
-        {/* Row 2: Distribution Chart | Best Model | Top Articles */}
         <div className="grid md:grid-cols-2 xl:grid-cols-12 gap-4">
           <GlassCard className="md:col-span-2 xl:col-span-6 p-4 sm:p-5 flex flex-col">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <h2 className="text-base font-bold text-zinc-950">
-                Distribusi {chartMode === "label" ? "Label" : "Sumber"}
+                {chartMode === "label"
+                  ? "Jumlah Potongan Teks per Label"
+                  : "Jumlah Potongan Teks per Domain Sumber"}
               </h2>
               <div
-                className="inline-flex p-1 rounded-full bg-emerald-950/[0.05] border border-emerald-950/[0.08]"
+                className="inline-flex p-1 rounded-[10px] bg-[#EEF5F0] border border-[#B8CAC0]"
                 role="tablist"
                 aria-label="Mode distribusi"
               >
@@ -314,15 +314,15 @@ export default function DashboardPage() {
                     role="tab"
                     aria-selected={chartMode === m}
                     onClick={() => setChartMode(m)}
-                    className={`relative min-h-[38px] sm:min-h-[32px] px-3.5 text-xs font-bold rounded-full transition-colors ${
-                      chartMode === m ? "text-brand-900" : "text-zinc-600 hover:text-zinc-950"
+                    className={`relative min-h-[40px] sm:min-h-[34px] px-3.5 text-xs font-bold rounded-[8px] transition-colors ${
+                      chartMode === m ? "text-brand-900" : "text-zinc-700 hover:text-zinc-950"
                     }`}
                   >
                     {chartMode === m && (
                       <motion.span
                         layoutId="dash-mode-pill"
                         transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 bg-white rounded-full shadow-xs border border-brand-500/25"
+                        className="absolute inset-0 bg-white rounded-[8px] border border-[#7C8F84]"
                       />
                     )}
                     <span className="relative z-10 capitalize">{m}</span>
@@ -340,35 +340,34 @@ export default function DashboardPage() {
                       <stop offset="100%" stopColor="#0F3D22" />
                     </linearGradient>
                     <linearGradient id="dashBarBright" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#4CC37D" />
+                      <stop offset="0%" stopColor="#2E9E5B" />
                       <stop offset="100%" stopColor="#1F6B3B" />
                     </linearGradient>
                     <pattern id="hatchedBar" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
                       <rect width="9" height="9" fill="#EEF6F1" />
-                      <line x1="0" y1="0" x2="0" y2="9" stroke="#8FB89E" strokeWidth="2.5" />
+                      <line x1="0" y1="0" x2="0" y2="9" stroke="#7BA68B" strokeWidth="2.5" />
                     </pattern>
                   </defs>
-                  <XAxis dataKey="name" interval={0} tick={{ fill: "#475569", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
-                  <YAxis width={44} tick={{ fill: "#64748B", fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <XAxis dataKey="name" interval={0} tick={{ fill: "#3F4B44", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                  <YAxis width={44} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
                   <Tooltip
-                    cursor={{ fill: "rgba(46,158,91,0.08)" }}
+                    cursor={{ fill: "rgba(31,107,59,0.08)" }}
                     contentStyle={{
-                      backgroundColor: "rgba(9, 36, 20, 0.94)",
-                      border: "1px solid rgba(111,207,151,0.28)",
-                      borderRadius: "12px",
+                      backgroundColor: "#0F3D22",
+                      border: "1px solid #2E9E5B",
+                      borderRadius: "10px",
                       color: "#FFFFFF",
                       fontSize: "12px",
-                      backdropFilter: "blur(8px)",
                     }}
                     labelFormatter={(_lbl, payload) => payload?.[0]?.payload?.fullName || _lbl}
                     formatter={(val: number) => [`${val.toLocaleString("id-ID")} teks`, "Jumlah"]}
                   />
-                  <Bar dataKey="count" radius={[12, 12, 4, 4]} maxBarSize={56}>
+                  <Bar dataKey="count" radius={[10, 10, 4, 4]} maxBarSize={56}>
                     {barData.map((entry, i) => (
                       <Cell
                         key={i}
                         fill={entry.solid ? `url(#${entry.gradId})` : "url(#hatchedBar)"}
-                        stroke={entry.solid ? "none" : "#8FB89E"}
+                        stroke={entry.solid ? "none" : "#7BA68B"}
                         strokeWidth={entry.solid ? 0 : 1}
                       />
                     ))}
@@ -378,7 +377,7 @@ export default function DashboardPage() {
             </div>
           </GlassCard>
 
-          <GlassCard interactive className="md:col-span-1 xl:col-span-3 p-4 sm:p-5 flex flex-col justify-between">
+          <GlassCard className="md:col-span-1 xl:col-span-3 p-4 sm:p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <h2 className="text-base font-bold text-zinc-950">Model Terbaik</h2>
@@ -390,24 +389,24 @@ export default function DashboardPage() {
               <div className="text-xs font-semibold text-brand-700 font-mono-num mb-4">
                 +{(summ.cv_f1_macro_diff * 100).toFixed(2)} poin F1-Macro
               </div>
-              <div className="rounded-2xl bg-brand-50/75 border border-brand-500/15 p-3.5 space-y-2 text-xs">
+              <div className="rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-3.5 space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-zinc-600">CV F1-Macro</span>
+                  <span className="text-zinc-700">CV F1-Macro</span>
                   <strong className="text-zinc-950 font-mono-num">{cvSvm.f1_macro_mean.toFixed(4)}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-600">Accuracy 80:20</span>
+                  <span className="text-zinc-700">Accuracy 80:20</span>
                   <strong className="text-zinc-950 font-mono-num">{svm.accuracy.toFixed(4)}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-600">Kelas Tersulit</span>
-                  <strong className="text-rose-700">
+                  <span className="text-zinc-700">Kelas Tersulit</span>
+                  <strong className="text-rose-800">
                     {LABEL_META[summ.hardest_class_best_model]?.display || summ.hardest_class_best_model}
                   </strong>
                 </div>
               </div>
             </div>
-            <Button variant="primary" size="md" onClick={() => navigate("/model")} className="mt-4 w-full">
+            <Button variant="secondary" size="md" onClick={() => navigate("/model")} className="mt-4 w-full">
               Bandingkan Model
             </Button>
           </GlassCard>
@@ -418,23 +417,23 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => navigate("/eksplorasi")}
-                className="text-xs font-bold text-brand-700 hover:text-brand-900 hover:underline px-2 py-1"
+                className="min-h-[44px] sm:min-h-0 text-xs font-bold text-brand-700 hover:text-brand-900 hover:underline px-2 py-1"
               >
                 Semua
               </button>
             </div>
-            <div className="divide-y divide-emerald-950/[0.06] flex-1">
+            <div className="divide-y divide-[#E4EFE8] flex-1">
               {ds.top_articles.slice(0, 5).map((art, i) => (
                 <div key={i} className="py-2.5 flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-brand-100/90 text-brand-900 font-mono-num font-bold text-xs flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-brand-100 text-brand-900 font-mono-num font-bold text-xs flex items-center justify-center shrink-0">
                     {i + 1}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-bold text-zinc-900 truncate" title={art.judul}>
+                    <div className="text-xs font-bold text-zinc-950 truncate" title={art.judul}>
                       {art.judul}
                     </div>
-                    <div className="text-[0.71rem] text-zinc-500 truncate">
-                      {art.sumber} · <strong className="text-zinc-800 font-mono-num">{art.jumlah_potongan}</strong>
+                    <div className="text-[0.72rem] text-[#525E57] truncate">
+                      {art.sumber} · <strong className="text-zinc-900 font-mono-num">{art.jumlah_potongan}</strong>
                     </div>
                   </div>
                 </div>
@@ -443,16 +442,15 @@ export default function DashboardPage() {
           </GlassCard>
         </div>
 
-        {/* Row 3: Model Performance | Semi-Circle Gauge | Luminous Emerald Training Card */}
         <div className="grid md:grid-cols-2 xl:grid-cols-12 gap-4">
           <GlassCard className="md:col-span-2 xl:col-span-5 p-4 sm:p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3.5">
-                <h2 className="text-base font-bold text-zinc-950">Performa Model</h2>
+                <h2 className="text-base font-bold text-zinc-950">Perbandingan Skor 80:20 &amp; CV</h2>
                 <button
                   type="button"
                   onClick={() => navigate("/model")}
-                  className="text-xs font-bold text-brand-700 hover:text-brand-900 hover:underline px-2 py-1"
+                  className="min-h-[44px] sm:min-h-0 text-xs font-bold text-brand-700 hover:text-brand-900 hover:underline px-2 py-1"
                 >
                   Detail
                 </button>
@@ -462,7 +460,7 @@ export default function DashboardPage() {
                 {[
                   {
                     abbr: "SV",
-                    bg: "from-brand-800 to-brand-950",
+                    bg: "bg-brand-900",
                     name: "SVM Linear",
                     sub: `Acc ${svm.accuracy.toFixed(4)} · F1 ${svm.f1_macro.toFixed(4)} · CV ${cvSvm.f1_macro_mean.toFixed(4)}`,
                     badge: "Unggul",
@@ -470,7 +468,7 @@ export default function DashboardPage() {
                   },
                   {
                     abbr: "NB",
-                    bg: "from-brand-500 to-brand-700",
+                    bg: "bg-brand-700",
                     name: "Naive Bayes",
                     sub: `Acc ${nb.accuracy.toFixed(4)} · F1 ${nb.f1_macro.toFixed(4)} · CV ${cvNb.f1_macro_mean.toFixed(4)}`,
                     badge: "Pembanding",
@@ -479,17 +477,17 @@ export default function DashboardPage() {
                 ].map((m) => (
                   <div
                     key={m.abbr}
-                    className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/75 border border-emerald-950/[0.07] hover:border-brand-500/35 transition-colors"
+                    className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#F5FAF7] border border-[#D5E2DA]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`w-9 h-9 rounded-xl bg-gradient-to-br ${m.bg} text-white font-mono-num font-bold text-xs flex items-center justify-center shrink-0 shadow-xs`}
+                        className={`w-9 h-9 rounded-lg ${m.bg} text-white font-mono-num font-bold text-xs flex items-center justify-center shrink-0`}
                       >
                         {m.abbr}
                       </div>
                       <div className="min-w-0">
                         <div className="text-sm font-bold text-zinc-950 truncate">{m.name}</div>
-                        <div className="text-xs text-zinc-500 font-mono-num truncate">{m.sub}</div>
+                        <div className="text-xs text-[#525E57] font-mono-num truncate">{m.sub}</div>
                       </div>
                     </div>
                     <Badge variant={m.variant}>{m.badge}</Badge>
@@ -498,7 +496,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-emerald-950/[0.07] text-xs font-mono-num">
+            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#E4EFE8] text-xs font-mono-num">
               <Badge variant="subtle">
                 Group Split: SVM {data.group_split.holdout_svm_f1.toFixed(4)} vs NB {data.group_split.holdout_nb_f1.toFixed(4)}
               </Badge>
@@ -509,7 +507,7 @@ export default function DashboardPage() {
           </GlassCard>
 
           <GlassCard className="md:col-span-1 xl:col-span-4 p-4 sm:p-5 flex flex-col justify-between">
-            <h2 className="text-base font-bold text-zinc-950 mb-2">Proporsi Kelas</h2>
+            <h2 className="text-base font-bold text-zinc-950 mb-2">Proporsi Kelas pada Korpus</h2>
             <HalfDonutGauge
               sehat={ds.label_counts.sehat ?? 0}
               beresiko={ds.label_counts["beresiko stunting"] ?? 0}
@@ -517,35 +515,35 @@ export default function DashboardPage() {
             />
           </GlassCard>
 
-          <GlassEmeraldCard interactive className="md:col-span-1 xl:col-span-3 p-4 sm:p-5 flex flex-col justify-between min-h-[250px]">
+          <GlassCard className="md:col-span-1 xl:col-span-3 p-4 sm:p-5 flex flex-col justify-between min-h-[250px]">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <h2 className="text-base font-bold text-white">Waktu Latih</h2>
-                <Badge variant="dark">80:20</Badge>
+                <h2 className="text-base font-bold text-zinc-950">Waktu Latih Model</h2>
+                <Badge variant="subtle">80:20</Badge>
               </div>
-              <div className="text-xs text-[#C7F0D6]">SVM Linear</div>
-              <div className="font-mono-num text-3xl font-extrabold tracking-tight my-1.5 text-white">
+              <div className="text-xs font-semibold text-[#525E57]">SVM Linear</div>
+              <div className="font-mono-num text-3xl font-extrabold tracking-tight my-1.5 text-brand-900">
                 {formatTimer(svm.train_time_sec)}
               </div>
               <div className="grid grid-cols-2 gap-2 mt-4">
-                <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 p-2.5">
-                  <div className="text-[0.68rem] text-[#C7F0D6]">Naive Bayes</div>
-                  <div className="text-sm font-bold text-white font-mono-num mt-0.5">
+                <div className="rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-2.5">
+                  <div className="text-[0.7rem] font-semibold text-[#525E57]">Naive Bayes</div>
+                  <div className="text-sm font-bold text-zinc-950 font-mono-num mt-0.5">
                     {formatTimer(nb.train_time_sec)}
                   </div>
                 </div>
-                <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 p-2.5">
-                  <div className="text-[0.68rem] text-[#C7F0D6]">Inferensi</div>
-                  <div className="text-xs font-bold text-white font-mono-num mt-1">
+                <div className="rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-2.5">
+                  <div className="text-[0.7rem] font-semibold text-[#525E57]">Inferensi</div>
+                  <div className="text-xs font-bold text-zinc-950 font-mono-num mt-1">
                     {svm.pred_time_sec.toFixed(2)}s / {nb.pred_time_sec.toFixed(4)}s
                   </div>
                 </div>
               </div>
             </div>
-            <div className="text-xs text-[#D6F5E3] border-t border-white/15 pt-3 mt-4 font-mono-num">
-              NB ~<strong>{Math.round(speedup).toLocaleString("id-ID")}x</strong> lebih cepat
+            <div className="text-xs text-[#525E57] border-t border-[#E4EFE8] pt-3 mt-4 font-mono-num">
+              NB ~<strong className="text-brand-900">{Math.round(speedup).toLocaleString("id-ID")}x</strong> lebih cepat
             </div>
-          </GlassEmeraldCard>
+          </GlassCard>
         </div>
       </div>
     </PageTransition>

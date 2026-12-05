@@ -26,6 +26,14 @@ import {
 } from "../components/MotionPrimitives";
 import { Badge, Button, FeaturePageHeader, GlassCard } from "../components/ui/primitives";
 
+const CHART_TOOLTIP_STYLE = {
+  backgroundColor: "#0F3D22",
+  border: "1px solid #2E9E5B",
+  borderRadius: 10,
+  color: "#FFFFFF",
+  fontSize: 12,
+};
+
 export default function ExplorationPage() {
   const [searchParams] = useSearchParams();
   const [overview, setOverview] = useState<OverviewResponse | null>(null);
@@ -234,7 +242,7 @@ export default function ExplorationPage() {
 
   const heatBg = (val: number) => {
     const ratio = val / maxHeatVal;
-    if (ratio === 0) return { bg: "rgba(15,61,34,0.04)", fg: "#64748B" };
+    if (ratio === 0) return { bg: "#EEF4F0", fg: "#525E57" };
     if (ratio < 0.25) return { bg: "#DDF3E6", fg: "#0F3D22" };
     if (ratio < 0.6) return { bg: "#5CC988", fg: "#092414" };
     return { bg: "#14532D", fg: "#FFFFFF" };
@@ -267,7 +275,7 @@ export default function ExplorationPage() {
               <a
                 href={`/api/explore/export-csv?${queryStr}`}
                 download="dataset_stunting_terfilter.csv"
-                className="w-full sm:w-auto min-h-[44px] px-5 rounded-full emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all"
+                className="w-full sm:w-auto min-h-[44px] px-5 rounded-[10px] emerald-btn-glow text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all"
               >
                 <DownloadSimple size={17} weight="bold" aria-hidden="true" />
                 <span>Unduh CSV</span>
@@ -281,15 +289,15 @@ export default function ExplorationPage() {
           }
         />
 
-        {/* Glass Filter Panel */}
         <GlassCard className="p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2 text-sm font-bold text-zinc-950">
               <Funnel size={16} weight="bold" className="text-brand-700" aria-hidden="true" />
-              <span>Filter</span>
+              <span>Filter Korpus</span>
               {loading && (
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
                   <SpinnerGap size={14} className="animate-spin" aria-hidden="true" />
+                  <span>Memuat...</span>
                 </span>
               )}
             </div>
@@ -297,7 +305,7 @@ export default function ExplorationPage() {
               type="button"
               onClick={resetFilters}
               disabled={!hasFilterActive}
-              className="text-xs font-bold text-brand-700 hover:text-brand-900 hover:underline px-2 py-1 disabled:opacity-35"
+              className="min-h-[44px] sm:min-h-0 text-xs font-bold text-brand-700 hover:text-brand-900 hover:underline px-2 py-1 disabled:opacity-35"
             >
               Reset
             </button>
@@ -306,12 +314,12 @@ export default function ExplorationPage() {
           <div className="grid lg:grid-cols-12 gap-4">
             <div className="lg:col-span-4 min-w-0">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-zinc-600">Label</span>
+                <span className="text-xs font-bold text-zinc-700">Label</span>
                 {!allLabelsSelected && (
                   <button
                     type="button"
                     onClick={() => setSelLabels([...LABEL_ORDER])}
-                    className="text-[0.72rem] font-bold text-brand-700 hover:underline"
+                    className="text-xs font-bold text-brand-700 hover:underline"
                   >
                     Semua
                   </button>
@@ -326,10 +334,10 @@ export default function ExplorationPage() {
                       type="button"
                       onClick={() => toggleLabel(cls)}
                       aria-pressed={active}
-                      className={`min-h-[44px] sm:min-h-[36px] px-3.5 rounded-full text-xs font-bold border transition-all ${
+                      className={`min-h-[44px] sm:min-h-[38px] px-3.5 rounded-[8px] text-xs font-bold border transition-colors ${
                         active
-                          ? "bg-brand-100/95 text-brand-900 border-brand-500/45 shadow-[0_0_12px_-4px_rgba(46,158,91,0.35)]"
-                          : "bg-white/75 text-zinc-600 border-emerald-950/10 hover:border-brand-500/35"
+                          ? "bg-brand-100 text-brand-900 border-brand-700"
+                          : "bg-white text-zinc-700 border-[#7C8F84] hover:border-brand-700"
                       }`}
                     >
                       {LABEL_META[cls].display}
@@ -341,12 +349,12 @@ export default function ExplorationPage() {
 
             <div className="lg:col-span-5 min-w-0">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-zinc-600">Sumber</span>
+                <span className="text-xs font-bold text-zinc-700">Sumber</span>
                 {overview && !allSourcesSelected && (
                   <button
                     type="button"
                     onClick={() => setSelSources(overview.sources)}
-                    className="text-[0.72rem] font-bold text-brand-700 hover:underline"
+                    className="text-xs font-bold text-brand-700 hover:underline"
                   >
                     Semua
                   </button>
@@ -361,10 +369,10 @@ export default function ExplorationPage() {
                       type="button"
                       onClick={() => toggleSource(src)}
                       aria-pressed={active}
-                      className={`min-h-[44px] sm:min-h-[36px] px-3 rounded-full text-xs font-semibold border transition-all ${
+                      className={`min-h-[44px] sm:min-h-[38px] px-3 rounded-[8px] text-xs font-semibold border transition-colors ${
                         active
-                          ? "bg-brand-100/95 text-brand-900 border-brand-500/45 shadow-[0_0_12px_-4px_rgba(46,158,91,0.3)]"
-                          : "bg-white/75 text-zinc-600 border-emerald-950/10 hover:border-brand-500/35"
+                          ? "bg-brand-100 text-brand-900 border-brand-700"
+                          : "bg-white text-zinc-700 border-[#7C8F84] hover:border-brand-700"
                       }`}
                     >
                       {src}
@@ -375,27 +383,27 @@ export default function ExplorationPage() {
             </div>
 
             <div className="lg:col-span-3 min-w-0 space-y-2">
-              <label htmlFor="explore-keyword" className="block text-xs font-bold text-zinc-600">
+              <label htmlFor="explore-keyword" className="block text-xs font-bold text-zinc-700">
                 Kata Kunci
               </label>
               <div className="relative">
-                <MagnifyingGlass size={16} className="absolute left-3.5 top-3.5 text-zinc-400" aria-hidden="true" />
+                <MagnifyingGlass size={16} className="absolute left-3.5 top-3.5 text-[#525E57]" aria-hidden="true" />
                 <input
                   id="explore-keyword"
                   type="search"
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
                   placeholder="anemia, vaksin..."
-                  className="w-full min-h-[44px] pl-10 pr-3.5 rounded-full border border-emerald-950/15 bg-white/85 text-sm focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none transition-all"
+                  className="w-full min-h-[44px] pl-10 pr-3.5 rounded-[10px] border border-[#7C8F84] bg-white text-sm text-zinc-950 placeholder:text-zinc-500 transition-colors"
                 />
               </div>
             </div>
           </div>
 
           {overview && (
-            <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-emerald-950/[0.07]">
+            <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-[#E4EFE8]">
               <div>
-                <label htmlFor="min-len-slider" className="flex justify-between text-xs font-semibold text-zinc-600 mb-1">
+                <label htmlFor="min-len-slider" className="flex justify-between text-xs font-semibold text-zinc-700 mb-1">
                   <span>Min panjang</span>
                   <strong className="text-zinc-950 font-mono-num">{minLen.toLocaleString("id-ID")} kar</strong>
                 </label>
@@ -410,7 +418,7 @@ export default function ExplorationPage() {
                 />
               </div>
               <div>
-                <label htmlFor="max-len-slider" className="flex justify-between text-xs font-semibold text-zinc-600 mb-1">
+                <label htmlFor="max-len-slider" className="flex justify-between text-xs font-semibold text-zinc-700 mb-1">
                   <span>Maks panjang</span>
                   <strong className="text-zinc-950 font-mono-num">{maxLen.toLocaleString("id-ID")} kar</strong>
                 </label>
@@ -430,7 +438,6 @@ export default function ExplorationPage() {
 
         {err && <ErrorStateCard message={err} onRetry={() => setRetryTick((n) => n + 1)} />}
 
-        {/* Summary Strip */}
         {explore && (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {[
@@ -443,8 +450,8 @@ export default function ExplorationPage() {
               ["Rata Karakter", `${explore.avg_chars}`, "kar/teks"],
               ["Rata Kata", `${explore.avg_words}`, "kata/teks"],
             ].map(([lbl, val, sub]) => (
-              <GlassCard interactive key={lbl} className="p-4">
-                <div className="text-xs font-semibold text-zinc-500">{lbl}</div>
+              <GlassCard key={lbl} className="p-4">
+                <div className="text-xs font-semibold text-[#525E57]">{lbl}</div>
                 <div className="font-mono-num text-2xl font-extrabold text-zinc-950 my-0.5">{val}</div>
                 <div className="text-xs font-mono-num text-brand-700 font-semibold">{sub}</div>
               </GlassCard>
@@ -452,7 +459,6 @@ export default function ExplorationPage() {
           </div>
         )}
 
-        {/* Compact Class Share Pills (Replaces Long Banner) */}
         {explore && explore.total_filtered > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="emerald" className="font-mono-num">
@@ -469,17 +475,17 @@ export default function ExplorationPage() {
 
         {loading && !explore ? (
           <div className="grid lg:grid-cols-2 gap-4">
-            <SkeletonCard className="h-72" />
-            <SkeletonCard className="h-72" />
+            <SkeletonCard className="h-72" label="Memuat distribusi kelas..." />
+            <SkeletonCard className="h-72" label="Memuat statistik panjang teks..." />
           </div>
         ) : explore && explore.total_filtered === 0 ? (
           <EmptyStateCard
             title={
               selLabels.length === 0 || selSources.length === 0
                 ? "Pilih minimal satu Label dan Sumber"
-                : "Tidak ada data yang cocok"
+                : "Tidak ada data yang cocok dengan filter"
             }
-            description="Longgarkan kombinasi filter untuk menampilkan grafik."
+            description="Atur ulang label, sumber, atau kata kunci untuk menampilkan visualisasi."
             action={
               <Button variant="primary" size="md" onClick={resetFilters}>
                 Reset Filter
@@ -490,26 +496,17 @@ export default function ExplorationPage() {
           <>
             <div className="grid lg:grid-cols-2 gap-4">
               <GlassCard className="p-4 sm:p-5">
-                <h2 className="text-sm font-bold text-zinc-950 mb-3">Distribusi Kelas</h2>
+                <h2 className="text-sm font-bold text-zinc-950 mb-3">Distribusi Kelas pada Data Terfilter</h2>
                 <div className="h-[260px] sm:h-[270px] w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={visibleLabelDist} margin={{ top: 12, right: 8, left: 0, bottom: 4 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,61,34,0.07)" vertical={false} />
-                      <XAxis dataKey="display" interval={0} tick={{ fill: "#475569", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
-                      <YAxis width={44} tick={{ fill: "#64748B", fontSize: 11 }} axisLine={false} tickLine={false} />
-                      <Tooltip
-                        cursor={{ fill: "rgba(46,158,91,0.08)" }}
-                        contentStyle={{
-                          backgroundColor: "rgba(9, 36, 20, 0.94)",
-                          border: "1px solid rgba(111,207,151,0.28)",
-                          borderRadius: 12,
-                          color: "#fff",
-                          fontSize: 12,
-                        }}
-                      />
-                      <Bar dataKey="count" name="Jumlah" radius={[10, 10, 4, 4]} maxBarSize={60}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E4EFE8" vertical={false} />
+                      <XAxis dataKey="display" interval={0} tick={{ fill: "#3F4B44", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                      <YAxis width={44} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <Tooltip cursor={{ fill: "rgba(31,107,59,0.08)" }} contentStyle={CHART_TOOLTIP_STYLE} />
+                      <Bar dataKey="count" name="Jumlah" radius={[8, 8, 2, 2]} maxBarSize={60}>
                         {visibleLabelDist.map((d) => (
-                          <Cell key={d.label} fill={LABEL_META[d.label]?.bar || "#2E9E5B"} />
+                          <Cell key={d.label} fill={LABEL_META[d.label]?.bar || "#1F6B3B"} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -518,23 +515,14 @@ export default function ExplorationPage() {
               </GlassCard>
 
               <GlassCard className="p-4 sm:p-5">
-                <h2 className="text-sm font-bold text-zinc-950 mb-3">Sebaran Panjang Teks</h2>
+                <h2 className="text-sm font-bold text-zinc-950 mb-3">Sebaran Panjang Karakter (Median, Rata-rata, Q3)</h2>
                 <div className="h-[260px] sm:h-[270px] w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={explore.length_stats} margin={{ top: 12, right: 8, left: 0, bottom: 4 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,61,34,0.07)" vertical={false} />
-                      <XAxis dataKey="display" interval={0} tick={{ fill: "#475569", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
-                      <YAxis width={44} tick={{ fill: "#64748B", fontSize: 11 }} axisLine={false} tickLine={false} />
-                      <Tooltip
-                        cursor={{ fill: "rgba(46,158,91,0.08)" }}
-                        contentStyle={{
-                          backgroundColor: "rgba(9, 36, 20, 0.94)",
-                          border: "1px solid rgba(111,207,151,0.28)",
-                          borderRadius: 12,
-                          color: "#fff",
-                          fontSize: 12,
-                        }}
-                      />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E4EFE8" vertical={false} />
+                      <XAxis dataKey="display" interval={0} tick={{ fill: "#3F4B44", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
+                      <YAxis width={44} tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <Tooltip cursor={{ fill: "rgba(31,107,59,0.08)" }} contentStyle={CHART_TOOLTIP_STYLE} />
                       <Legend wrapperStyle={{ fontSize: 11 }} />
                       <Bar dataKey="median" name="Median" fill="#5CC988" radius={[6, 6, 0, 0]} />
                       <Bar dataKey="mean" name="Rata-rata" fill="#1F6B3B" radius={[6, 6, 0, 0]} />
@@ -545,10 +533,10 @@ export default function ExplorationPage() {
               </GlassCard>
 
               <GlassCard className="p-4 sm:p-5 overflow-x-auto">
-                <h2 className="text-sm font-bold text-zinc-950 mb-3">Heatmap Sumber x Label</h2>
+                <h2 className="text-sm font-bold text-zinc-950 mb-3">Matriks Sumber Artikel vs Label</h2>
                 <table className="w-full text-xs border-separate border-spacing-1.5 min-w-[420px]">
                   <thead>
-                    <tr className="text-zinc-500 font-bold">
+                    <tr className="text-[#525E57] font-bold">
                       <th className="text-left py-2 px-2">Sumber</th>
                       <th className="text-center py-2 px-2">Beresiko</th>
                       <th className="text-center py-2 px-2">Sehat</th>
@@ -563,14 +551,14 @@ export default function ExplorationPage() {
                       const cSt = heatBg(row.stunting);
                       return (
                         <tr key={row.sumber}>
-                          <td className="py-2 px-2 font-semibold text-zinc-900">{row.sumber}</td>
-                          <td className="text-center py-2.5 px-2 rounded-xl font-bold font-mono-num" style={{ backgroundColor: cB.bg, color: cB.fg }}>
+                          <td className="py-2 px-2 font-semibold text-zinc-950">{row.sumber}</td>
+                          <td className="text-center py-2.5 px-2 rounded-lg font-bold font-mono-num" style={{ backgroundColor: cB.bg, color: cB.fg }}>
                             {row.beresiko_stunting.toLocaleString("id-ID")}
                           </td>
-                          <td className="text-center py-2.5 px-2 rounded-xl font-bold font-mono-num" style={{ backgroundColor: cS.bg, color: cS.fg }}>
+                          <td className="text-center py-2.5 px-2 rounded-lg font-bold font-mono-num" style={{ backgroundColor: cS.bg, color: cS.fg }}>
                             {row.sehat.toLocaleString("id-ID")}
                           </td>
-                          <td className="text-center py-2.5 px-2 rounded-xl font-bold font-mono-num" style={{ backgroundColor: cSt.bg, color: cSt.fg }}>
+                          <td className="text-center py-2.5 px-2 rounded-lg font-bold font-mono-num" style={{ backgroundColor: cSt.bg, color: cSt.fg }}>
                             {row.stunting.toLocaleString("id-ID")}
                           </td>
                           <td className="text-right py-2 px-2 font-extrabold text-zinc-950 font-mono-num">
@@ -584,7 +572,7 @@ export default function ExplorationPage() {
               </GlassCard>
 
               <GlassCard className="p-4 sm:p-5">
-                <h2 className="text-sm font-bold text-zinc-950 mb-3">Top 15 Artikel</h2>
+                <h2 className="text-sm font-bold text-zinc-950 mb-3">15 Artikel dengan Potongan Teks Terbanyak</h2>
                 <div className="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
                   {explore.top_articles.map((art, i) => {
                     const maxP = explore.top_articles[0]?.potongan || 1;
@@ -596,17 +584,17 @@ export default function ExplorationPage() {
                             href={art.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-zinc-900 hover:text-brand-700 hover:underline truncate inline-flex items-center gap-1"
+                            className="font-semibold text-zinc-950 hover:text-brand-700 hover:underline truncate inline-flex items-center gap-1"
                             title={art.judul}
                           >
                             <span className="truncate">{i + 1}. {art.judul}</span>
-                            <ArrowUpRight size={12} className="shrink-0 text-zinc-400" aria-hidden="true" />
+                            <ArrowUpRight size={12} className="shrink-0 text-[#525E57]" aria-hidden="true" />
                           </a>
                           <span className="font-bold text-brand-900 font-mono-num shrink-0">{art.potongan}</span>
                         </div>
-                        <div className="h-2 rounded-full bg-emerald-950/[0.06] overflow-hidden">
+                        <div className="h-2 rounded-full bg-[#E8F0EB] overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-brand-900 to-brand-500 rounded-full"
+                            className="h-full bg-brand-700 rounded-full"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -619,13 +607,13 @@ export default function ExplorationPage() {
 
             <GlassCard className="p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-base font-bold text-zinc-950">Word Cloud &amp; Top N-Gram</h2>
+                <h2 className="text-base font-bold text-zinc-950">Word Cloud &amp; Frekuensi N-Gram per Kelas</h2>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <select
                     aria-label="Jumlah Top N"
                     value={topN}
                     onChange={(e) => setTopN(Number(e.target.value))}
-                    className="min-h-[44px] sm:min-h-[36px] rounded-full border border-emerald-950/15 bg-white/85 px-3.5 text-xs font-bold"
+                    className="min-h-[44px] sm:min-h-[38px] rounded-[10px] border border-[#7C8F84] bg-white px-3 text-xs font-bold text-zinc-950"
                   >
                     {[10, 15, 20, 25, 30].map((n) => (
                       <option key={n} value={n}>Top {n}</option>
@@ -635,7 +623,7 @@ export default function ExplorationPage() {
                     aria-label="Mode N-Gram"
                     value={ngramMode}
                     onChange={(e) => setNgramMode(e.target.value as "both" | "unigram" | "bigram")}
-                    className="min-h-[44px] sm:min-h-[36px] rounded-full border border-emerald-950/15 bg-white/85 px-3.5 text-xs font-bold"
+                    className="min-h-[44px] sm:min-h-[38px] rounded-[10px] border border-[#7C8F84] bg-white px-3 text-xs font-bold text-zinc-950"
                   >
                     <option value="both">Unigram + Bigram</option>
                     <option value="unigram">Unigram</option>
@@ -645,7 +633,7 @@ export default function ExplorationPage() {
               </div>
 
               <div
-                className="inline-flex flex-wrap p-1 rounded-full bg-emerald-950/[0.05] border border-emerald-950/[0.08] gap-1"
+                className="inline-flex flex-wrap p-1 rounded-[10px] bg-[#EEF5F0] border border-[#B8CAC0] gap-1"
                 role="tablist"
               >
                 {LABEL_ORDER.filter((cls) => selLabels.includes(cls)).map((cls) => {
@@ -657,19 +645,19 @@ export default function ExplorationPage() {
                       role="tab"
                       aria-selected={activeTab === cls}
                       onClick={() => setActiveTab(cls)}
-                      className={`relative min-h-[44px] sm:min-h-[36px] px-4 text-xs font-bold rounded-full transition-colors inline-flex items-center gap-1.5 ${
-                        activeTab === cls ? "text-brand-900" : "text-zinc-600 hover:text-zinc-950"
+                      className={`relative min-h-[44px] sm:min-h-[36px] px-4 text-xs font-bold rounded-[8px] transition-colors inline-flex items-center gap-1.5 ${
+                        activeTab === cls ? "text-brand-900" : "text-zinc-700 hover:text-zinc-950"
                       }`}
                     >
                       {activeTab === cls && (
                         <motion.span
                           layoutId="explore-wc-tab"
                           transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 bg-white rounded-full shadow-xs border border-brand-500/25"
+                          className="absolute inset-0 bg-white rounded-[8px] border border-[#7C8F84]"
                         />
                       )}
                       <span className="relative z-10">{LABEL_META[cls].display}</span>
-                      <span className="relative z-10 text-[0.7rem] font-mono-num text-zinc-500">
+                      <span className="relative z-10 text-[0.7rem] font-mono-num text-[#525E57]">
                         {cnt.toLocaleString("id-ID")}
                       </span>
                     </button>
@@ -678,7 +666,7 @@ export default function ExplorationPage() {
               </div>
 
               {activeClassCount === 0 ? (
-                <div className="rounded-2xl bg-white/60 border border-emerald-950/[0.08] p-6 text-center text-sm text-zinc-500">
+                <div className="rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-6 text-center text-sm text-[#525E57]">
                   Tidak ada data untuk kelas ini pada filter aktif.
                 </div>
               ) : (
@@ -690,18 +678,18 @@ export default function ExplorationPage() {
                         <a
                           href={wcUrl}
                           download={`wordcloud_${activeTab.replace(/\s+/g, "_")}.svg`}
-                          className="min-h-[40px] sm:min-h-0 px-2 sm:px-0 text-xs font-bold text-brand-700 hover:text-brand-900 hover:underline inline-flex items-center gap-1"
+                          className="min-h-[44px] sm:min-h-0 px-2 sm:px-0 text-xs font-bold text-brand-700 hover:text-brand-900 hover:underline inline-flex items-center gap-1"
                         >
                           <DownloadSimple size={14} aria-hidden="true" />
                           Unduh SVG
                         </a>
                       )}
                     </div>
-                    <div className="relative rounded-2xl border border-emerald-950/[0.08] bg-white p-2 overflow-hidden min-h-[200px] sm:min-h-[220px] flex items-center justify-center">
+                    <div className="relative rounded-xl border border-[#D5E2DA] bg-white p-2 overflow-hidden min-h-[200px] sm:min-h-[220px] flex items-center justify-center">
                       {wcLoading && (
-                        <div className="absolute inset-0 bg-white/80 flex items-center justify-center gap-2 text-xs font-semibold text-zinc-600">
+                        <div className="absolute inset-0 bg-white/85 flex items-center justify-center gap-2 text-xs font-semibold text-zinc-700">
                           <SpinnerGap size={16} className="animate-spin text-brand-700" aria-hidden="true" />
-                          <span>Memuat...</span>
+                          <span>Memuat Word Cloud...</span>
                         </div>
                       )}
                       {wcUrl && (
@@ -714,7 +702,7 @@ export default function ExplorationPage() {
                           alt={`Word Cloud ${LABEL_META[activeTab]?.display || activeTab}`}
                           width={900}
                           height={440}
-                          className="w-full h-auto rounded-xl"
+                          className="w-full h-auto rounded-lg"
                         />
                       )}
                     </div>
@@ -722,7 +710,7 @@ export default function ExplorationPage() {
 
                   <div className="lg:col-span-6 min-w-0">
                     {activeNgrams.length === 0 ? (
-                      <div className="rounded-2xl bg-white/60 border border-emerald-950/[0.08] p-6 text-xs text-zinc-500">
+                      <div className="rounded-xl bg-[#F5FAF7] border border-[#D5E2DA] p-6 text-xs text-[#525E57]">
                         Kosakata tidak cukup untuk grafik N-Gram.
                       </div>
                     ) : (
@@ -731,10 +719,10 @@ export default function ExplorationPage() {
                           <BarChart
                             data={activeNgrams}
                             layout="vertical"
-                            margin={{ top: 4, right: 16, left: 4, bottom: 4 }}
+                            margin={{ top: 4, right: 16, left: 0, bottom: 4 }}
                           >
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,61,34,0.07)" horizontal={false} />
-                            <XAxis type="number" tick={{ fill: "#64748B", fontSize: 11 }} axisLine={false} tickLine={false} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#E4EFE8" horizontal={false} />
+                            <XAxis type="number" tick={{ fill: "#525E57", fontSize: 11 }} axisLine={false} tickLine={false} />
                             <YAxis
                               dataKey="term"
                               type="category"
@@ -744,17 +732,8 @@ export default function ExplorationPage() {
                               axisLine={false}
                               tickLine={false}
                             />
-                            <Tooltip
-                              cursor={{ fill: "rgba(46,158,91,0.08)" }}
-                              contentStyle={{
-                                backgroundColor: "rgba(9, 36, 20, 0.94)",
-                                border: "1px solid rgba(111,207,151,0.28)",
-                                borderRadius: 12,
-                                color: "#fff",
-                                fontSize: 12,
-                              }}
-                            />
-                            <Bar dataKey="count" name="Frekuensi" fill={LABEL_META[activeTab]?.bar || "#1F6B3B"} radius={[0, 8, 8, 0]} maxBarSize={18} />
+                            <Tooltip cursor={{ fill: "rgba(31,107,59,0.08)" }} contentStyle={CHART_TOOLTIP_STYLE} />
+                            <Bar dataKey="count" name="Frekuensi" fill={LABEL_META[activeTab]?.bar || "#1F6B3B"} radius={[0, 6, 6, 0]} maxBarSize={18} />
                           </BarChart>
                         </ResponsiveContainer>
                       </div>
