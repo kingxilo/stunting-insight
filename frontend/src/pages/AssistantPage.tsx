@@ -24,26 +24,26 @@ import { GlassCard } from "../components/ui/primitives";
 const PROMPT_CARDS = [
   {
     icon: Scales,
-    title: "Naive Bayes vs SVM",
-    subtitle: "Metrik 80:20, 5-Fold CV, dan Group Split",
+    title: "Bandingkan Naive Bayes vs SVM",
+    subtitle: "Ringkasan akurasi, F1-Macro, 5-Fold CV, dan Group Split",
     prompt: "Model mana yang lebih baik dan apa buktinya dari 80:20, 5-Fold CV, dan Group Split?",
   },
   {
     icon: WarningCircle,
-    title: "Kelas stunting tersulit",
-    subtitle: "Analisis recall dan kesalahan prediksi",
+    title: "Kenapa stunting sulit diprediksi?",
+    subtitle: "Penyebab recall rendah dan kesalahan prediksi",
     prompt: "Kenapa kelas stunting paling sulit diprediksi oleh Naive Bayes?",
   },
   {
     icon: MagnifyingGlass,
-    title: "Referensi artikel WHO",
-    subtitle: "Telusuri korpus ASI eksklusif & pencegahan",
+    title: "Cari artikel rujukan WHO",
+    subtitle: "Pencegahan stunting dan ASI eksklusif dari korpus resmi",
     prompt: "/cari pencegahan stunting asi eksklusif who",
   },
   {
     icon: Brain,
-    title: "Uji kalimat cepat",
-    subtitle: "Klasifikasi langsung NB & SVM di chat",
+    title: "Coba prediksi kalimat",
+    subtitle: "Uji klasifikasi Naive Bayes & SVM langsung di chat",
     prompt:
       "/klasifikasi Anak balita menunjukkan pertumbuhan tinggi badan normal sesuai kurva WHO dan rutin posyandu.",
   },
@@ -324,11 +324,15 @@ export default function AssistantPage() {
           className="flex-1 overflow-y-auto px-3 sm:px-6 py-5 sm:py-6 bg-gradient-to-b from-white/30 to-brand-50/45 flex flex-col"
         >
           {turns.length === 0 ? (
-            <div className="my-auto w-full max-w-[720px] mx-auto py-2 space-y-5">
-              <div className="text-center">
+            <div className="my-auto w-full max-w-[720px] mx-auto py-2 space-y-6">
+              <div className="flex flex-col items-center text-center space-y-2.5">
+                <AssistantMark size={44} />
                 <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-950 tracking-tight">
-                  Mulai Analisis
+                  Ada yang ingin ditanyakan?
                 </h2>
+                <p className="text-sm text-[#525E57] max-w-md">
+                  Tanyakan seputar stunting, gizi anak, atau perbandingan model.
+                </p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3.5">

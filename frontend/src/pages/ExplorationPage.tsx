@@ -25,6 +25,14 @@ import {
   SkeletonCard,
 } from "../components/MotionPrimitives";
 import { Button, FeaturePageHeader, GlassCard } from "../components/ui/primitives";
+import { GlassSelect } from "../components/ui/GlassSelect";
+
+const TOP_N_OPTIONS = [10, 15, 20, 25, 30].map((n) => ({ value: n, label: `Top ${n}` }));
+const NGRAM_MODE_OPTIONS = [
+  { value: "both" as const, label: "Unigram + Bigram" },
+  { value: "unigram" as const, label: "Unigram" },
+  { value: "bigram" as const, label: "Bigram" },
+];
 
 const GLASS_TOOLTIP_STYLE = {
   backgroundColor: "rgba(9, 36, 20, 0.94)",
@@ -576,26 +584,22 @@ export default function ExplorationPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-base font-bold text-zinc-950">Word Cloud &amp; Frekuensi N-Gram per Kelas</h2>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <select
-                    aria-label="Jumlah Top N"
+                  <GlassSelect
+                    ariaLabel="Jumlah Top N"
                     value={topN}
-                    onChange={(e) => setTopN(Number(e.target.value))}
-                    className="min-h-[44px] sm:min-h-[38px] rounded-xl border border-[#7C8F84] bg-white/90 px-3 text-xs font-bold text-zinc-950"
-                  >
-                    {[10, 15, 20, 25, 30].map((n) => (
-                      <option key={n} value={n}>Top {n}</option>
-                    ))}
-                  </select>
-                  <select
-                    aria-label="Mode N-Gram"
+                    options={TOP_N_OPTIONS}
+                    onChange={(v) => setTopN(v)}
+                    align="right"
+                    className="w-[112px]"
+                  />
+                  <GlassSelect
+                    ariaLabel="Mode N-Gram"
                     value={ngramMode}
-                    onChange={(e) => setNgramMode(e.target.value as "both" | "unigram" | "bigram")}
-                    className="min-h-[44px] sm:min-h-[38px] rounded-xl border border-[#7C8F84] bg-white/90 px-3 text-xs font-bold text-zinc-950"
-                  >
-                    <option value="both">Unigram + Bigram</option>
-                    <option value="unigram">Unigram</option>
-                    <option value="bigram">Bigram</option>
-                  </select>
+                    options={NGRAM_MODE_OPTIONS}
+                    onChange={(v) => setNgramMode(v)}
+                    align="right"
+                    className="w-[172px]"
+                  />
                 </div>
               </div>
 

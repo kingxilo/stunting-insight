@@ -24,6 +24,32 @@ import {
   SkeletonCard,
 } from "../components/MotionPrimitives";
 import { FeaturePageHeader, GlassCard } from "../components/ui/primitives";
+import { GlassSelect } from "../components/ui/GlassSelect";
+
+const ERR_MODEL_OPTIONS = [
+  { value: "svm" as const, label: "Model: SVM Linear" },
+  { value: "nb" as const, label: "Model: Naive Bayes" },
+];
+
+const ERR_ACTUAL_OPTIONS = [
+  { value: "Semua", label: "Aktual: Semua" },
+  ...LABEL_ORDER.map((c) => ({ value: c, label: `Aktual: ${LABEL_META[c].display}` })),
+];
+
+const ERR_PRED_OPTIONS = [
+  { value: "Semua", label: "Prediksi: Semua" },
+  ...LABEL_ORDER.map((c) => ({ value: c, label: `Prediksi: ${LABEL_META[c].display}` })),
+];
+
+const FEAT_MODEL_OPTIONS = [
+  { value: "svm_linear" as const, label: "SVM Linear" },
+  { value: "naive_bayes" as const, label: "Naive Bayes" },
+];
+
+const FEAT_CLASS_OPTIONS = LABEL_ORDER.map((c) => ({
+  value: c,
+  label: LABEL_META[c].display,
+}));
 
 const GLASS_TOOLTIP_STYLE = {
   backgroundColor: "rgba(9, 36, 20, 0.94)",
@@ -519,37 +545,25 @@ export default function ModelPage() {
             <h2 className="text-[0.95rem] font-extrabold text-zinc-950">Kesalahan Prediksi Uji 80:20</h2>
 
             <div className="grid sm:grid-cols-3 gap-2.5">
-              <select
-                aria-label="Pilih model untuk analisis kesalahan"
+              <GlassSelect
+                ariaLabel="Pilih model untuk analisis kesalahan"
                 value={errModel}
-                onChange={(e) => setErrModel(e.target.value as "svm" | "nb")}
-                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-bold bg-white/90 text-zinc-950"
-              >
-                <option value="svm">Model: SVM Linear</option>
-                <option value="nb">Model: Naive Bayes</option>
-              </select>
-              <select
-                aria-label="Filter label aktual"
+                options={ERR_MODEL_OPTIONS}
+                onChange={(v) => setErrModel(v)}
+              />
+              <GlassSelect
+                ariaLabel="Filter label aktual"
                 value={errActual}
-                onChange={(e) => setErrActual(e.target.value)}
-                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-semibold bg-white/90 text-zinc-950"
-              >
-                <option value="Semua">Aktual: Semua</option>
-                {LABEL_ORDER.map((c) => (
-                  <option key={c} value={c}>Aktual: {LABEL_META[c].display}</option>
-                ))}
-              </select>
-              <select
-                aria-label="Filter label prediksi"
+                options={ERR_ACTUAL_OPTIONS}
+                onChange={(v) => setErrActual(v)}
+              />
+              <GlassSelect
+                ariaLabel="Filter label prediksi"
                 value={errPred}
-                onChange={(e) => setErrPred(e.target.value)}
-                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-semibold bg-white/90 text-zinc-950"
-              >
-                <option value="Semua">Prediksi: Semua</option>
-                {LABEL_ORDER.map((c) => (
-                  <option key={c} value={c}>Prediksi: {LABEL_META[c].display}</option>
-                ))}
-              </select>
+                options={ERR_PRED_OPTIONS}
+                onChange={(v) => setErrPred(v)}
+                align="right"
+              />
             </div>
 
             <div className="text-xs font-mono-num text-[#525E57]">
@@ -593,25 +607,19 @@ export default function ModelPage() {
           <GlassCard className="min-w-0 xl:col-span-5 p-4 sm:p-5 space-y-3.5">
             <h2 className="text-[0.95rem] font-extrabold text-zinc-950">15 Fitur N-Gram Paling Berpengaruh</h2>
             <div className="grid grid-cols-2 gap-2.5">
-              <select
-                aria-label="Pilih model fitur penting"
+              <GlassSelect
+                ariaLabel="Pilih model fitur penting"
                 value={featModel}
-                onChange={(e) => setFeatModel(e.target.value as "svm_linear" | "naive_bayes")}
-                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-bold bg-white/90 text-zinc-950"
-              >
-                <option value="svm_linear">SVM Linear</option>
-                <option value="naive_bayes">Naive Bayes</option>
-              </select>
-              <select
-                aria-label="Pilih kelas target fitur penting"
+                options={FEAT_MODEL_OPTIONS}
+                onChange={(v) => setFeatModel(v)}
+              />
+              <GlassSelect
+                ariaLabel="Pilih kelas target fitur penting"
                 value={featClass}
-                onChange={(e) => setFeatClass(e.target.value)}
-                className="min-h-[44px] sm:min-h-[40px] rounded-xl border border-[#7C8F84] px-3 text-xs font-bold bg-white/90 text-zinc-950"
-              >
-                {LABEL_ORDER.map((c) => (
-                  <option key={c} value={c}>{LABEL_META[c].display}</option>
-                ))}
-              </select>
+                options={FEAT_CLASS_OPTIONS}
+                onChange={(v) => setFeatClass(v)}
+                align="right"
+              />
             </div>
             <div className="h-[360px] w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">

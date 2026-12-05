@@ -255,7 +255,7 @@ export function FloatingChatbot() {
               <div ref={scrollRef} aria-live="polite" className="flex-1 overflow-y-auto p-4 space-y-3 bg-glassy-dashboard">
                 {turns.length === 0 ? (
                   <div className="rounded-2xl glass-card p-4 space-y-3">
-                    <div className="text-sm font-bold text-zinc-950">Mulai percakapan</div>
+                    <div className="text-sm font-bold text-zinc-950">Ada yang bisa dibantu?</div>
                     <div className="space-y-2">
                       {QUICK_CHIPS.map((chip) => (
                         <button
