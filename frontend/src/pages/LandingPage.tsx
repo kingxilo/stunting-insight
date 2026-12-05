@@ -41,45 +41,18 @@ const NAV_LINKS = [
   { id: "sumber-data", href: "#sumber-data", label: "Sumber" },
 ];
 
-const FIELD_PILLAR_EXTRAS = [
-  {
-    tag: "Deteksi Dini",
-    points: [
-      "Pengukuran rutin panjang atau tinggi badan balita setiap bulan",
-      "Pencatatan kurva pertumbuhan KMS untuk pantauan cepat",
-    ],
-  },
-  {
-    tag: "Evaluasi Klinis",
-    points: [
-      "Skrining infeksi berulang dan diare kronis sejak dini",
-      "Pemantauan kelengkapan imunisasi dasar sesuai jadwal",
-    ],
-  },
-  {
-    tag: "Nutrisi 1.000 HPK",
-    points: [
-      "ASI eksklusif 6 bulan dilanjutkan MPASI kaya protein hewani",
-      "Kecukupan zat besi, vitamin A, dan mikronutrien harian",
-    ],
-  },
-];
-
 const CLASS_CONTEXT_ITEMS = [
   {
     key: "sehat",
-    summary:
-      "Artikel mengenai pertumbuhan tinggi badan sesuai kurva WHO, pemenuhan gizi seimbang, ASI eksklusif, dan imunisasi dasar lengkap.",
+    summary: "Pertumbuhan sesuai kurva WHO, gizi seimbang, imunisasi lengkap.",
   },
   {
     key: "beresiko stunting",
-    summary:
-      "Artikel mengenai faktor risiko seperti anemia ibu hamil, pola makan belum optimal, akses sanitasi kurang, dan paparan infeksi berulang.",
+    summary: "Anemia ibu hamil, asupan gizi kurang, sanitasi rendah.",
   },
   {
     key: "stunting",
-    summary:
-      "Artikel mengenai kondisi gagal tumbuh kronis, tinggi badan di bawah standar -2 SD WHO, serta dampak jangka panjang terhadap perkembangan anak.",
+    summary: "Gagal tumbuh kronis dengan tinggi di bawah -2 SD WHO.",
   },
 ] as const;
 
@@ -113,7 +86,7 @@ export default function LandingPage() {
     void load();
   }, []);
 
-  const NAVBAR_OFFSET = 96;
+  const NAVBAR_OFFSET = 108;
 
   const scrollToSection = (e: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     e.preventDefault();
@@ -514,17 +487,14 @@ export default function LandingPage() {
             </div>
           </section>
 
-          <section id="uji-klasifikasi" className="scroll-mt-[96px] mt-8 lg:mt-4">
+          <section id="uji-klasifikasi" className="scroll-mt-[108px] mt-8 lg:mt-4">
             <RevealOnScroll>
               <Card className="rounded-[28px] overflow-hidden ring-1 ring-emerald-950/[0.06]">
                 <div className="h-[3px] w-full bg-gradient-to-r from-brand-900 via-brand-500 to-brand-400/70" aria-hidden="true" />
                 <div className="p-4 sm:p-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <CardHeader className="space-y-1">
+                    <CardHeader>
                       <CardTitle>Uji Klasifikasi Teks</CardTitle>
-                      <p className="text-xs sm:text-sm text-[#525E57]">
-                        Ketik atau tempel teks untuk melihat hasil klasifikasi SVM Linear dan Naive Bayes.
-                      </p>
                     </CardHeader>
                     <button
                       type="button"
@@ -581,7 +551,7 @@ export default function LandingPage() {
                             setDemoText(e.target.value);
                             setActiveSampleIdx(null);
                           }}
-                          placeholder="Tulis atau tempel paragraf terkait pertumbuhan atau gizi anak di sini..."
+                          placeholder="Tulis atau tempel teks kesehatan anak..."
                           className="w-full flex-1 min-h-[180px] sm:min-h-[210px] bg-transparent p-4 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-none focus:outline-none"
                         />
                         <div className="px-3.5 py-2.5 bg-white/75 backdrop-blur-md border-t border-emerald-950/[0.08] flex flex-wrap items-center justify-between gap-2">
@@ -642,9 +612,9 @@ export default function LandingPage() {
                             <div className="w-11 h-11 rounded-2xl bg-brand-100/90 text-brand-800 flex items-center justify-center mb-3">
                               <Scales size={22} weight="bold" aria-hidden="true" />
                             </div>
-                            <div className="text-sm font-bold text-zinc-950">Belum ada hasil klasifikasi</div>
-                            <p className="text-xs text-[#525E57] max-w-xs mt-1 leading-relaxed">
-                              Masukkan teks di sebelah kiri atau pilih contoh di atas, lalu klik Klasifikasikan.
+                            <div className="text-sm font-bold text-zinc-950">Belum ada hasil</div>
+                            <p className="text-xs text-[#525E57] max-w-xs mt-1">
+                              Masukkan teks lalu klik Klasifikasikan.
                             </p>
                           </div>
                         )}
@@ -657,71 +627,41 @@ export default function LandingPage() {
           </section>
 
           {data && data.images.length > 0 && (
-            <section id="konteks-lapangan" className="scroll-mt-[96px] mt-12 sm:mt-16 space-y-6">
+            <section id="konteks-lapangan" className="scroll-mt-[108px] mt-12 sm:mt-16 space-y-5">
               <RevealOnScroll>
-                <div className="space-y-1.5 max-w-2xl">
-                  <h2 className="text-xl sm:text-[1.6rem] font-extrabold tracking-[-0.025em] text-zinc-950">
-                    Pertumbuhan &amp; Gizi Anak
-                  </h2>
-                  <p className="text-sm text-[#525E57] leading-relaxed">
-                    Tiga pilar pemantauan lapangan dan cakupan tiga kelas status gizi yang menjadi dasar pelabelan korpus penelitian.
-                  </p>
-                </div>
+                <h2 className="text-xl sm:text-[1.6rem] font-extrabold tracking-[-0.025em] text-zinc-950">
+                  Pertumbuhan &amp; Gizi Anak
+                </h2>
               </RevealOnScroll>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                {data.images.map((img, i) => {
-                  const extra = FIELD_PILLAR_EXTRAS[i];
-                  return (
-                    <RevealOnScroll key={img.key} delay={i * 0.06}>
-                      <figure className="group h-full flex flex-col rounded-[26px] bg-white/74 backdrop-blur-2xl border border-white/90 glass-card-hover ring-1 ring-emerald-950/[0.05] shadow-[0_14px_34px_-18px_rgba(15,61,34,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
-                        <div className="p-2.5 pb-0">
-                          <div className="relative rounded-[18px] overflow-hidden bg-emerald-50 ring-1 ring-emerald-950/[0.06]">
-                            <img
-                              src={img.url}
-                              alt={img.alt}
-                              width={img.width}
-                              height={img.height}
-                              fetchPriority={i === 0 ? "high" : undefined}
-                              loading={i === 0 ? undefined : "lazy"}
-                              className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                            />
-                            {extra && (
-                              <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-white/90 text-[0.7rem] font-bold text-brand-900 shadow-xs">
-                                {extra.tag}
-                              </span>
-                            )}
-                          </div>
+                {data.images.map((img, i) => (
+                  <RevealOnScroll key={img.key} delay={i * 0.06}>
+                    <figure className="group h-full flex flex-col rounded-[26px] bg-white/74 backdrop-blur-2xl border border-white/90 glass-card-hover ring-1 ring-emerald-950/[0.05] shadow-[0_14px_34px_-18px_rgba(15,61,34,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
+                      <div className="p-2.5 pb-0">
+                        <div className="relative rounded-[18px] overflow-hidden bg-emerald-50 ring-1 ring-emerald-950/[0.06]">
+                          <img
+                            src={img.url}
+                            alt={img.alt}
+                            width={img.width}
+                            height={img.height}
+                            fetchPriority={i === 0 ? "high" : undefined}
+                            loading={i === 0 ? undefined : "lazy"}
+                            className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                          />
                         </div>
-                        <figcaption className="p-5 flex-1 flex flex-col justify-between gap-4">
-                          <div>
-                            <h3 className="text-[1rem] font-bold text-zinc-950 leading-snug mb-1.5">
-                              {img.judul}
-                            </h3>
-                            <p className="text-[0.84rem] text-zinc-700 leading-relaxed">
-                              {img.deskripsi}
-                            </p>
-                          </div>
-                          {extra && (
-                            <ul className="pt-3.5 border-t border-emerald-950/[0.07] space-y-2">
-                              {extra.points.map((pt) => (
-                                <li key={pt} className="flex items-start gap-2 text-xs text-[#3F4B44] leading-snug">
-                                  <CheckCircle
-                                    size={14}
-                                    weight="fill"
-                                    className="shrink-0 mt-0.5 text-brand-700"
-                                    aria-hidden="true"
-                                  />
-                                  <span>{pt}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </figcaption>
-                      </figure>
-                    </RevealOnScroll>
-                  );
-                })}
+                      </div>
+                      <figcaption className="p-5 flex-1 flex flex-col">
+                        <h3 className="text-[1rem] font-bold text-zinc-950 leading-snug mb-1.5">
+                          {img.judul}
+                        </h3>
+                        <p className="text-[0.84rem] text-zinc-700 leading-relaxed">
+                          {img.deskripsi}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  </RevealOnScroll>
+                ))}
               </div>
 
               {ds && (
@@ -740,7 +680,7 @@ export default function LandingPage() {
                             <div className="flex items-center justify-between gap-2 flex-wrap">
                               <LabelBadge label={cls.key} />
                               <span className="font-mono-num text-xs font-bold text-zinc-900">
-                                {count.toLocaleString("id-ID")} teks ({pct.toFixed(1)}%)
+                                {count.toLocaleString("id-ID")} ({pct.toFixed(1)}%)
                               </span>
                             </div>
                             <p className="text-xs sm:text-[0.83rem] text-zinc-700 leading-relaxed">
@@ -760,7 +700,7 @@ export default function LandingPage() {
                               onClick={() => navigate(`/eksplorasi?label=${encodeURIComponent(cls.key)}`)}
                               className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand-900 hover:text-brand-700 hover:underline transition-colors"
                             >
-                              <span>Lihat data kelas ini</span>
+                              <span>Lihat data</span>
                               <ArrowRight size={13} weight="bold" aria-hidden="true" />
                             </button>
                           </div>
@@ -773,7 +713,7 @@ export default function LandingPage() {
             </section>
           )}
 
-          <section id="sumber-data" className="scroll-mt-[96px] mt-12 sm:mt-16 grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          <section id="sumber-data" className="scroll-mt-[108px] mt-12 sm:mt-16 grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
             <Card className="lg:col-span-7 min-w-0 rounded-[26px] p-5 sm:p-7 flex flex-col justify-between">
               <div>
                 <CardHeader className="mb-5">
@@ -823,23 +763,19 @@ export default function LandingPage() {
                   </div>
                 )}
               </div>
-
-              <div className="mt-5 pt-4 border-t border-emerald-950/[0.08] text-xs text-[#525E57]">
-                Seluruh artikel melalui pembersihan teks dan pelabelan 3 kelas (Sehat, Beresiko Stunting, Stunting).
-              </div>
             </Card>
 
             <GlassEmeraldCard className="lg:col-span-5 min-w-0 rounded-[26px] p-5 sm:p-7 flex flex-col justify-between">
               <div>
                 <h2 className="text-xl font-extrabold leading-snug tracking-[-0.02em] mb-3 text-white">
-                  Klasifikasi teks artikel, bukan alat diagnosis klinis
+                  Bukan alat diagnosis klinis
                 </h2>
                 <p className="text-sm text-[#E6F5EC]/92 leading-relaxed">
                   {data?.app.disclaimer}
                 </p>
               </div>
-              <div className="mt-6 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 text-xs text-[#E3F7EB] leading-relaxed">
-                Konsultasikan pemantauan tumbuh kembang anak dengan dokter atau tenaga kesehatan di Posyandu/Puskesmas.
+              <div className="mt-6 pt-4 border-t border-white/15 text-xs text-[#D6F5E3]">
+                Konsultasikan pemantauan tumbuh kembang anak ke Posyandu atau Puskesmas.
               </div>
             </GlassEmeraldCard>
           </section>
@@ -883,9 +819,6 @@ export default function LandingPage() {
                     </div>
                   </div>
                 </div>
-                <p className="text-sm text-[#E6F5EC]/85 leading-relaxed max-w-sm">
-                  Platform web interaktif untuk perbandingan kinerja Multinomial Naive Bayes dan SVM Linear dalam mengklasifikasikan informasi status stunting anak.
-                </p>
               </div>
 
               <div className="md:col-span-3">

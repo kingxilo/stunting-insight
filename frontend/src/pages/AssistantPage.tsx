@@ -25,25 +25,21 @@ const PROMPT_CARDS = [
   {
     icon: Scales,
     title: "Bandingkan Naive Bayes vs SVM",
-    subtitle: "Ringkasan akurasi, F1-Macro, 5-Fold CV, dan Group Split",
     prompt: "Model mana yang lebih baik dan apa buktinya dari 80:20, 5-Fold CV, dan Group Split?",
   },
   {
     icon: WarningCircle,
     title: "Kenapa stunting sulit diprediksi?",
-    subtitle: "Penyebab recall rendah dan kesalahan prediksi",
     prompt: "Kenapa kelas stunting paling sulit diprediksi oleh Naive Bayes?",
   },
   {
     icon: MagnifyingGlass,
     title: "Cari artikel rujukan WHO",
-    subtitle: "Pencegahan stunting dan ASI eksklusif dari korpus resmi",
     prompt: "/cari pencegahan stunting asi eksklusif who",
   },
   {
     icon: Brain,
     title: "Coba prediksi kalimat",
-    subtitle: "Uji klasifikasi Naive Bayes & SVM langsung di chat",
     prompt:
       "/klasifikasi Anak balita menunjukkan pertumbuhan tinggi badan normal sesuai kurva WHO dan rutin posyandu.",
   },
@@ -332,14 +328,11 @@ export default function AssistantPage() {
         >
           {turns.length === 0 ? (
             <div className="my-auto w-full max-w-[720px] mx-auto py-2 space-y-6">
-              <div className="flex flex-col items-center text-center space-y-2.5">
+              <div className="flex flex-col items-center text-center space-y-3">
                 <AssistantMark size={44} />
                 <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-950 tracking-tight">
                   Ada yang ingin ditanyakan?
                 </h2>
-                <p className="text-sm text-[#525E57] max-w-md">
-                  Tanyakan seputar stunting, gizi anak, atau perbandingan model.
-                </p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3.5">
@@ -351,22 +344,19 @@ export default function AssistantPage() {
                       type="button"
                       disabled={streaming}
                       onClick={() => void sendMessage(card.prompt)}
-                      className="group text-left rounded-2xl glass-card glass-card-hover p-4 flex items-start gap-3.5 disabled:opacity-50"
+                      className="group text-left rounded-2xl glass-card glass-card-hover px-4 py-3.5 flex items-center gap-3.5 disabled:opacity-50"
                     >
-                      <span className="w-9 h-9 rounded-lg bg-brand-100 group-hover:bg-brand-800 text-brand-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors mt-0.5">
+                      <span className="w-9 h-9 rounded-xl bg-brand-100 group-hover:bg-brand-800 text-brand-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                         <Icon size={18} weight="bold" aria-hidden="true" />
                       </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-sm font-bold text-zinc-950 group-hover:text-brand-900 flex items-center justify-between gap-2">
-                          <span className="truncate">{card.title}</span>
-                          <ArrowRight
-                            size={14}
-                            weight="bold"
-                            className="text-[#525E57] group-hover:text-brand-800 group-hover:translate-x-0.5 transition-transform shrink-0"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <p className="text-xs text-[#525E57] mt-0.5 truncate">{card.subtitle}</p>
+                      <div className="min-w-0 flex-1 text-sm font-bold text-zinc-950 group-hover:text-brand-900 flex items-center justify-between gap-2">
+                        <span className="truncate">{card.title}</span>
+                        <ArrowRight
+                          size={14}
+                          weight="bold"
+                          className="text-[#525E57] group-hover:text-brand-800 group-hover:translate-x-0.5 transition-transform shrink-0"
+                          aria-hidden="true"
+                        />
                       </div>
                     </button>
                   );

@@ -200,7 +200,7 @@ export default function PredictionPage() {
                       void runPredict();
                     }
                   }}
-                  placeholder="Tulis atau tempel paragraf terkait pertumbuhan atau gizi anak di sini..."
+                  placeholder="Tulis atau tempel teks kesehatan anak..."
                   className="w-full min-h-[124px] max-h-[300px] bg-transparent p-3.5 text-sm text-zinc-950 placeholder:text-zinc-500 leading-relaxed resize-none focus:outline-none"
                 />
                 <div className="px-3.5 py-2.5 bg-white/75 border-t border-emerald-950/[0.08] flex flex-wrap items-center gap-2">
@@ -329,9 +329,9 @@ export default function PredictionPage() {
               <div className="w-11 h-11 rounded-2xl bg-brand-100/90 text-brand-800 flex items-center justify-center mb-3">
                 <Scales size={22} weight="bold" aria-hidden="true" />
               </div>
-              <div className="text-sm font-bold text-zinc-950">Belum ada hasil klasifikasi</div>
-              <p className="text-xs text-[#525E57] max-w-md mt-1 leading-relaxed">
-                Tulis atau tempel teks di atas, atau pilih salah satu contoh untuk membandingkan hasil SVM Linear dan Naive Bayes.
+              <div className="text-sm font-bold text-zinc-950">Belum ada hasil</div>
+              <p className="text-xs text-[#525E57] max-w-md mt-1">
+                Masukkan teks di atas atau pilih contoh.
               </p>
             </GlassCard>
           )}
