@@ -108,11 +108,15 @@ export function Separator({ className }: { className?: string }) {
 type BadgeVariant = "emerald" | "subtle" | "amber" | "rose" | "dark";
 
 const BADGE_STYLES: Record<BadgeVariant, string> = {
-  emerald: "bg-brand-100/90 text-brand-900 border-brand-700/30",
-  subtle: "bg-white/80 text-zinc-800 border-[#B8CAC0]",
-  amber: "bg-amber-50/95 text-amber-900 border-amber-300",
-  rose: "bg-rose-50/95 text-rose-900 border-rose-300",
-  dark: "bg-white/15 text-[#E3F7EB] border-white/25",
+  emerald:
+    "bg-gradient-to-b from-[#EDFBF3]/95 to-[#D5F2E2]/88 text-[#0F3D22] border-[#2E9E5B]/35 shadow-[0_4px_14px_-6px_rgba(31,107,59,0.28),inset_0_1px_0_rgba(255,255,255,0.92)]",
+  subtle:
+    "bg-gradient-to-b from-white/95 to-[#EFF5F1]/88 text-zinc-800 border-emerald-950/12 shadow-[0_4px_12px_-6px_rgba(15,61,34,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]",
+  amber:
+    "bg-gradient-to-b from-[#FFFDF2]/95 to-[#FDEEC8]/90 text-[#78350F] border-[#D97706]/35 shadow-[0_4px_14px_-6px_rgba(180,83,9,0.24),inset_0_1px_0_rgba(255,255,255,0.92)]",
+  rose:
+    "bg-gradient-to-b from-[#FFF5F6]/95 to-[#FFE0E4]/90 text-[#881337] border-[#DC2626]/32 shadow-[0_4px_14px_-6px_rgba(185,28,28,0.22),inset_0_1px_0_rgba(255,255,255,0.92)]",
+  dark: "bg-white/14 text-[#E3F7EB] border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]",
 };
 
 export function Badge({
@@ -127,7 +131,7 @@ export function Badge({
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-tight whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-full backdrop-blur-md border px-3 py-1 text-xs font-bold tracking-[-0.01em] whitespace-nowrap",
         BADGE_STYLES[variant],
         className
       )}

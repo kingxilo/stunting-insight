@@ -7,28 +7,46 @@ export const LABEL_ORDER = ["beresiko stunting", "sehat", "stunting"] as const;
 
 export const LABEL_META: Record<
   string,
-  { display: string; bar: string; text: string; bg: string; border: string }
+  {
+    display: string;
+    bar: string;
+    text: string;
+    bg: string;
+    border: string;
+    grad: string;
+    dotHalo: string;
+    shadow: string;
+  }
 > = {
   sehat: {
     display: "Sehat",
     bar: "#1F6B3B",
     text: "#0F3D22",
     bg: "#E3F7EB",
-    border: "#8FC9A7",
+    border: "rgba(46, 158, 91, 0.35)",
+    grad: "linear-gradient(180deg, rgba(237, 251, 243, 0.96) 0%, rgba(213, 242, 226, 0.9) 100%)",
+    dotHalo: "0 0 0 3px rgba(46, 158, 91, 0.22)",
+    shadow: "0 4px 14px -6px rgba(31, 107, 59, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.92)",
   },
   "beresiko stunting": {
     display: "Beresiko Stunting",
     bar: "#D97706",
     text: "#78350F",
     bg: "#FEF3C7",
-    border: "#E5B454",
+    border: "rgba(217, 119, 6, 0.35)",
+    grad: "linear-gradient(180deg, rgba(255, 253, 242, 0.96) 0%, rgba(253, 238, 200, 0.92) 100%)",
+    dotHalo: "0 0 0 3px rgba(217, 119, 6, 0.22)",
+    shadow: "0 4px 14px -6px rgba(180, 83, 9, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92)",
   },
   stunting: {
     display: "Stunting",
     bar: "#DC2626",
-    text: "#991B1B",
+    text: "#881337",
     bg: "#FEE2E2",
-    border: "#EB9B9B",
+    border: "rgba(220, 38, 38, 0.32)",
+    grad: "linear-gradient(180deg, rgba(255, 245, 246, 0.96) 0%, rgba(255, 224, 228, 0.92) 100%)",
+    dotHalo: "0 0 0 3px rgba(220, 38, 38, 0.2)",
+    shadow: "0 4px 14px -6px rgba(185, 28, 28, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92)",
   },
 };
 
@@ -159,20 +177,24 @@ export function LabelBadge({ label }: { label: string }) {
     bar: "#1F6B3B",
     text: "#0F3D22",
     bg: "#E3F7EB",
-    border: "#8FC9A7",
+    border: "rgba(46, 158, 91, 0.35)",
+    grad: "linear-gradient(180deg, rgba(237, 251, 243, 0.96) 0%, rgba(213, 242, 226, 0.9) 100%)",
+    dotHalo: "0 0 0 3px rgba(46, 158, 91, 0.22)",
+    shadow: "0 4px 14px -6px rgba(31, 107, 59, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.92)",
   };
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-bold whitespace-nowrap"
+      className="inline-flex items-center gap-2 px-3 py-1 rounded-full backdrop-blur-md text-xs font-bold tracking-[-0.01em] whitespace-nowrap"
       style={{
-        backgroundColor: meta.bg,
+        background: meta.grad,
         color: meta.text,
         border: `1px solid ${meta.border}`,
+        boxShadow: meta.shadow,
       }}
     >
       <span
-        className="w-1.5 h-1.5 rounded-full shrink-0"
-        style={{ backgroundColor: meta.bar }}
+        className="w-2 h-2 rounded-full shrink-0"
+        style={{ backgroundColor: meta.bar, boxShadow: meta.dotHalo }}
         aria-hidden="true"
       />
       {meta.display}

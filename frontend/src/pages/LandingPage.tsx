@@ -17,6 +17,8 @@ import {
   BrandLogo,
   CountUpNumber,
   ErrorStateCard,
+  LABEL_META,
+  LabelBadge,
   PageTransition,
   RevealOnScroll,
   ScoreBarList,
@@ -38,6 +40,48 @@ const NAV_LINKS = [
   { id: "konteks-lapangan", href: "#konteks-lapangan", label: "Konteks" },
   { id: "sumber-data", href: "#sumber-data", label: "Sumber" },
 ];
+
+const FIELD_PILLAR_EXTRAS = [
+  {
+    tag: "Deteksi Dini",
+    points: [
+      "Pengukuran rutin panjang atau tinggi badan balita setiap bulan",
+      "Pencatatan kurva pertumbuhan KMS untuk pantauan cepat",
+    ],
+  },
+  {
+    tag: "Evaluasi Klinis",
+    points: [
+      "Skrining infeksi berulang dan diare kronis sejak dini",
+      "Pemantauan kelengkapan imunisasi dasar sesuai jadwal",
+    ],
+  },
+  {
+    tag: "Nutrisi 1.000 HPK",
+    points: [
+      "ASI eksklusif 6 bulan dilanjutkan MPASI kaya protein hewani",
+      "Kecukupan zat besi, vitamin A, dan mikronutrien harian",
+    ],
+  },
+];
+
+const CLASS_CONTEXT_ITEMS = [
+  {
+    key: "sehat",
+    summary:
+      "Artikel mengenai pertumbuhan tinggi badan sesuai kurva WHO, pemenuhan gizi seimbang, ASI eksklusif, dan imunisasi dasar lengkap.",
+  },
+  {
+    key: "beresiko stunting",
+    summary:
+      "Artikel mengenai faktor risiko seperti anemia ibu hamil, pola makan belum optimal, akses sanitasi kurang, dan paparan infeksi berulang.",
+  },
+  {
+    key: "stunting",
+    summary:
+      "Artikel mengenai kondisi gagal tumbuh kronis, tinggi badan di bawah standar -2 SD WHO, serta dampak jangka panjang terhadap perkembangan anak.",
+  },
+] as const;
 
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -613,44 +657,119 @@ export default function LandingPage() {
           </section>
 
           {data && data.images.length > 0 && (
-            <section id="konteks-lapangan" className="scroll-mt-[96px] mt-12 sm:mt-16">
+            <section id="konteks-lapangan" className="scroll-mt-[96px] mt-12 sm:mt-16 space-y-6">
               <RevealOnScroll>
-                <div className="mb-6">
-                  <h2 className="text-xl sm:text-[1.55rem] font-extrabold tracking-[-0.025em] text-zinc-950">
+                <div className="space-y-1.5 max-w-2xl">
+                  <h2 className="text-xl sm:text-[1.6rem] font-extrabold tracking-[-0.025em] text-zinc-950">
                     Pertumbuhan &amp; Gizi Anak
                   </h2>
+                  <p className="text-sm text-[#525E57] leading-relaxed">
+                    Tiga pilar pemantauan lapangan dan cakupan tiga kelas status gizi yang menjadi dasar pelabelan korpus penelitian.
+                  </p>
                 </div>
               </RevealOnScroll>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                {data.images.map((img, i) => (
-                  <RevealOnScroll key={img.key} delay={i * 0.06}>
-                    <figure className="group h-full flex flex-col rounded-[26px] bg-white/72 backdrop-blur-2xl border border-white/90 glass-card-hover ring-1 ring-emerald-950/[0.05] shadow-[0_14px_34px_-18px_rgba(15,61,34,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
-                      <div className="p-2.5 pb-0">
-                        <div className="relative rounded-[18px] overflow-hidden bg-emerald-50 ring-1 ring-emerald-950/[0.06]">
-                          <img
-                            src={img.url}
-                            alt={img.alt}
-                            width={img.width}
-                            height={img.height}
-                            fetchPriority={i === 0 ? "high" : undefined}
-                            loading={i === 0 ? undefined : "lazy"}
-                            className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                          />
+                {data.images.map((img, i) => {
+                  const extra = FIELD_PILLAR_EXTRAS[i];
+                  return (
+                    <RevealOnScroll key={img.key} delay={i * 0.06}>
+                      <figure className="group h-full flex flex-col rounded-[26px] bg-white/74 backdrop-blur-2xl border border-white/90 glass-card-hover ring-1 ring-emerald-950/[0.05] shadow-[0_14px_34px_-18px_rgba(15,61,34,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
+                        <div className="p-2.5 pb-0">
+                          <div className="relative rounded-[18px] overflow-hidden bg-emerald-50 ring-1 ring-emerald-950/[0.06]">
+                            <img
+                              src={img.url}
+                              alt={img.alt}
+                              width={img.width}
+                              height={img.height}
+                              fetchPriority={i === 0 ? "high" : undefined}
+                              loading={i === 0 ? undefined : "lazy"}
+                              className="w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                            />
+                            {extra && (
+                              <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-white/90 text-[0.7rem] font-bold text-brand-900 shadow-xs">
+                                {extra.tag}
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                      <figcaption className="p-5 flex-1 flex flex-col">
-                        <h3 className="text-[1rem] font-bold text-zinc-950 leading-snug mb-1.5">
-                          {img.judul}
-                        </h3>
-                        <p className="text-[0.84rem] text-zinc-700 leading-relaxed">
-                          {img.deskripsi}
-                        </p>
-                      </figcaption>
-                    </figure>
-                  </RevealOnScroll>
-                ))}
+                        <figcaption className="p-5 flex-1 flex flex-col justify-between gap-4">
+                          <div>
+                            <h3 className="text-[1rem] font-bold text-zinc-950 leading-snug mb-1.5">
+                              {img.judul}
+                            </h3>
+                            <p className="text-[0.84rem] text-zinc-700 leading-relaxed">
+                              {img.deskripsi}
+                            </p>
+                          </div>
+                          {extra && (
+                            <ul className="pt-3.5 border-t border-emerald-950/[0.07] space-y-2">
+                              {extra.points.map((pt) => (
+                                <li key={pt} className="flex items-start gap-2 text-xs text-[#3F4B44] leading-snug">
+                                  <CheckCircle
+                                    size={14}
+                                    weight="fill"
+                                    className="shrink-0 mt-0.5 text-brand-700"
+                                    aria-hidden="true"
+                                  />
+                                  <span>{pt}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </figcaption>
+                      </figure>
+                    </RevealOnScroll>
+                  );
+                })}
               </div>
+
+              {ds && (
+                <RevealOnScroll delay={0.1}>
+                  <div className="grid md:grid-cols-3 gap-4 sm:gap-5">
+                    {CLASS_CONTEXT_ITEMS.map((cls) => {
+                      const count = ds.label_counts[cls.key] ?? 0;
+                      const pct = ds.label_pct[cls.key] ?? 0;
+                      const barColor = LABEL_META[cls.key]?.bar || "#1F6B3B";
+                      return (
+                        <div
+                          key={cls.key}
+                          className="min-w-0 rounded-[24px] glass-card glass-card-hover p-5 flex flex-col justify-between gap-4 ring-1 ring-emerald-950/[0.05]"
+                        >
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between gap-2 flex-wrap">
+                              <LabelBadge label={cls.key} />
+                              <span className="font-mono-num text-xs font-bold text-zinc-900">
+                                {count.toLocaleString("id-ID")} teks ({pct.toFixed(1)}%)
+                              </span>
+                            </div>
+                            <p className="text-xs sm:text-[0.83rem] text-zinc-700 leading-relaxed">
+                              {cls.summary}
+                            </p>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div className="h-1.5 w-full rounded-full bg-emerald-950/[0.08] overflow-hidden">
+                              <div
+                                className="h-full rounded-full"
+                                style={{ width: `${Math.min(100, pct)}%`, backgroundColor: barColor }}
+                              />
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => navigate(`/eksplorasi?label=${encodeURIComponent(cls.key)}`)}
+                              className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand-900 hover:text-brand-700 hover:underline transition-colors"
+                            >
+                              <span>Lihat data kelas ini</span>
+                              <ArrowRight size={13} weight="bold" aria-hidden="true" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </RevealOnScroll>
+              )}
             </section>
           )}
 
